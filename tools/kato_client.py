@@ -122,27 +122,16 @@ class KATOClient:
         **BREAKING CHANGE**: Optional node_id parameters removed from all methods.
         One client instance = one node, always. To access multiple nodes, create
         multiple client instances.
-
-        ✅ CORRECT:
+        
             node0 = KATOClient(node_id="node0")
             node1 = KATOClient(node_id="node1")
-            node0.get_gene("recall_threshold")  # Always uses node0
-            node1.get_gene("recall_threshold")  # Always uses node1
-
-        ❌ REMOVED (no longer supported):
-            client.get_gene("recall_threshold", node_id="other_node")
+            node0.get_session_config("recall_threshold")  # Always uses node0
+            node1.get_session_config("recall_threshold")  # Always uses node1
 
     Configuration Updates (v3.3.0+):
         **IMPORTANT**: Use update_session_config() for runtime configuration changes.
 
-        ✅ CORRECT:
             client.update_session_config({'recall_threshold': 0.1})
-
-        ❌ DEPRECATED:
-            client.update_genes({'recall_threshold': 0.1})  # Won't affect your session!
-
-        The update_genes() method only updates processor defaults and does NOT
-        affect active sessions. It's deprecated in KATO v2.1.0+.
 
     Resilience:
         The client is designed for long-running tasks and handles:
@@ -512,7 +501,7 @@ class KATOClient:
         Get complete session information including configuration.
 
         This returns the ACTUAL session configuration that's being used,
-        not the processor's default genes.
+        not the processor's default configuration.
 
         Returns:
             Dictionary with:
@@ -536,7 +525,7 @@ class KATOClient:
         Get the current session configuration.
 
         This is the ACTUAL configuration being used for this session's operations.
-        Use this instead of get_gene() to check your session's config.
+        Use this to check your session's config.
 
         Returns:
             Dictionary of session configuration parameters
@@ -545,11 +534,6 @@ class KATOClient:
             >>> config = client.get_session_config()
             >>> print(config['recall_threshold'])
             0.6  # The value you set when creating the client
-
-            >>> # Compare to get_gene (WRONG - returns processor default):
-            >>> gene = client.get_gene('recall_threshold')
-            >>> print(gene['value'])
-            0.1  # This is NOT what your session is using!
         """
         info = self.get_session_info()
         return info.get('session_config', {})
