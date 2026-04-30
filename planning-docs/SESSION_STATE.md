@@ -1,12 +1,21 @@
 # Session State
 
-**Last Updated**: 2025-10-21
+**Last Updated**: 2026-04-29
 
 ## Current Focus
 Hierarchy Metrics System - Graph-Based Evaluation Framework (✅ ALL 10 PHASES COMPLETE)
 
 ## Recently Completed Task
-**Task**: Hierarchy Metrics System - ALL 10 PHASES
+**Task**: KATOClient — add `rank_sort_algo` constructor parameter
+**Status**: ✅ COMPLETE (2026-04-29)
+**Type**: Bug Fix (Missing API Surface)
+**Files Changed**: tools/kato_client.py (1 file, ~5 lines)
+**Details**: Added `rank_sort_algo: Optional[str] = None` as the 12th `__init__` parameter; routed into `self._session_config` with the existing conditional-insert pattern; docstrings updated in three places. Unblocks `generation.ipynb` node1/node2/node3 construction with `rank_sort_algo='tfidf_score'`. Fully backward-compatible.
+**Archive**: planning-docs/completed/bugs/2026-04-29-rank-sort-algo-constructor-kwarg.md
+
+---
+
+**Previous Completed Task**: Hierarchy Metrics System - ALL 10 PHASES
 **Status**: ✅ COMPLETE - PRODUCTION READY (2025-10-22)
 **Type**: Major Feature - Comprehensive Graph-Based Evaluation Framework
 **Actual Time**: Full implementation across 10 phases

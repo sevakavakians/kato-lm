@@ -1,5 +1,26 @@
 # Project Manager Maintenance Log
 
+## 2026-04-29 - BUG FIX: KATOClient `rank_sort_algo` constructor parameter
+
+**Trigger**: Task completion — small targeted bug fix
+**Action**: Archived completed change; updated SESSION_STATE.md and SPRINT_BACKLOG.md
+
+### Summary
+
+Added `rank_sort_algo: Optional[str] = None` to `KATOClient.__init__` in `tools/kato_client.py`. The parameter is routed into `self._session_config` (only when not `None`) and POSTed to KATO's `/sessions/{id}/config` during session creation, mirroring the existing handling of `recall_threshold`, `max_predictions`, and other session-config fields. Docstrings updated in three places. Unblocks `generation.ipynb` node1/node2/node3 client construction; fully backward-compatible.
+
+### Updates Made
+
+1. Created planning-docs/completed/bugs/2026-04-29-rank-sort-algo-constructor-kwarg.md
+2. Updated planning-docs/SESSION_STATE.md — new "Recently Completed Task" entry; Last Updated date bumped to 2026-04-29
+3. Updated planning-docs/SPRINT_BACKLOG.md — new entry under "### 2026-04-29" in Completed Tasks
+
+### Files Affected in Project
+
+- tools/kato_client.py (changed — bug fix)
+
+---
+
 ## 2025-10-22 18:00:00 - PROJECT COMPLETION: Hierarchy Metrics System
 
 **Trigger**: Project completion - ALL 10 PHASES DELIVERED

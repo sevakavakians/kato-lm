@@ -125,6 +125,18 @@
 
 ## Completed Tasks
 
+### 2026-04-29
+
+- ✓ **KATOClient: Add `rank_sort_algo` constructor parameter**
+  - Type: Bug Fix (Missing API Surface)
+  - File Modified: tools/kato_client.py (1 file, ~5 lines changed)
+  - Root Cause: `rank_sort_algo` is a real KATO server-side session-config field that was never wired into the client constructor, even though every other session-config field was.
+  - Fix: Added `rank_sort_algo: Optional[str] = None` as the 12th `__init__` parameter; routed into `self._session_config` with the existing conditional-insert pattern; updated docstrings in three places (class-level, `__init__` Args, `update_session_config` params list).
+  - Impact: Unblocks `generation.ipynb` — the `node1/node2/node3` constructor calls with `rank_sort_algo='tfidf_score'` no longer raise `TypeError`.
+  - Backward Compatibility: Full — default is `None` (server default applies), existing callers unaffected.
+  - Verification: AST-confirmed present as 12th parameter; end-to-end notebook run pending KATO server.
+  - Archive: planning-docs/completed/bugs/2026-04-29-rank-sort-algo-constructor-kwarg.md
+
 ### 2025-10-22
 
 - ✓ **Hierarchy Metrics System - ALL 10 PHASES COMPLETE**

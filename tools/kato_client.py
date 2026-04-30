@@ -104,6 +104,12 @@ class KATOClient:
         max_predictions: int (1-10000, default=100)
             - Maximum number of predictions to return
 
+        rank_sort_algo: str or None (default=None)
+            - Prediction ranking algorithm (e.g. 'tfidf_score', 'potential',
+              'similarity', 'evidence', 'confidence', 'snr', 'frequency',
+              'itfdf_similarity', 'bayesian_posterior', ...)
+            - None = use server default
+
         sort_symbols: bool (default=True)
             - Whether to sort symbols alphabetically within events
 
@@ -183,6 +189,7 @@ class KATOClient:
         stm_mode: str = 'CLEAR',
         indexer_type: str = 'VI',
         max_predictions: int = 100,
+        rank_sort_algo: Optional[str] = None,
         sort_symbols: bool = True,
         process_predictions: bool = True,
         # Retry configuration
@@ -206,6 +213,8 @@ class KATOClient:
             stm_mode: STM mode 'CLEAR' or 'ROLLING' (default: 'CLEAR')
             indexer_type: Vector indexer type (default: 'VI')
             max_predictions: Max predictions to return (1-10000, default: 100)
+            rank_sort_algo: Prediction ranking algorithm (e.g. 'tfidf_score',
+                'potential', 'similarity'; default: None — uses server default)
             sort_symbols: Sort symbols alphabetically (default: True)
             process_predictions: Enable prediction processing (default: True)
             auto_recreate_session: Auto-recreate session on 404 errors (default: True)
@@ -256,6 +265,8 @@ class KATOClient:
             config['indexer_type'] = indexer_type
         if max_predictions != 100:
             config['max_predictions'] = max_predictions
+        if rank_sort_algo is not None:
+            config['rank_sort_algo'] = rank_sort_algo
 
         # Always include boolean flags to ensure they're explicitly set
         # (don't rely on server defaults which may differ from client assumptions)
@@ -730,6 +741,28 @@ class KATOClient:
         """
         return self._request('GET', f'/sessions/{self._session_id}/predictions')
 
+    def finalize_training(self) -> Dict[str, Any]:
+        """
+        Run post-training computations for all patterns in this node.
+
+        Computes and stores Shannon entropy and TF (term frequency) vectors
+        for every pattern in the node's knowledge base. These metrics are
+        pattern-intrinsic but depend on corpus-level statistics that are only
+        stable after training completes.
+
+        Call this once after a training session is complete, before running
+        predictions.
+
+        Returns:
+            Result dict with status, patterns_processed, time_ms, session_id,
+            node_id, and message
+
+        Example:
+            >>> result = client.finalize_training()
+            >>> print(f"Processed {result['patterns_processed']} patterns in {result['time_ms']}ms")
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/finalize-training')
+
     # ========================================================================
     # Configuration Management
     # ========================================================================
@@ -754,6 +787,7 @@ class KATOClient:
             - stm_mode: str - STM mode 'CLEAR' or 'ROLLING'
             - indexer_type: str - Vector indexer type
             - max_predictions: int (1-10000) - Max predictions to return
+            - rank_sort_algo: str - Prediction ranking algorithm (e.g. 'tfidf_score')
             - sort_symbols: bool - Sort symbols alphabetically
             - process_predictions: bool - Enable prediction processing
             - use_token_matching: bool - Token-level vs character-level matching

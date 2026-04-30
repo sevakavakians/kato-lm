@@ -367,6 +367,48 @@ class HierarchicalModel:
             'layers': [layer.to_dict() for layer in self.layers]
         }
 
+    def clone(self) -> 'HierarchicalModel':
+        """
+        Create a clone with fresh KATO sessions but identical configuration.
+
+        Each cloned model gets new KATOClient instances with unique session IDs,
+        so clones can be used in parallel workers without STM interference.
+
+        The tokenizer is shared (thread-safe for read-only tokenize operations).
+
+        Returns:
+            New HierarchicalModel with independent KATO sessions
+        """
+        new_layers = []
+        for layer in self.layers:
+            new_layer = HierarchicalLayer(
+                name=layer.name,
+                chunk_size=layer.chunk_size,
+                max_predictions=layer.max_predictions,
+                prediction_field=layer.prediction_field,
+                recall_threshold=layer.recall_threshold,
+                stm_mode=layer.stm_mode,
+                max_pattern_length=layer.max_pattern_length,
+                process_predictions=layer.process_predictions,
+                rolling_window_size=layer.rolling_window_size,
+                max_stm_size=layer.max_stm_size,
+                capture_metadata=layer.capture_metadata,
+                base_url=layer.base_url
+            )
+            new_layer.level = layer.level
+            new_layer.client = KATOClient(
+                base_url=layer.base_url,
+                node_id=layer.name,
+                max_pattern_length=layer.max_pattern_length,
+                recall_threshold=layer.recall_threshold,
+                max_predictions=layer.max_predictions,
+                stm_mode=layer.stm_mode,
+                process_predictions=layer.process_predictions
+            )
+            new_layers.append(new_layer)
+
+        return HierarchicalModel(new_layers, self.tokenizer, self.tokenizer_name)
+
     def __repr__(self) -> str:
         return f"HierarchicalModel(layers={self.num_layers}, tokenizer={self.tokenizer_name})"
 
