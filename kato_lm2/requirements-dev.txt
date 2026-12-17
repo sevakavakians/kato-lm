@@ -1,0 +1,2 @@
+pytest
+numpy  # only for SQuAD's official evaluation script, which the rating gate runs
