@@ -1,0 +1,298 @@
+{
+ "answer_among_all_candidates": {
+  "all levels": 80.0,
+  "groups or paragraph": 56.0,
+  "segment or merged": 67.33333333333333,
+  "sentence": 62.666666666666664
+ },
+ "answer_in_response": {
+  "bayesian_posterior": {
+   "all levels": {
+    "@1": 16.666666666666668,
+    "@5": 28.0
+   },
+   "groups or paragraph": {
+    "@1": 18.0,
+    "@5": 22.0
+   },
+   "segment or merged": {
+    "@1": 10.0,
+    "@5": 18.0
+   },
+   "sentence": {
+    "@1": 20.0,
+    "@5": 28.0
+   }
+  },
+  "confidence": {
+   "all levels": {
+    "@1": 0.0,
+    "@5": 0.6666666666666666
+   },
+   "groups or paragraph": {
+    "@1": 2.6666666666666665,
+    "@5": 8.666666666666666
+   },
+   "segment or merged": {
+    "@1": 0.0,
+    "@5": 0.6666666666666666
+   },
+   "sentence": {
+    "@1": 0.6666666666666666,
+    "@5": 4.0
+   }
+  },
+  "evidence": {
+   "all levels": {
+    "@1": 0.6666666666666666,
+    "@5": 1.3333333333333333
+   },
+   "groups or paragraph": {
+    "@1": 4.0,
+    "@5": 14.0
+   },
+   "segment or merged": {
+    "@1": 0.6666666666666666,
+    "@5": 1.3333333333333333
+   },
+   "sentence": {
+    "@1": 3.3333333333333335,
+    "@5": 12.666666666666666
+   }
+  },
+  "good_odds": {
+   "all levels": {
+    "@1": 16.666666666666668,
+    "@5": 28.0
+   },
+   "groups or paragraph": {
+    "@1": 18.0,
+    "@5": 22.0
+   },
+   "segment or merged": {
+    "@1": 10.0,
+    "@5": 18.0
+   },
+   "sentence": {
+    "@1": 20.0,
+    "@5": 28.0
+   }
+  },
+  "itfdf_similarity": {
+   "all levels": {
+    "@1": 2.6666666666666665,
+    "@5": 3.3333333333333335
+   },
+   "groups or paragraph": {
+    "@1": 3.3333333333333335,
+    "@5": 10.0
+   },
+   "segment or merged": {
+    "@1": 2.0,
+    "@5": 2.0
+   },
+   "sentence": {
+    "@1": 2.6666666666666665,
+    "@5": 6.0
+   }
+  },
+  "potential": {
+   "all levels": {
+    "@1": 5.333333333333333,
+    "@5": 20.0
+   },
+   "groups or paragraph": {
+    "@1": 18.666666666666668,
+    "@5": 29.333333333333332
+   },
+   "segment or merged": {
+    "@1": 2.6666666666666665,
+    "@5": 14.0
+   },
+   "sentence": {
+    "@1": 16.0,
+    "@5": 24.666666666666668
+   }
+  },
+  "predictive_information": {
+   "all levels": {
+    "@1": 6.0,
+    "@5": 18.0
+   },
+   "groups or paragraph": {
+    "@1": 16.666666666666668,
+    "@5": 27.333333333333332
+   },
+   "segment or merged": {
+    "@1": 4.666666666666667,
+    "@5": 10.666666666666666
+   },
+   "sentence": {
+    "@1": 13.333333333333334,
+    "@5": 22.0
+   }
+  },
+  "similarity": {
+   "all levels": {
+    "@1": 4.0,
+    "@5": 12.666666666666666
+   },
+   "groups or paragraph": {
+    "@1": 8.666666666666666,
+    "@5": 20.666666666666668
+   },
+   "segment or merged": {
+    "@1": 4.0,
+    "@5": 10.666666666666666
+   },
+   "sentence": {
+    "@1": 10.0,
+    "@5": 25.333333333333332
+   }
+  },
+  "snr": {
+   "all levels": {
+    "@1": 24.0,
+    "@5": 36.666666666666664
+   },
+   "groups or paragraph": {
+    "@1": 22.666666666666668,
+    "@5": 35.333333333333336
+   },
+   "segment or merged": {
+    "@1": 8.666666666666666,
+    "@5": 14.666666666666666
+   },
+   "sentence": {
+    "@1": 18.666666666666668,
+    "@5": 28.0
+   }
+  },
+  "tfidf_score": {
+   "all levels": {
+    "@1": 0.0,
+    "@5": 0.6666666666666666
+   },
+   "groups or paragraph": {
+    "@1": 0.0,
+    "@5": 4.0
+   },
+   "segment or merged": {
+    "@1": 0.0,
+    "@5": 0.6666666666666666
+   },
+   "sentence": {
+    "@1": 0.0,
+    "@5": 2.6666666666666665
+   }
+  }
+ },
+ "articles": [
+  "University_of_Notre_Dame"
+ ],
+ "candidates": {
+  "max": 2000,
+  "mean": 1068.9133333333334,
+  "median": 1087.5,
+  "questions_at_the_cap": 2
+ },
+ "config": {
+  "cut": "word_list",
+  "entropy_counts": "so_far",
+  "entropy_threshold": 10.0,
+  "filter_pipeline": [],
+  "fixed_length": 5,
+  "jaccard_min_overlap": 1,
+  "jaccard_threshold": 0.05,
+  "leading": 5,
+  "levels": [
+   "segment",
+   "merged",
+   "sentence",
+   "group2",
+   "group3",
+   "paragraph"
+  ],
+  "max_predictions": 2000,
+  "merge": "pairs",
+  "min_symbols": 2,
+  "rank_sort_algo": "potential",
+  "recall_threshold": 0.1,
+  "response": "first",
+  "response_level": "sentence",
+  "responses": 5
+ },
+ "kato": "8.1.0",
+ "level_of_first_response": {
+  "bayesian_posterior": {
+   "group2": 11,
+   "group3": 9,
+   "merged": 63,
+   "segment": 42,
+   "sentence": 25
+  },
+  "confidence": {
+   "group2": 2,
+   "merged": 26,
+   "segment": 122
+  },
+  "evidence": {
+   "segment": 150
+  },
+  "good_odds": {
+   "group2": 11,
+   "group3": 9,
+   "merged": 63,
+   "segment": 42,
+   "sentence": 25
+  },
+  "itfdf_similarity": {
+   "group2": 22,
+   "group3": 5,
+   "merged": 66,
+   "segment": 14,
+   "sentence": 43
+  },
+  "potential": {
+   "group3": 2,
+   "merged": 35,
+   "paragraph": 1,
+   "segment": 105,
+   "sentence": 7
+  },
+  "predictive_information": {
+   "group2": 1,
+   "group3": 1,
+   "merged": 49,
+   "paragraph": 1,
+   "segment": 89,
+   "sentence": 9
+  },
+  "similarity": {
+   "group2": 1,
+   "merged": 27,
+   "segment": 122
+  },
+  "snr": {
+   "group2": 41,
+   "group3": 75,
+   "merged": 13,
+   "paragraph": 5,
+   "segment": 1,
+   "sentence": 15
+  },
+  "tfidf_score": {
+   "segment": 150
+  }
+ },
+ "patterns_in_node": 4861,
+ "questions": 150,
+ "spans_learned": {
+  "group2": 377,
+  "group3": 315,
+  "merged": 1536,
+  "paragraph": 50,
+  "segment": 2256,
+  "sentence": 415
+ }
+}

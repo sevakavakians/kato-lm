@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 
@@ -115,3 +116,57 @@ class RestNode:
             except KatoError:
                 pass
             self._session = None
+
+
+class RestPool:
+    """Several sessions on one node, so that learning runs in parallel.
+
+    What a node holds after learning does not depend on the order in which its
+    patterns arrived: a name is a hash of the pattern's content, and counts and
+    places add up the same in any order. Only learning is spread over the
+    sessions; questions are asked through the first one.
+    """
+
+    def __init__(self, base_url: str, node_id: str, session: dict | None = None, sessions: int = 8, timeout: float = 600.0):
+        self._nodes = [RestNode(base_url, node_id, session, timeout) for _ in range(max(1, sessions))]
+        self.node_id = node_id
+
+    def learn(self, symbols: list[str], metadata: dict | None = None) -> str | None:
+        return self._nodes[0].learn(symbols, metadata)
+
+    def learn_many(self, items: list[tuple[list[str], dict | None]]) -> list[str | None]:
+        """Learn every (symbols, metadata) of `items`. The names come back in the order of `items`."""
+        count = len(self._nodes)
+
+        def work(k: int) -> list:
+            return [self._nodes[k].learn(symbols, metadata) for symbols, metadata in items[k::count]]
+
+        with ThreadPoolExecutor(count) as pool:
+            parts = list(pool.map(work, range(count)))
+        names = [None] * len(items)
+        for k, part in enumerate(parts):
+            names[k::count] = part
+        return names
+
+    def predict(self, symbols: list[str]) -> dict:
+        return self._nodes[0].predict(symbols)
+
+    def pattern(self, name: str) -> dict:
+        return self._nodes[0].pattern(name)
+
+    def info(self) -> dict:
+        return self._nodes[0].info()
+
+    def configure(self, **config) -> None:
+        for node in self._nodes:
+            node.configure(**config)
+
+    def count(self) -> int:
+        return self._nodes[0].count()
+
+    def clear_all(self) -> None:
+        self._nodes[0].clear_all()
+
+    def close(self) -> None:
+        for node in self._nodes:
+            node.close()

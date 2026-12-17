@@ -1,0 +1,7 @@
+{
+ "ask_seconds_max": 2.841055440999753,
+ "ask_seconds_mean": 1.143619312393327,
+ "ask_seconds_median": 1.0672808074996283,
+ "learn_seconds": 265.60266684299995,
+ "spans_per_second": 18.633096040881988
+}

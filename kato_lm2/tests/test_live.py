@@ -7,7 +7,7 @@ import pytest
 from kato_lm2.agent import Agent
 from kato_lm2.config import Config
 from kato_lm2.data import Article
-from kato_lm2.node import RestNode
+from kato_lm2.node import RestNode, RestPool
 from kato_lm2.spans import Paragraph, paragraph_spans
 
 URL = os.environ.get("KATO_LM2_URL")
@@ -78,3 +78,18 @@ def test_one_symbol_is_not_learned_and_a_repeat_raises_the_frequency(nodes):
     assert node.learn(["one", "two", "three"], {"at": "y"}) == name
     stored = node.pattern(name)
     assert stored["frequency"] == 2 and sorted(stored["metadata"]["at"]) == ["x", "y"] and node.count() == 1
+
+
+def test_learning_in_parallel_gives_the_same_node_as_learning_in_order(nodes):
+    """Names, frequencies, places and every figure of an answer are the same however the spans arrived."""
+    nodes("pool")                                   # registers the node for clearing
+    pool = RestPool(URL, "kato_lm2_test_pool", Config().session(), sessions=4)
+    try:
+        ordered, parallel = Agent(nodes("ordered")), Agent(pool)
+        ordered.learn(ARTICLE)
+        parallel.learn(ARTICLE)
+        assert ordered.node.count() == pool.count()
+        for question in ("How many hills does Rome have?", "What runs through Rome?", "Who swims in the Tiber now?"):
+            assert ordered.ask(question) == parallel.ask(question)
+    finally:
+        pool.close()

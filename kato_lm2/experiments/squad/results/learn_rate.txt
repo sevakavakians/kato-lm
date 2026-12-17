@@ -1,0 +1,17 @@
+Learning rate through a live KATO 8.1.0 (image ghcr.io/sevakavakians/kato:8.1.0, digest sha256:226a5abe...9f4351),
+in Claude's cloud workspace: 2 cores, 7.8 GB memory. Measured 17 Dec 2026. Clock times; they will differ elsewhere.
+
+One learn of one pattern (one request, one symbol per event), one session, KATO_WORKERS=2:
+  2 symbols 102 ms | 5 symbols 107 ms | 20 symbols 122 ms | 80 symbols 185 ms | 160 symbols 194 ms   (medians of 15)
+  The cost is per learn (about 100 ms), not per symbol (about 0.6 ms).
+
+Patterns of 20 symbols, several sessions on one node:
+  KATO_WORKERS=2:  1 session  8.5 learns/s |  4 sessions 17.3 |  8 sessions 17.8 | 16 sessions 16.9
+  KATO_WORKERS=8:  8 sessions 21.2 learns/s | 16 sessions 25.8 | 32 sessions 25.3
+  With 8 workers both cores are busy (KATO 82% and ClickHouse 49% of one core each when sampled).
+
+One whole article (University_of_Notre_Dame: 73 paragraphs, 11,108 symbols, 4,949 spans, 4,861 distinct patterns):
+  1 session, KATO_WORKERS=2:  568 s,  8.7 spans/s   (first_run_one_article.timing.json)
+  8 sessions, KATO_WORKERS=8: 266 s, 18.6 spans/s   (rank_probe_one_article.timing.json)
+
+At 18.6 to 25 spans/s the 1,957,817 spans of the full corpus at every level would take 22 to 29 hours on this machine.

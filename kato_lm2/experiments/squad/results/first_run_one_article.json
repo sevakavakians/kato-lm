@@ -1,0 +1,6458 @@
+{
+ "config": {
+  "cut": "word_list",
+  "entropy_counts": "so_far",
+  "entropy_threshold": 10.0,
+  "filter_pipeline": [],
+  "fixed_length": 5,
+  "jaccard_min_overlap": 1,
+  "jaccard_threshold": 0.05,
+  "leading": 5,
+  "levels": [
+   "segment",
+   "merged",
+   "sentence",
+   "group2",
+   "group3",
+   "paragraph"
+  ],
+  "max_predictions": 100,
+  "merge": "pairs",
+  "min_symbols": 2,
+  "rank_sort_algo": "potential",
+  "recall_threshold": 0.1,
+  "response": "first",
+  "response_level": "sentence",
+  "responses": 5
+ },
+ "corpus": {
+  "articles": 1,
+  "paragraphs": 73,
+  "patterns_in_node": 4861,
+  "spans_learned": {
+   "group2": 377,
+   "group3": 315,
+   "merged": 1536,
+   "paragraph": 50,
+   "segment": 2256,
+   "sentence": 415
+  },
+  "symbols": 11108
+ },
+ "kato": "8.1.0",
+ "questions": [
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999987168993,
+    "ends_here": 0.0064940754217172394,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733be284776f41900661182",
+   "n_responses": 5,
+   "question_symbols": 14,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1462,
+     "char_start": 1443,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.9686992311276967e-11,
+      "confidence": 0.75,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -35.56396632219138,
+      "potential": 7.757849519850655,
+      "predictive_information": 0.23194821851750877,
+      "similarity": 0.3157894736842105,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.975833919656678
+     },
+     "paragraph": 19,
+     "pattern": "d5d38e0a146e02ae08a2b059f292fddc2c22fc97",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1454,
+     "char_start": 1443,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.663219930019362e-15,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -46.89097071064231,
+      "potential": 7.016336210994002,
+      "predictive_information": -0.012300185224557569,
+      "similarity": 0.23529411764705882,
+      "snr": -0.5,
+      "tfidf_score": 1.5398951788253552
+     },
+     "paragraph": 19,
+     "pattern": "ec5ad7422d355949f98f04a3b650878e0518ed90",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 573,
+     "char_start": 565,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.4905464772563027e-14,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -45.19053099250121,
+      "potential": 6.578946368213032,
+      "predictive_information": 0.07135097430151013,
+      "similarity": 0.23529411764705882,
+      "snr": -0.5,
+      "tfidf_score": 1.7254461001942782
+     },
+     "paragraph": 49,
+     "pattern": "2d7efddf28f785432ca30fb414277c5854734e88",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 278,
+     "char_start": 262,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 5.990277748523727e-11,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 1,
+      "good_odds": -33.958586144550566,
+      "potential": 6.203264509170472,
+      "predictive_information": 0.04900533354424974,
+      "similarity": 0.3333333333333333,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 1.2588559387124445
+     },
+     "paragraph": 0,
+     "pattern": "894399bbbb916dd97287fb9394265f1ae8d1f62c",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1462,
+     "char_start": 1455,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 6.336664066533913e-18,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -57.1309821719518,
+      "potential": 5.936069194717387,
+      "predictive_information": 0.037514736367196926,
+      "similarity": 0.125,
+      "snr": -0.7333333333333333,
+      "tfidf_score": 2.6341978454971873
+     },
+     "paragraph": 19,
+     "pattern": "4d983e32506847f9fb03b4b71709b2e83c4a46a0",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999993411401,
+    "ends_here": 0.017781211824110268,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733bf84d058e614000b61be",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2224,
+     "char_start": 2216,
+     "level": "segment+sentence",
+     "metrics": {
+      "bayesian_posterior": 2.872621045288588e-13,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -41.662697546760526,
+      "potential": 5.608191449074944,
+      "predictive_information": 0.15664915441336863,
+      "similarity": 0.14285714285714285,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 2.3414817131080348
+     },
+     "paragraph": 12,
+     "pattern": "ddc1ab691bedae00d890ef7a4b66ac5f32e5f51f",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1601,
+     "char_start": 1573,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.0138662512783266e-13,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -43.16519788728971,
+      "potential": 4.530414704049676,
+      "predictive_information": 0.0,
+      "similarity": 0.14285714285714285,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 3.099862434772437
+     },
+     "paragraph": 59,
+     "pattern": "7fb79b5065c87b55e01b1ef1c3bd1d45e048dee6",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1627,
+     "char_start": 1573,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.0138662512783266e-13,
+      "confidence": 1.0,
+      "evidence": 0.125,
+      "frequency": 1,
+      "good_odds": -43.16519788728971,
+      "potential": 4.530414704049676,
+      "predictive_information": 0.015072816873802566,
+      "similarity": 0.10526315789473684,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 0.910611117835454
+     },
+     "paragraph": 59,
+     "pattern": "0b818870f432a4b4c08c79fa3df6fc5fce6ac327",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 944,
+     "char_start": 911,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.0138662512783266e-13,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -43.16519788728971,
+      "potential": 4.2364021036254,
+      "predictive_information": 0.0,
+      "similarity": 0.125,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 1.5546167429125832
+     },
+     "paragraph": 33,
+     "pattern": "bccdc76ff74d224dffef6c1e004ea4de3511b5f5",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 95,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.11889500383994e-12,
+      "confidence": 1.0,
+      "evidence": 0.1111111111111111,
+      "frequency": 1,
+      "good_odds": -39.701062476313325,
+      "potential": 3.942098244276581,
+      "predictive_information": 0.02647432463119406,
+      "similarity": 0.13793103448275862,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 0.3284426461080161
+     },
+     "paragraph": 27,
+     "pattern": "f9e21227391886e27a442940c68cb1118e906957",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 1.0306395800098302e-06,
+    "ends_here": 0.11053186384008043,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733bed24776f41900661188",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 64,
+     "char_start": 29,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.898568037437017e-08,
+      "confidence": 1.0,
+      "evidence": 0.8333333333333334,
+      "frequency": 1,
+      "good_odds": -3.380176257943564,
+      "potential": 9.416482903602446,
+      "predictive_information": 0.0,
+      "similarity": 0.5555555555555556,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.8351569032273761
+     },
+     "paragraph": 48,
+     "pattern": "ab0187c77369af8c9537925e3590acc12a8be7b4",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 867,
+     "char_start": 833,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 9.898568037437017e-08,
+      "confidence": 1.0,
+      "evidence": 0.7142857142857143,
+      "frequency": 1,
+      "good_odds": -3.380176257943564,
+      "potential": 9.416482903602446,
+      "predictive_information": 0.11556898596387248,
+      "similarity": 0.5263157894736842,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.6578353235085178
+     },
+     "paragraph": 19,
+     "pattern": "5d74ba808969b16d38b22308c4060d08bc19befb",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 142,
+     "char_start": 85,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 6.155986063740844e-05,
+      "confidence": 1.0,
+      "evidence": 0.5454545454545454,
+      "frequency": 1,
+      "good_odds": 5.900378157518656,
+      "potential": 9.306923334516995,
+      "predictive_information": 0.11834294171232951,
+      "similarity": 0.5217391304347826,
+      "snr": 0.3333333333333333,
+      "tfidf_score": 0.5059228722883093
+     },
+     "paragraph": 5,
+     "pattern": "d410b1c6a82d5857248d5b81227ab293aba13a37",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 159,
+     "char_start": 85,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 6.155986063740844e-05,
+      "confidence": 1.0,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": 5.900378157518656,
+      "potential": 9.306923334516995,
+      "predictive_information": 0.11834294171232951,
+      "similarity": 0.46153846153846156,
+      "snr": 0.3333333333333333,
+      "tfidf_score": 0.43347654586508183
+     },
+     "paragraph": 5,
+     "pattern": "936b3ebbfd5d33052d7d3aa1a562a79f7a19805b",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 197,
+     "char_start": 85,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 6.155986063740844e-05,
+      "confidence": 1.0,
+      "evidence": 0.2608695652173913,
+      "frequency": 1,
+      "good_odds": 5.900378157518656,
+      "potential": 9.306923334516995,
+      "predictive_information": 0.11834294171232951,
+      "similarity": 0.34285714285714286,
+      "snr": 0.3333333333333333,
+      "tfidf_score": 0.2563679958855717
+     },
+     "paragraph": 5,
+     "pattern": "195ed7a49e60e435b4fba0bc2cfbfe965246bc8a",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": false,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.999999726353598,
+    "ends_here": 0.04944284037364339,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733a6424776f41900660f4e",
+   "n_responses": 5,
+   "question_symbols": 13,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.1326661559410641e-10,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -33.039557852803526,
+      "potential": 7.206676836140678,
+      "predictive_information": 0.02262551654544575,
+      "similarity": 0.35294117647058826,
+      "snr": -0.25,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.663330779705321e-11,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -34.039557852803526,
+      "potential": 6.735487077295149,
+      "predictive_information": 0.0,
+      "similarity": 0.375,
+      "snr": -0.25,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.663330779705321e-11,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -34.039557852803526,
+      "potential": 6.735487077295149,
+      "predictive_information": 0.06698343004479107,
+      "similarity": 0.2857142857142857,
+      "snr": -0.25,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 5.663330779705321e-11,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -34.039557852803526,
+      "potential": 5.85344927602232,
+      "predictive_information": 0.005846544248506494,
+      "similarity": 0.2222222222222222,
+      "snr": -0.25,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 5.663330779705321e-11,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -34.039557852803526,
+      "potential": 5.85344927602232,
+      "predictive_information": 0.005846544248506494,
+      "similarity": 0.3157894736842105,
+      "snr": -0.25,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999903371774932,
+    "ends_here": 0.06632462433951097,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733a70c4776f41900660f62",
+   "n_responses": 5,
+   "question_symbols": 10,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.061244169089193e-07,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -20.073773568141437,
+      "potential": 8.972261431261073,
+      "predictive_information": 0.06080866952068893,
+      "similarity": 0.42857142857142855,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.5306220845445967e-07,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -21.073773568141437,
+      "potential": 8.501071672415543,
+      "predictive_information": 0.0,
+      "similarity": 0.46153846153846156,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.5306220845445967e-07,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -21.073773568141437,
+      "potential": 8.501071672415543,
+      "predictive_information": 0.11669706514292735,
+      "similarity": 0.3333333333333333,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 4.5306220845445967e-07,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -21.073773568141437,
+      "potential": 7.619033871142714,
+      "predictive_information": 0.015713257919721536,
+      "similarity": 0.25,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 4.5306220845445967e-07,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -21.073773568141437,
+      "potential": 7.619033871142714,
+      "predictive_information": 0.015713257919721536,
+      "similarity": 0.375,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": false,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.999999964281098,
+    "ends_here": 0.04342736008052974,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733a7bd4776f41900660f6e",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 78,
+     "char_start": 47,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.246433949990822e-09,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -28.19849694500407,
+      "potential": 5.880508929335894,
+      "predictive_information": 0.142184747229291,
+      "similarity": 0.3,
+      "snr": -0.2,
+      "tfidf_score": 0.7384406417174368
+     },
+     "paragraph": 29,
+     "pattern": "36254f7b7960fcefc726c45e04d5acfd6f89ab81",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 203,
+     "char_start": 172,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.6797534402443863e-12,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -38.44103682035187,
+      "potential": 5.7350134816921114,
+      "predictive_information": 0.1514512900997787,
+      "similarity": 0.23529411764705882,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.355998981549369
+     },
+     "paragraph": 29,
+     "pattern": "81224a8dceee48f750836b4427c7734e3b976a77",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2653328508671344e-09,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -28.71762975791616,
+      "potential": 5.707210575274525,
+      "predictive_information": 0.002235731511327106,
+      "similarity": 0.375,
+      "snr": -0.2,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 84,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.246433949990822e-09,
+      "confidence": 1.0,
+      "evidence": 0.15789473684210525,
+      "frequency": 1,
+      "good_odds": -28.19849694500407,
+      "potential": 5.407988678654021,
+      "predictive_information": 0.08864210745269677,
+      "similarity": 0.1935483870967742,
+      "snr": -0.2,
+      "tfidf_score": 0.31484918635266596
+     },
+     "paragraph": 29,
+     "pattern": "b46ec66f02a04b522110f7d4a9cedfabeb129c75",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 116,
+     "char_start": 0,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 3.246433949990822e-09,
+      "confidence": 1.0,
+      "evidence": 0.1111111111111111,
+      "frequency": 1,
+      "good_odds": -28.19849694500407,
+      "potential": 5.407988678654021,
+      "predictive_information": 0.08864210745269677,
+      "similarity": 0.15384615384615385,
+      "snr": -0.2,
+      "tfidf_score": 0.24176091659295462
+     },
+     "paragraph": 29,
+     "pattern": "86e900ee50ba141b3e5029c0d31eb120aca997b9",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": false,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999361629194,
+    "ends_here": 0.5071146231629484,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.5,
+   "f1@5": 0.5,
+   "id": "5733ac31d058e614000b5ff5",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 267,
+     "char_start": 253,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.628573722696644e-11,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -34.68180636970823,
+      "potential": 6.731250820343558,
+      "predictive_information": 0.4845333433391937,
+      "similarity": 0.18181818181818182,
+      "snr": -0.6,
+      "tfidf_score": 3.990186276317832
+     },
+     "paragraph": 32,
+     "pattern": "c06d0671258579b7e2e3c907013f6b0cdcca12a0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 300,
+     "char_start": 253,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.628573722696644e-11,
+      "confidence": 1.0,
+      "evidence": 0.14285714285714285,
+      "frequency": 1,
+      "good_odds": -34.68180636970823,
+      "potential": 6.731250820343558,
+      "predictive_information": 0.4845333433391937,
+      "similarity": 0.125,
+      "snr": -0.6,
+      "tfidf_score": 0.9438851757136844
+     },
+     "paragraph": 32,
+     "pattern": "24760dae5851c8578e86f5c8e351790720e024a4",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 252,
+     "char_start": 241,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 2.9361719016022454e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.021488232086963,
+      "potential": 6.499701487383317,
+      "predictive_information": 0.0,
+      "similarity": 0.3076923076923077,
+      "snr": -0.2727272727272727,
+      "tfidf_score": 1.55618807868482
+     },
+     "paragraph": 32,
+     "pattern": "b35ea415e4029227b275248809e58e07a3cf7925",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 403,
+     "char_start": 385,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.628573722696644e-11,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -34.68180636970823,
+      "potential": 5.62870356875252,
+      "predictive_information": 0.16087682297456632,
+      "similarity": 0.16666666666666666,
+      "snr": -0.6,
+      "tfidf_score": 2.008436173716791
+     },
+     "paragraph": 44,
+     "pattern": "5c1920e0d7362c2f6dd0cbf31b276a91b8a02223",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 436,
+     "char_start": 385,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.628573722696644e-11,
+      "confidence": 1.0,
+      "evidence": 0.125,
+      "frequency": 1,
+      "good_odds": -34.68180636970823,
+      "potential": 5.62870356875252,
+      "predictive_information": 0.16087682297456632,
+      "similarity": 0.11764705882352941,
+      "snr": -0.6,
+      "tfidf_score": 0.7591866638982308
+     },
+     "paragraph": 44,
+     "pattern": "2b6ac16250744fd58679fe42ada49b55e965d399",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9061539427551162,
+    "ends_here": 0.12278507556604012,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.10526315789473684,
+   "id": "5733ad384776f41900660fef",
+   "n_responses": 5,
+   "question_symbols": 13,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 260,
+     "char_start": 111,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.04690952597033553,
+      "confidence": 0.6666666666666666,
+      "evidence": 0.1935483870967742,
+      "frequency": 1,
+      "good_odds": -4.271803337288734,
+      "potential": 8.214356523920868,
+      "predictive_information": 0.26336290405600177,
+      "similarity": 0.2727272727272727,
+      "snr": 0.2631578947368421,
+      "tfidf_score": 0.23158133157401065
+     },
+     "paragraph": 31,
+     "pattern": "ea523959a78946068070e9ac034c3e0785de709d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 359,
+     "char_start": 111,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 0.04690952597033553,
+      "confidence": 0.6666666666666666,
+      "evidence": 0.12,
+      "frequency": 1,
+      "good_odds": -4.271803337288734,
+      "potential": 8.214356523920868,
+      "predictive_information": 0.26336290405600177,
+      "similarity": 0.19047619047619047,
+      "snr": 0.2631578947368421,
+      "tfidf_score": 0.1615551193679547
+     },
+     "paragraph": 31,
+     "pattern": "193dd3cdb84d481597c98f3c2b96d9366ec15df8",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1054,
+     "char_start": 1015,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.604935079878102e-05,
+      "confidence": 1.0,
+      "evidence": 0.5714285714285714,
+      "frequency": 1,
+      "good_odds": -15.784953603085281,
+      "potential": 7.709778493902951,
+      "predictive_information": 0.15900806343374108,
+      "similarity": 0.4,
+      "snr": -0.058823529411764705,
+      "tfidf_score": 0.7330727636391055
+     },
+     "paragraph": 20,
+     "pattern": "6bbf6d8df89b68eb263b0fe7bdbe630ec6742c8e",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 260,
+     "char_start": 157,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 1.6125315066944693e-12,
+      "confidence": 1.0,
+      "evidence": 0.1,
+      "frequency": 1,
+      "good_odds": -39.03163785923279,
+      "potential": 7.653393753087821,
+      "predictive_information": 0.1502905128794729,
+      "similarity": 0.12121212121212122,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 0.30555765499619186
+     },
+     "paragraph": 31,
+     "pattern": "ff0d20a844a0b3c33ab2b5c7a413765e91968821",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 174,
+     "char_start": 157,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.6125315066944693e-12,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -39.03163785923279,
+      "potential": 7.653393753087821,
+      "predictive_information": 0.1502905128794729,
+      "similarity": 0.25,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 1.8408946518230132
+     },
+     "paragraph": 31,
+     "pattern": "e60b74cec38b5085e494831b4bbb5914084ae1ec",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999999889113,
+    "ends_here": 0.061876069734150815,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733ae924776f41900661017",
+   "n_responses": 5,
+   "question_symbols": 15,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 969,
+     "char_start": 954,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.763616354757553e-16,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -51.68429216349189,
+      "potential": 6.101402614512942,
+      "predictive_information": 0.16420834016571978,
+      "similarity": 0.2222222222222222,
+      "snr": -0.5294117647058824,
+      "tfidf_score": 2.204576385184503
+     },
+     "paragraph": 34,
+     "pattern": "f82511bca029ec818d2a660abc1c75c7d7b931f0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1027,
+     "char_start": 1019,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.763616354757553e-16,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -51.68429216349189,
+      "potential": 6.101402614512942,
+      "predictive_information": 0.0,
+      "similarity": 0.23529411764705882,
+      "snr": -0.5294117647058824,
+      "tfidf_score": 2.7794280009822394
+     },
+     "paragraph": 33,
+     "pattern": "6af731e6e3ed7ce2b28e2caff38c9092d2cac339",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 100,
+     "char_start": 76,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.488470386170928e-19,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -60.95040992630997,
+      "potential": 5.721079182801656,
+      "predictive_information": 0.01745935447410437,
+      "similarity": 0.1,
+      "snr": -0.75,
+      "tfidf_score": 1.3883790062190933
+     },
+     "paragraph": 16,
+     "pattern": "a7359a565f559b10056393a7931eb39592efd92d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.831666164696521e-13,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -41.68341404257825,
+      "potential": 5.675362430255914,
+      "predictive_information": -0.005232511347815737,
+      "similarity": 0.3157894736842105,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.4158330823482604e-13,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -42.68341404257825,
+      "potential": 5.204172671410385,
+      "predictive_information": 0.0,
+      "similarity": 0.3333333333333333,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.5996491153783784,
+    "ends_here": 0.2932815063316461,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733afd3d058e614000b6049",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 969,
+     "char_start": 954,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.5440120096403747e-06,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -18.567075054962334,
+      "potential": 9.305225393396274,
+      "predictive_information": 0.0,
+      "similarity": 0.42857142857142855,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 2.204576385184503
+     },
+     "paragraph": 34,
+     "pattern": "f82511bca029ec818d2a660abc1c75c7d7b931f0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 870,
+     "char_start": 834,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.1145223088633558e-09,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -29.003117819222734,
+      "potential": 7.561397085896143,
+      "predictive_information": 0.20876169612147805,
+      "similarity": 0.23529411764705882,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.1437467813887974
+     },
+     "paragraph": 34,
+     "pattern": "35517e28b093226d60a38307a6226f889781823f",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 68,
+     "char_start": 22,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.1145223088633558e-09,
+      "confidence": 1.0,
+      "evidence": 0.2857142857142857,
+      "frequency": 1,
+      "good_odds": -29.003117819222734,
+      "potential": 6.973371885047591,
+      "predictive_information": 0.2183503713968099,
+      "similarity": 0.2222222222222222,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.2243104644741154
+     },
+     "paragraph": 2,
+     "pattern": "d406b092b9ca27ccc129c3586d3b726a38615480",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 870,
+     "char_start": 820,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.1145223088633558e-09,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -29.003117819222734,
+      "potential": 6.973371885047591,
+      "predictive_information": 0.11595105827302775,
+      "similarity": 0.21052631578947367,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 0.7923062455589042
+     },
+     "paragraph": 34,
+     "pattern": "9f90ae9684555b11aed98e0eac2fc7f8ef99638a",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 921,
+     "char_start": 820,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.1145223088633558e-09,
+      "confidence": 1.0,
+      "evidence": 0.125,
+      "frequency": 1,
+      "good_odds": -29.003117819222734,
+      "potential": 6.973371885047591,
+      "predictive_information": 0.11595105827302775,
+      "similarity": 0.14814814814814814,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 0.45586264738955334
+     },
+     "paragraph": 34,
+     "pattern": "58f3446b723638c968411ae29dee6c221f3f3301",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999995455827586,
+    "ends_here": 0.062414461108711114,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b0fb4776f41900661042",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.530663804751993e-08,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -24.3957016630288,
+      "potential": 8.338555105290233,
+      "predictive_information": 0.05090342141819324,
+      "similarity": 0.4,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2653319023759966e-08,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 7.8673653464447035,
+      "predictive_information": 0.0,
+      "similarity": 0.42857142857142855,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2653319023759966e-08,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 7.8673653464447035,
+      "predictive_information": 0.10722542400640851,
+      "similarity": 0.3157894736842105,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.2653319023759966e-08,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 6.985327545171875,
+      "predictive_information": 0.013153693314539826,
+      "similarity": 0.24,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.2653319023759966e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 6.985327545171875,
+      "predictive_information": 0.013153693314539826,
+      "similarity": 0.35294117647058826,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9981549699615482,
+    "ends_here": 0.08171182712784034,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.2222222222222222,
+   "id": "5733b2fe4776f4190066108f",
+   "n_responses": 5,
+   "question_symbols": 19,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 119,
+     "char_start": 102,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.568158261977482e-08,
+      "confidence": 1.0,
+      "evidence": 0.8333333333333334,
+      "frequency": 1,
+      "good_odds": -23.652818226829393,
+      "potential": 6.864210877188347,
+      "predictive_information": 0.0,
+      "similarity": 0.4,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 1.2627992178211347
+     },
+     "paragraph": 38,
+     "pattern": "b34097925994a8e34ab260bf1935140b167a5477",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 119,
+     "char_start": 70,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 7.568158261977482e-08,
+      "confidence": 1.0,
+      "evidence": 0.45454545454545453,
+      "frequency": 1,
+      "good_odds": -23.652818226829393,
+      "potential": 6.028947807801197,
+      "predictive_information": 0.0,
+      "similarity": 0.3333333333333333,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.6641615639493482
+     },
+     "paragraph": 38,
+     "pattern": "11c6ca923b5ff8e89c56fa5c50dae5a05a16a10b",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 119,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 7.568158261977482e-08,
+      "confidence": 1.0,
+      "evidence": 0.21739130434782608,
+      "frequency": 1,
+      "good_odds": -23.652818226829393,
+      "potential": 5.506000494793591,
+      "predictive_information": 0.0,
+      "similarity": 0.23809523809523808,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.30030401859437883
+     },
+     "paragraph": 38,
+     "pattern": "cda0d94c78d4bb82fb3ca7b1b92f87d055912cba",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 261,
+     "char_start": 0,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.0006149343312346935,
+      "confidence": 1.0,
+      "evidence": 0.12244897959183673,
+      "frequency": 1,
+      "good_odds": -10.66461575183023,
+      "potential": 5.414651261675312,
+      "predictive_information": 0.040645826855526354,
+      "similarity": 0.17647058823529413,
+      "snr": -0.04,
+      "tfidf_score": 0.15648993044196244
+     },
+     "paragraph": 38,
+     "pattern": "f2a703611c62a873a034121ef0b7cd43f097c58a",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 348,
+     "char_start": 0,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 0.0006149343312346935,
+      "confidence": 1.0,
+      "evidence": 0.09230769230769231,
+      "frequency": 1,
+      "good_odds": -10.66461575183023,
+      "potential": 5.414651261675312,
+      "predictive_information": 0.040645826855526354,
+      "similarity": 0.14285714285714285,
+      "snr": -0.04,
+      "tfidf_score": 0.12180519551388877
+     },
+     "paragraph": 38,
+     "pattern": "5ddb3aa35be48413e64e027792fdf46e3576c711",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9998318017628431,
+    "ends_here": 0.06632587925653584,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b3d64776f419006610a3",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.8119615254213093e-05,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -15.751845473254075,
+      "potential": 8.615695880044166,
+      "predictive_information": 0.04683968555186084,
+      "similarity": 0.46153846153846156,
+      "snr": 0.0,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.059807627106546e-06,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 8.144506121198637,
+      "predictive_information": 0.0,
+      "similarity": 0.5,
+      "snr": 0.0,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.059807627106546e-06,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 8.144506121198637,
+      "predictive_information": 0.09654343847481196,
+      "similarity": 0.35294117647058826,
+      "snr": 0.0,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.059807627106546e-06,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 7.262468319925807,
+      "predictive_information": 0.012103604070874012,
+      "similarity": 0.2608695652173913,
+      "snr": 0.0,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.059807627106546e-06,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 7.262468319925807,
+      "predictive_information": 0.012103604070874012,
+      "similarity": 0.4,
+      "snr": 0.0,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.0011460720059162568,
+    "ends_here": 0.022364990657440985,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b5344776f419006610de",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 240,
+     "char_start": 192,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.39954148411571117,
+      "confidence": 1.0,
+      "evidence": 0.7142857142857143,
+      "frequency": 2,
+      "good_odds": 8.445503805511198,
+      "potential": 8.616082220115587,
+      "predictive_information": 0.4223011529286065,
+      "similarity": 0.5263157894736842,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.8135498739240029
+     },
+     "paragraph": 32,
+     "pattern": "37a87270b7b3ef50b830de01583832e5aaadda6a",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 436,
+     "char_start": 336,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.19977074205785558,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": 7.445503805511198,
+      "potential": 8.144892461270057,
+      "predictive_information": 0.2636253412388384,
+      "similarity": 0.37037037037037035,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.589679268745086
+     },
+     "paragraph": 44,
+     "pattern": "a0157d43a79f77ad40d56db00b3812ee5c7afdcb",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 240,
+     "char_start": 214,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.736239923878843e-10,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -21.9979996166978,
+      "potential": 7.090307137976454,
+      "predictive_information": 0.09183041950694401,
+      "similarity": 0.375,
+      "snr": -0.2,
+      "tfidf_score": 1.351722099164486
+     },
+     "paragraph": 32,
+     "pattern": "3c75af25ffd67b52787cad6d45eac5546d4c3905",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 252,
+     "char_start": 133,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.19977074205785558,
+      "confidence": 1.0,
+      "evidence": 0.23809523809523808,
+      "frequency": 1,
+      "good_odds": 7.445503805511198,
+      "potential": 6.996405740862727,
+      "predictive_information": 0.08359989071063771,
+      "similarity": 0.30303030303030304,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.319599602905997
+     },
+     "paragraph": 32,
+     "pattern": "a142c2f81898c005028cd59557e9c059de3358ac",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 240,
+     "char_start": 133,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.19977074205785558,
+      "confidence": 1.0,
+      "evidence": 0.29411764705882354,
+      "frequency": 1,
+      "good_odds": 7.445503805511198,
+      "potential": 6.996405740862727,
+      "predictive_information": 0.08359989071063771,
+      "similarity": 0.3448275862068966,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.37611623780199904
+     },
+     "paragraph": 32,
+     "pattern": "60dd763f3160f97da41a236f5357a3bb85781005",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9998764223022665,
+    "ends_here": 0.009989061475242159,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b5df4776f41900661107",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1263,
+     "char_start": 1174,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 4.119144538649089e-05,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -14.567117427971834,
+      "potential": 9.610292763266973,
+      "predictive_information": 1.1883202005478772,
+      "similarity": 0.2222222222222222,
+      "snr": -0.2,
+      "tfidf_score": 0.5437149995271947
+     },
+     "paragraph": 45,
+     "pattern": "eb09446456f22d62ade2bd142ee871af40004f61",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1245,
+     "char_start": 1174,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.119144538649089e-05,
+      "confidence": 1.0,
+      "evidence": 0.2727272727272727,
+      "frequency": 1,
+      "good_odds": -14.567117427971834,
+      "potential": 9.610292763266973,
+      "predictive_information": 1.1883202005478772,
+      "similarity": 0.2608695652173913,
+      "snr": -0.2,
+      "tfidf_score": 0.6050793595098088
+     },
+     "paragraph": 45,
+     "pattern": "c42e70860a4bb2325dd93b79277d3d921b714b34",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1281,
+     "char_start": 1174,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 4.119144538649089e-05,
+      "confidence": 1.0,
+      "evidence": 0.15789473684210525,
+      "frequency": 1,
+      "good_odds": -14.567117427971834,
+      "potential": 9.610292763266973,
+      "predictive_information": 1.1883202005478772,
+      "similarity": 0.1935483870967742,
+      "snr": -0.2,
+      "tfidf_score": 0.405988479683966
+     },
+     "paragraph": 45,
+     "pattern": "913430482016aed062324e4ffc5a9f6c5848eb45",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 611,
+     "char_start": 589,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.5133577616891485e-11,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -34.07809952688975,
+      "potential": 5.4219986956545405,
+      "predictive_information": 0.010446966222249408,
+      "similarity": 0.35294117647058826,
+      "snr": -0.2,
+      "tfidf_score": 0.783302269306017
+     },
+     "paragraph": 48,
+     "pattern": "a6c071ebd3adcce960d3b775ffdd75e9e33087b9",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 116,
+     "char_start": 86,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 5.5133577616891485e-11,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -34.07809952688975,
+      "potential": 5.4219986956545405,
+      "predictive_information": 0.0038461180295314245,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 0.6693680814557755
+     },
+     "paragraph": 11,
+     "pattern": "43f4e036e000a5a51179a291620af1253dc1ce10",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999908403895,
+    "ends_here": 0.040784186599895515,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b699d058e614000b611a",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 611,
+     "char_start": 589,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.514039123449027e-11,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -34.07809952688975,
+      "potential": 6.828147569057245,
+      "predictive_information": 0.04992705214720754,
+      "similarity": 0.35294117647058826,
+      "snr": -0.2,
+      "tfidf_score": 0.783302269306017
+     },
+     "paragraph": 48,
+     "pattern": "a6c071ebd3adcce960d3b775ffdd75e9e33087b9",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 116,
+     "char_start": 86,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 5.514039123449027e-11,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -34.07809952688975,
+      "potential": 6.828147569057245,
+      "predictive_information": 0.03138628522821269,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 0.6693680814557755
+     },
+     "paragraph": 11,
+     "pattern": "43f4e036e000a5a51179a291620af1253dc1ce10",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 760,
+     "char_start": 750,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 4.3809005527871576e-12,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 4,
+      "good_odds": -37.731909659832354,
+      "potential": 6.796566796710157,
+      "predictive_information": -0.007803187109751611,
+      "similarity": 0.26666666666666666,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.382664310876967
+     },
+     "paragraph": 19,
+     "pattern": "848eda95b7c5be00e0f75bf741a381dfe8dba842",
+     "places": 4
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 197,
+     "char_start": 173,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.681524383338358e-10,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -31.338977678911636,
+      "potential": 6.624823956390902,
+      "predictive_information": 0.052566654357941126,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 0.888233847127745
+     },
+     "paragraph": 50,
+     "pattern": "de60999f3d99bfd1477a2bff72879ca6daa6a723",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 477,
+     "char_start": 467,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.2856754145903637e-12,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 3,
+      "good_odds": -38.1469471591112,
+      "potential": 6.601005377513107,
+      "predictive_information": -0.002883081639998009,
+      "similarity": 0.26666666666666666,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.3439942889399734
+     },
+     "paragraph": 17,
+     "pattern": "abb4fbad19e314b215e55b4a9dabb0b5bd2554e9",
+     "places": 3
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9997306947800837,
+    "ends_here": 0.040766077894906494,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733b7f74776f41900661130",
+   "n_responses": 5,
+   "question_symbols": 10,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 611,
+     "char_start": 589,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.205021685769242e-08,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -25.434243337115028,
+      "potential": 6.81591007188103,
+      "predictive_information": 0.05230646799060441,
+      "similarity": 0.4,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.783302269306017
+     },
+     "paragraph": 48,
+     "pattern": "a6c071ebd3adcce960d3b775ffdd75e9e33087b9",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 116,
+     "char_start": 86,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 2.205021685769242e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.434243337115028,
+      "potential": 6.81591007188103,
+      "predictive_information": 0.032977534186783536,
+      "similarity": 0.375,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.6693680814557755
+     },
+     "paragraph": 11,
+     "pattern": "43f4e036e000a5a51179a291620af1253dc1ce10",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 760,
+     "char_start": 750,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 1.7518883174067563e-09,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 4,
+      "good_odds": -29.08805347005763,
+      "potential": 6.723941335215931,
+      "predictive_information": -0.005959590821069568,
+      "similarity": 0.3076923076923077,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.382664310876967
+     },
+     "paragraph": 19,
+     "pattern": "848eda95b7c5be00e0f75bf741a381dfe8dba842",
+     "places": 4
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 197,
+     "char_start": 173,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.4722131853267687e-07,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -22.695121489136913,
+      "potential": 6.574904736977798,
+      "predictive_information": 0.0523509755135548,
+      "similarity": 0.375,
+      "snr": -0.07692307692307693,
+      "tfidf_score": 0.888233847127745
+     },
+     "paragraph": 50,
+     "pattern": "de60999f3d99bfd1477a2bff72879ca6daa6a723",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 133,
+     "char_start": 84,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.579955170679349e-07,
+      "confidence": 0.6666666666666666,
+      "evidence": 0.4444444444444444,
+      "frequency": 1,
+      "good_odds": -21.413166564857754,
+      "potential": 6.550466112278125,
+      "predictive_information": -0.002435800067785572,
+      "similarity": 0.42105263157894735,
+      "snr": 0.14285714285714285,
+      "tfidf_score": 0.4782269708366734
+     },
+     "paragraph": 53,
+     "pattern": "d4fde4057b0f66871983fcd5b23a6a136be02cae",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": false,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 1.0,
+    "ends_here": 0.042128511055068686,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "57338653d058e614000b5c83",
+   "n_responses": 5,
+   "question_symbols": 22,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2122391911936834e-22,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -71.93691070678979,
+      "potential": 4.783483873147871,
+      "predictive_information": 0.004291567583040421,
+      "similarity": 0.23076923076923078,
+      "snr": -0.52,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 338,
+     "char_start": 300,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.830553636158817e-21,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -68.88820994666946,
+      "potential": 4.674015598985232,
+      "predictive_information": 0.1136720335020677,
+      "similarity": 0.2,
+      "snr": -0.52,
+      "tfidf_score": 0.7699929223353517
+     },
+     "paragraph": 19,
+     "pattern": "a0b79324674574727964ff4e5843a0bd0cc0f618",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 329,
+     "char_start": 300,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.830553636158817e-21,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -68.88820994666946,
+      "potential": 4.674015598985232,
+      "predictive_information": 0.1136720335020677,
+      "similarity": 0.2222222222222222,
+      "snr": -0.52,
+      "tfidf_score": 1.4439424930058775
+     },
+     "paragraph": 19,
+     "pattern": "3ca08f78b8da4ec558efe9cdbf967ca03d994a5d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 738,
+     "char_start": 713,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 3.2894664615135353e-26,
+      "confidence": 1.0,
+      "evidence": 0.2857142857142857,
+      "frequency": 1,
+      "good_odds": -84.65227686358173,
+      "potential": 4.531627993844939,
+      "predictive_information": 0.06054430710828447,
+      "similarity": 0.13793103448275862,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 0.8098451010882949
+     },
+     "paragraph": 55,
+     "pattern": "d2df51727e4af308023b67d2a140d0cb82e7fd76",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 533,
+     "char_start": 494,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.2894664615135353e-26,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -84.65227686358173,
+      "potential": 4.531627993844939,
+      "predictive_information": 0.0571101073349336,
+      "similarity": 0.13333333333333333,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 0.8226857798317162
+     },
+     "paragraph": 55,
+     "pattern": "1691da87cb2a80622a1915dac3324ddb61430800",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 1.0,
+    "ends_here": 0.03113381284246909,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "57338724d058e614000b5c9e",
+   "n_responses": 5,
+   "question_symbols": 22,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 63,
+     "char_start": 45,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.167638380636378e-23,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -73.56284832955942,
+      "potential": 5.350555399967966,
+      "predictive_information": 0.1199676257199907,
+      "similarity": 0.23076923076923078,
+      "snr": -0.52,
+      "tfidf_score": 1.2533286848851566
+     },
+     "paragraph": 25,
+     "pattern": "a48643812fb38d89c9f490284bfc40d4b667f875",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 94,
+     "char_start": 39,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.583819190318189e-23,
+      "confidence": 1.0,
+      "evidence": 0.3,
+      "frequency": 1,
+      "good_odds": -74.56284832955942,
+      "potential": 4.879365641122437,
+      "predictive_information": 0.103364264270827,
+      "similarity": 0.1875,
+      "snr": -0.52,
+      "tfidf_score": 0.5551427602401026
+     },
+     "paragraph": 3,
+     "pattern": "7747cd60a7a2fec995e9cb30f171606fa8c8ca4e",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 57,
+     "char_start": 39,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.583819190318189e-23,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 1,
+      "good_odds": -74.56284832955942,
+      "potential": 4.879365641122437,
+      "predictive_information": 0.103364264270827,
+      "similarity": 0.23076923076923078,
+      "snr": -0.52,
+      "tfidf_score": 1.4190834784213875
+     },
+     "paragraph": 3,
+     "pattern": "40a59d63fdc4689f47b4923b9255e9ccf7e12ee8",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 156,
+     "char_start": 135,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 7.487933183964118e-27,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 5,
+      "good_odds": -86.78749100038064,
+      "potential": 4.757355271333706,
+      "predictive_information": 0.051072299669748154,
+      "similarity": 0.14814814814814814,
+      "snr": -0.6666666666666666,
+      "tfidf_score": 0.8110609173840668
+     },
+     "paragraph": 0,
+     "pattern": "19ad67da574700cac0ee3172120000592dae4237",
+     "places": 5
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 161,
+     "char_start": 140,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.2224456854945095e-21,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -67.37576440958831,
+      "potential": 4.72181341429728,
+      "predictive_information": 0.0,
+      "similarity": 0.24,
+      "snr": -0.52,
+      "tfidf_score": 2.019950851624657
+     },
+     "paragraph": 10,
+     "pattern": "5df5d758008d65f3b6d5055fdc1202d7e4aacef1",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999998858471,
+    "ends_here": 0.06247307138825846,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573387acd058e614000b5cb4",
+   "n_responses": 5,
+   "question_symbols": 14,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.66333232880938e-12,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -37.36148594769088,
+      "potential": 7.817277188712914,
+      "predictive_information": 0.04040759594163608,
+      "similarity": 0.3333333333333333,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.83166616440469e-12,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 7.346087429867385,
+      "predictive_information": 0.0,
+      "similarity": 0.35294117647058826,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.83166616440469e-12,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 7.346087429867385,
+      "predictive_information": 0.08777091278824024,
+      "similarity": 0.2727272727272727,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.83166616440469e-12,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 6.464049628594556,
+      "predictive_information": 0.010441520624469458,
+      "similarity": 0.21428571428571427,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.83166616440469e-12,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 6.464049628594556,
+      "predictive_information": 0.010441520624469458,
+      "similarity": 0.3,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": true,
+   "ensemble": {
+    "chance_posterior": 0.9995557588545563,
+    "ends_here": 0.03849408848714547,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573388ce4776f41900660cc6",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 330,
+     "char_start": 300,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.4258920104745725e-16,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -50.257644136054296,
+      "potential": 5.812362894082406,
+      "predictive_information": 0.020262123209583892,
+      "similarity": 0.11764705882352941,
+      "snr": -0.6923076923076923,
+      "tfidf_score": 1.4248670364865594
+     },
+     "paragraph": 38,
+     "pattern": "c4eedc18ba7687d4b614240793cfbe118d0d4c87",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 609,
+     "char_start": 486,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.00014807690263617568,
+      "confidence": 1.0,
+      "evidence": 0.22727272727272727,
+      "frequency": 1,
+      "good_odds": -12.720724709249573,
+      "potential": 5.734595548848659,
+      "predictive_information": 0.060061251145858904,
+      "similarity": 0.29411764705882354,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.2942341250460203
+     },
+     "paragraph": 12,
+     "pattern": "d18b8a060adf404b7fcf8c2c5a29a1ae909a5377",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 646,
+     "char_start": 486,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.00014807690263617568,
+      "confidence": 1.0,
+      "evidence": 0.16129032258064516,
+      "frequency": 1,
+      "good_odds": -12.720724709249573,
+      "potential": 5.734595548848659,
+      "predictive_information": 0.060061251145858904,
+      "similarity": 0.23255813953488372,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.2157623062518282
+     },
+     "paragraph": 12,
+     "pattern": "94a4312e9f8022de97b32e177ecd5f6b1fa7005f",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 787,
+     "char_start": 723,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.984651210475554e-13,
+      "confidence": 1.0,
+      "evidence": 0.14285714285714285,
+      "frequency": 1,
+      "good_odds": -39.86471215513358,
+      "potential": 5.566121822593233,
+      "predictive_information": 0.021008677451672092,
+      "similarity": 0.15384615384615385,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.3653847406037308
+     },
+     "paragraph": 12,
+     "pattern": "daceef7c511543f176122e99083031e5df6b8cb9",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 843,
+     "char_start": 723,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.984651210475554e-13,
+      "confidence": 1.0,
+      "evidence": 0.07692307692307693,
+      "frequency": 1,
+      "good_odds": -39.86471215513358,
+      "potential": 5.566121822593233,
+      "predictive_information": 0.021008677451672092,
+      "similarity": 0.10526315789473684,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.22654143700096527
+     },
+     "paragraph": 12,
+     "pattern": "4202a87dc2c1eeeacdd7b65a400a5aae7ed74e9e",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.009059479599651556,
+    "ends_here": 0.052291261277478684,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "57338a51d058e614000b5cf4",
+   "n_responses": 5,
+   "question_symbols": 17,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 138,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.829397427094141e-14,
+      "confidence": 1.0,
+      "evidence": 0.17391304347826086,
+      "frequency": 1,
+      "good_odds": -38.84926869706898,
+      "potential": 6.879206622371719,
+      "predictive_information": 0.22780214339322546,
+      "similarity": 0.2,
+      "snr": -0.23809523809523808,
+      "tfidf_score": 0.30225547882407355
+     },
+     "paragraph": 58,
+     "pattern": "fa1da4acec72609f5b418b998020e36e412a6661",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 64,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.829397427094141e-14,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -38.84926869706898,
+      "potential": 6.879206622371719,
+      "predictive_information": 0.22780214339322546,
+      "similarity": 0.27586206896551724,
+      "snr": -0.23809523809523808,
+      "tfidf_score": 0.426232189625011
+     },
+     "paragraph": 58,
+     "pattern": "5027b16d00e3bc94dea4ce675262de15b5343c7a",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 48,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.829397427094141e-14,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -38.84926869706898,
+      "potential": 6.879206622371719,
+      "predictive_information": 0.22780214339322546,
+      "similarity": 0.2962962962962963,
+      "snr": -0.23809523809523808,
+      "tfidf_score": 0.4760616799959399
+     },
+     "paragraph": 58,
+     "pattern": "411afd391c8ce97bbef899b98f853a6906ef8434",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2015,
+     "char_start": 1925,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.19818810407971774,
+      "confidence": 0.7272727272727273,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": 4.451298379010343,
+      "potential": 6.38555510044109,
+      "predictive_information": 0.24951467838894453,
+      "similarity": 0.48484848484848486,
+      "snr": 0.28,
+      "tfidf_score": 0.42829590646956706
+     },
+     "paragraph": 12,
+     "pattern": "78184f2ea1d2bd6188354353fa581f3fcb4875cc",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2082,
+     "char_start": 1925,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.19818810407971774,
+      "confidence": 0.7272727272727273,
+      "evidence": 0.26666666666666666,
+      "frequency": 1,
+      "good_odds": 4.451298379010343,
+      "potential": 6.38555510044109,
+      "predictive_information": 0.24951467838894453,
+      "similarity": 0.3404255319148936,
+      "snr": 0.28,
+      "tfidf_score": 0.23425909488237873
+     },
+     "paragraph": 12,
+     "pattern": "33e0f5e97868033e30275d556e6e56ccb572dc81",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9984027660914803,
+    "ends_here": 0.06900797506204405,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.13333333333333333,
+   "id": "573393184776f41900660da6",
+   "n_responses": 5,
+   "question_symbols": 8,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 443,
+     "char_start": 414,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.529057397983856e-06,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -17.75005158248018,
+      "potential": 8.82395899392147,
+      "predictive_information": 0.5188693857354872,
+      "similarity": 0.3076923076923077,
+      "snr": -0.2,
+      "tfidf_score": 1.3191674001654643
+     },
+     "paragraph": 24,
+     "pattern": "ff84fd77e0e73fc9c6c734d28b9381d08e31780f",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 119,
+     "char_start": 9,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 4.529057397983856e-06,
+      "confidence": 1.0,
+      "evidence": 0.06666666666666667,
+      "frequency": 1,
+      "good_odds": -17.75005158248018,
+      "potential": 8.82395899392147,
+      "predictive_information": 0.14570119220565597,
+      "similarity": 0.10526315789473684,
+      "snr": -0.2,
+      "tfidf_score": 0.2665147981796108
+     },
+     "paragraph": 14,
+     "pattern": "d6c28d199e67ae835a8ef7cf5b353842a9eae9d4",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 246,
+     "char_start": 229,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.529057397983856e-06,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -17.75005158248018,
+      "potential": 8.82395899392147,
+      "predictive_information": 0.0,
+      "similarity": 0.4,
+      "snr": -0.2,
+      "tfidf_score": 3.5634699458993095
+     },
+     "paragraph": 4,
+     "pattern": "bd7fefd15c4b126849942f2c08a5447e73ae5d2d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 533,
+     "char_start": 414,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 4.529057397983856e-06,
+      "confidence": 1.0,
+      "evidence": 0.09523809523809523,
+      "frequency": 1,
+      "good_odds": -17.75005158248018,
+      "potential": 8.82395899392147,
+      "predictive_information": 0.5188693857354872,
+      "similarity": 0.13793103448275862,
+      "snr": -0.2,
+      "tfidf_score": 0.33724085899066614
+     },
+     "paragraph": 24,
+     "pattern": "ac8461b15456f7251f9a13e2aad65839cb937c39",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 464,
+     "char_start": 414,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 4.529057397983856e-06,
+      "confidence": 1.0,
+      "evidence": 0.2222222222222222,
+      "frequency": 1,
+      "good_odds": -17.75005158248018,
+      "potential": 8.82395899392147,
+      "predictive_information": 0.5188693857354872,
+      "similarity": 0.23529411764705882,
+      "snr": -0.2,
+      "tfidf_score": 0.6980173327286295
+     },
+     "paragraph": 24,
+     "pattern": "ac509220971f4122eb1777d7446ddeaf99773301",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.999999999996255,
+    "ends_here": 0.05762044531498863,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573393e1d058e614000b5dc2",
+   "n_responses": 5,
+   "question_symbols": 15,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.8316661647173155e-13,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -41.68341404257825,
+      "potential": 7.864297886190018,
+      "predictive_information": 0.03874732670716905,
+      "similarity": 0.3157894736842105,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.4158330823586577e-13,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -42.68341404257825,
+      "potential": 7.3931081273444885,
+      "predictive_information": 0.0,
+      "similarity": 0.3333333333333333,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.4158330823586577e-13,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -42.68341404257825,
+      "potential": 7.3931081273444885,
+      "predictive_information": 0.09505517946491153,
+      "similarity": 0.2608695652173913,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.4158330823586577e-13,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -42.68341404257825,
+      "potential": 6.51107032607166,
+      "predictive_information": 0.010012498925705222,
+      "similarity": 0.20689655172413793,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.4158330823586577e-13,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -42.68341404257825,
+      "potential": 6.51107032607166,
+      "predictive_information": 0.010012498925705222,
+      "similarity": 0.2857142857142857,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999999999996,
+    "ends_here": 0.1485478620263901,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573394c84776f41900660ddf",
+   "n_responses": 5,
+   "question_symbols": 18,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 170,
+     "char_start": 139,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 1.226588039834543e-16,
+      "confidence": 0.75,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -52.856198729410906,
+      "potential": 5.629023221974869,
+      "predictive_information": 0.0069225194126849455,
+      "similarity": 0.2608695652173913,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.1497874055141222
+     },
+     "paragraph": 25,
+     "pattern": "cfb138b5a3fe50becc5f8349d375ef04555442f1",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.5395827059099205e-17,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -54.64919832724033,
+      "potential": 5.133504989910584,
+      "predictive_information": 0.008811347988122048,
+      "similarity": 0.2727272727272727,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 62,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.7412992455302717e-19,
+      "confidence": 1.0,
+      "evidence": 0.16666666666666666,
+      "frequency": 1,
+      "good_odds": -62.31646964872529,
+      "potential": 5.034074546559177,
+      "predictive_information": 0.0039982474090641835,
+      "similarity": 0.13333333333333333,
+      "snr": -0.6,
+      "tfidf_score": 0.4712749837212118
+     },
+     "paragraph": 10,
+     "pattern": "4d44627546e50b4863bd5f9b173070f7a4817194",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 58,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.7412992455302717e-19,
+      "confidence": 1.0,
+      "evidence": 0.18181818181818182,
+      "frequency": 1,
+      "good_odds": -62.31646964872529,
+      "potential": 5.034074546559177,
+      "predictive_information": 0.0039982474090641835,
+      "similarity": 0.13793103448275862,
+      "snr": -0.6,
+      "tfidf_score": 0.5394239753369627
+     },
+     "paragraph": 10,
+     "pattern": "3f5e9c457423651e6ad4bd3bc16e276c34adf5a1",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.7697913529549602e-17,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -55.64919832724033,
+      "potential": 4.662315231065055,
+      "predictive_information": 0.0,
+      "similarity": 0.2857142857142857,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999999999825,
+    "ends_here": 0.05182368836387326,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733974d4776f41900660e18",
+   "n_responses": 5,
+   "question_symbols": 20,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 727,
+     "char_start": 711,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.428870695736325e-24,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 2,
+      "good_odds": -77.57933540004254,
+      "potential": 5.858374720517508,
+      "predictive_information": 0.18801548474307536,
+      "similarity": 0.16666666666666666,
+      "snr": -0.6363636363636364,
+      "tfidf_score": 1.1633504400059294
+     },
+     "paragraph": 44,
+     "pattern": "e65e2181322c612c1b301af293aa069a524cd09b",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 74,
+     "char_start": 61,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.867294818684951e-22,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -70.10655043940984,
+      "potential": 5.605575828648469,
+      "predictive_information": -0.0227764591373927,
+      "similarity": 0.17391304347826086,
+      "snr": -0.6363636363636364,
+      "tfidf_score": 1.7642691038105702
+     },
+     "paragraph": 44,
+     "pattern": "cbfeb647f89bbe0d1a2264a2970f30e9b63bef2f",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 493,
+     "char_start": 480,
+     "level": "segment+sentence",
+     "metrics": {
+      "bayesian_posterior": 7.867294818684951e-22,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -70.10655043940984,
+      "potential": 5.605575828648469,
+      "predictive_information": -0.014360577200377407,
+      "similarity": 0.17391304347826086,
+      "snr": -0.6363636363636364,
+      "tfidf_score": 1.8029391257475638
+     },
+     "paragraph": 68,
+     "pattern": "b624c5d0e6b2d445a59cda50bb4eeaeb99761d34",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 938,
+     "char_start": 920,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2144353478681626e-24,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -78.57933540004254,
+      "potential": 5.387184961671979,
+      "predictive_information": 0.11957721180771064,
+      "similarity": 0.15384615384615385,
+      "snr": -0.6363636363636364,
+      "tfidf_score": 0.8129225180512218
+     },
+     "paragraph": 19,
+     "pattern": "fdc1669cb360613e30fb659778316f323ab8daf0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 240,
+     "char_start": 227,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2144353478681626e-24,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -78.57933540004254,
+      "potential": 5.387184961671979,
+      "predictive_information": 0.08474396094828185,
+      "similarity": 0.16666666666666666,
+      "snr": -0.6363636363636364,
+      "tfidf_score": 1.0402555291197286
+     },
+     "paragraph": 12,
+     "pattern": "f861f6b3d163a5391c42eb3d8a7e530952817003",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999980836336,
+    "ends_here": 0.05474859152958799,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573398164776f41900660e22",
+   "n_responses": 5,
+   "question_symbols": 18,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.539582699126785e-17,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -54.64919832724033,
+      "potential": 7.534488462367467,
+      "predictive_information": 0.03679268176572223,
+      "similarity": 0.2727272727272727,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.7697913495633924e-17,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -55.64919832724033,
+      "potential": 7.063298703521937,
+      "predictive_information": 0.0,
+      "similarity": 0.2857142857142857,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.7697913495633924e-17,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -55.64919832724033,
+      "potential": 7.063298703521937,
+      "predictive_information": 0.08726693733651407,
+      "similarity": 0.23076923076923078,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.7697913495633924e-17,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -55.64919832724033,
+      "potential": 6.181260902249107,
+      "predictive_information": 0.009507409103011705,
+      "similarity": 0.1875,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.7697913495633924e-17,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -55.64919832724033,
+      "potential": 6.181260902249107,
+      "predictive_information": 0.009507409103011705,
+      "similarity": 0.25,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999986189073172,
+    "ends_here": 0.03799231004312057,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573398ebd058e614000b5e68",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 820,
+     "char_start": 788,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.18404688997969e-07,
+      "confidence": 1.0,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": -21.5826330897768,
+      "potential": 6.372019602200032,
+      "predictive_information": 0.10723022081891308,
+      "similarity": 0.3333333333333333,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.7874444586509778
+     },
+     "paragraph": 55,
+     "pattern": "fa12121d28511a96703794378a5b06c34cefd13d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 925,
+     "char_start": 788,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 3.18404688997969e-07,
+      "confidence": 1.0,
+      "evidence": 0.1111111111111111,
+      "frequency": 1,
+      "good_odds": -21.5826330897768,
+      "potential": 6.372019602200032,
+      "predictive_information": 0.10723022081891308,
+      "similarity": 0.15789473684210525,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.23665924827909443
+     },
+     "paragraph": 55,
+     "pattern": "c99a9322c14297325e9d21f64c1b8cd7ba935a7c",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 866,
+     "char_start": 788,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.18404688997969e-07,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -21.5826330897768,
+      "potential": 6.372019602200032,
+      "predictive_information": 0.10723022081891308,
+      "similarity": 0.24,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.4802910598887694
+     },
+     "paragraph": 55,
+     "pattern": "af3c1c85422a51c45b3ff6bc5bc5140e20291185",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 590,
+     "char_start": 577,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.84229142103108e-12,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 3,
+      "good_odds": -36.56414091220195,
+      "potential": 5.569579939212692,
+      "predictive_information": 0.0,
+      "similarity": 0.2857142857142857,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.2032677120907447
+     },
+     "paragraph": 33,
+     "pattern": "a0778e38e7e1c62296c6b1a688f3dc596a14888a",
+     "places": 3
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 26,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.2807638070103484e-12,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -38.14910341292311,
+      "potential": 5.557793341779375,
+      "predictive_information": 0.01492812592440984,
+      "similarity": 0.25,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.0272793130241276
+     },
+     "paragraph": 54,
+     "pattern": "ff76d345d0b1de8f7af4c0cc8ea0b85be6317d2d",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9592247122281882,
+    "ends_here": 0.03710412135246024,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.19354838709677416,
+   "id": "57339a5bd058e614000b5e93",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1054,
+     "char_start": 1015,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 0.006795725615717091,
+      "confidence": 1.0,
+      "evidence": 0.5714285714285714,
+      "frequency": 1,
+      "good_odds": -7.141097413310558,
+      "potential": 9.334561365012933,
+      "predictive_information": 0.5431873919663388,
+      "similarity": 0.4444444444444444,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.7330727636391055
+     },
+     "paragraph": 20,
+     "pattern": "6bbf6d8df89b68eb263b0fe7bdbe630ec6742c8e",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1054,
+     "char_start": 993,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.006795725615717091,
+      "confidence": 1.0,
+      "evidence": 0.36363636363636365,
+      "frequency": 1,
+      "good_odds": -7.141097413310558,
+      "potential": 8.74653616416438,
+      "predictive_information": 0.3016987987222193,
+      "similarity": 0.36363636363636365,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.49256197653413186
+     },
+     "paragraph": 20,
+     "pattern": "dcd63d6696a13f16cbba9eff4d582d5a783027fe",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1265,
+     "char_start": 922,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.006795725615717091,
+      "confidence": 1.0,
+      "evidence": 0.06557377049180328,
+      "frequency": 1,
+      "good_odds": -7.141097413310558,
+      "potential": 8.265424636197382,
+      "predictive_information": 0.18647881432034252,
+      "similarity": 0.1111111111111111,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.12504698954704638
+     },
+     "paragraph": 20,
+     "pattern": "971c2d7b8d869ba7f09495d27cf4cc174fa2f263",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1054,
+     "char_start": 922,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.006795725615717091,
+      "confidence": 1.0,
+      "evidence": 0.17391304347826086,
+      "frequency": 1,
+      "good_odds": -7.141097413310558,
+      "potential": 8.265424636197382,
+      "predictive_information": 0.18647881432034252,
+      "similarity": 0.23529411764705882,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.2741586687087032
+     },
+     "paragraph": 20,
+     "pattern": "871ae90fa31a6a7f0e5e6a25a922215482edf35d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1113,
+     "char_start": 922,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.006795725615717091,
+      "confidence": 1.0,
+      "evidence": 0.11764705882352941,
+      "frequency": 1,
+      "good_odds": -7.141097413310558,
+      "potential": 8.265424636197382,
+      "predictive_information": 0.18647881432034252,
+      "similarity": 0.17777777777777778,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.19032584615156603
+     },
+     "paragraph": 20,
+     "pattern": "8469f1da7f4538e805f0bd790f64fbbf7e8120d1",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9982632794511656,
+    "ends_here": 0.0073470391084076315,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.3846153846153846,
+   "id": "57339b36d058e614000b5ea6",
+   "n_responses": 5,
+   "question_symbols": 8,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1070,
+     "char_start": 1045,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 0.0015028709288363636,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -9.375555436788662,
+      "potential": 7.352800480242897,
+      "predictive_information": 0.10349213393723664,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 1.9651142451643233
+     },
+     "paragraph": 21,
+     "pattern": "5a6e93f33cf6f672aebb57fb1e96d83c73873420",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1134,
+     "char_start": 1045,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.00011683069281495542,
+      "confidence": 0.5,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -13.060785305988528,
+      "potential": 5.983455326368968,
+      "predictive_information": 0.26461112279073123,
+      "similarity": 0.2608695652173913,
+      "snr": 0.09090909090909091,
+      "tfidf_score": 0.44801341462548405
+     },
+     "paragraph": 21,
+     "pattern": "1679497102190f75a2013549750c1ea29d33fd28",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 131,
+     "char_start": 120,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.280431080415071e-10,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 2,
+      "good_odds": -32.860143610966745,
+      "potential": 5.511159231681888,
+      "predictive_information": 0.08515690627626685,
+      "similarity": 0.2,
+      "snr": -0.5555555555555556,
+      "tfidf_score": 3.1412041072350476
+     },
+     "paragraph": 38,
+     "pattern": "633a0a8feaab78bcd195c8475e16fdc626caed45",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1134,
+     "char_start": 964,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.00011683069281495542,
+      "confidence": 0.5,
+      "evidence": 0.1111111111111111,
+      "frequency": 1,
+      "good_odds": -13.060785305988528,
+      "potential": 5.386587641297128,
+      "predictive_information": 0.14567725636917728,
+      "similarity": 0.17142857142857143,
+      "snr": 0.09090909090909091,
+      "tfidf_score": 0.2573074339868722
+     },
+     "paragraph": 21,
+     "pattern": "e15c904523dd53b8b2fcfc4f4be2e27fb54f62e2",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 137,
+     "char_start": 129,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.885566317049585e-10,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -32.301775320257306,
+      "potential": 5.077632516143341,
+      "predictive_information": 0.010636884651313997,
+      "similarity": 0.2,
+      "snr": -0.5555555555555556,
+      "tfidf_score": 2.2864231156659796
+     },
+     "paragraph": 16,
+     "pattern": "cc23fceae61c6756c198fb4ba8ba64194a1a5153",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.6069897979700397,
+    "ends_here": 0.009492534876442632,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.1142857142857143,
+   "f1@5": 0.1818181818181818,
+   "id": "5733a3cbd058e614000b5f3f",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 196,
+     "char_start": 0,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.005594344063811914,
+      "confidence": 1.0,
+      "evidence": 0.0975609756097561,
+      "frequency": 1,
+      "good_odds": -6.761559472953657,
+      "potential": 7.660459698272502,
+      "predictive_information": 0.08374993542933586,
+      "similarity": 0.16,
+      "snr": 0.23076923076923078,
+      "tfidf_score": 0.17587563073671827
+     },
+     "paragraph": 18,
+     "pattern": "dcea2077cbf03abc8b67167a00609dccb2d02c7a",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 960,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.005594344063811914,
+      "confidence": 1.0,
+      "evidence": 0.36363636363636365,
+      "frequency": 1,
+      "good_odds": -6.761559472953657,
+      "potential": 7.660459698272502,
+      "predictive_information": 0.14834460652487866,
+      "similarity": 0.4,
+      "snr": 0.23076923076923078,
+      "tfidf_score": 0.5301780467264069
+     },
+     "paragraph": 15,
+     "pattern": "d3fa0191d38586713377208f4f7e6211589510fc",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 107,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.005594344063811914,
+      "confidence": 1.0,
+      "evidence": 0.21052631578947367,
+      "frequency": 1,
+      "good_odds": -6.761559472953657,
+      "potential": 7.660459698272502,
+      "predictive_information": 0.10926502783989317,
+      "similarity": 0.2857142857142857,
+      "snr": 0.23076923076923078,
+      "tfidf_score": 0.31427491860845586
+     },
+     "paragraph": 55,
+     "pattern": "c8a4b16f70e855bac49d8ac0fbfec26e8ec21a70",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 630,
+     "char_start": 599,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.005594344063811914,
+      "confidence": 1.0,
+      "evidence": 0.4444444444444444,
+      "frequency": 1,
+      "good_odds": -6.761559472953657,
+      "potential": 7.660459698272502,
+      "predictive_information": 0.08547562945073363,
+      "similarity": 0.4444444444444444,
+      "snr": 0.23076923076923078,
+      "tfidf_score": 0.5845462322883802
+     },
+     "paragraph": 16,
+     "pattern": "c059986f1507ddf25716adfc50c94e309ea4c7dc",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 833,
+     "char_start": 599,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.005594344063811914,
+      "confidence": 1.0,
+      "evidence": 0.08163265306122448,
+      "frequency": 1,
+      "good_odds": -6.761559472953657,
+      "potential": 7.660459698272502,
+      "predictive_information": 0.08547562945073363,
+      "similarity": 0.13793103448275862,
+      "snr": 0.23076923076923078,
+      "tfidf_score": 0.14934218854537848
+     },
+     "paragraph": 16,
+     "pattern": "b6d171d36e348655cac2c0da270e73171daecbe3",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": false,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9994446489202244,
+    "ends_here": 0.010299396643119373,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733a4c54776f41900660f2d",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 257,
+     "char_start": 218,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.030329566782345e-05,
+      "confidence": 1.0,
+      "evidence": 0.4444444444444444,
+      "frequency": 1,
+      "good_odds": -14.278186126978937,
+      "potential": 10.075660067569451,
+      "predictive_information": 0.8492088548858198,
+      "similarity": 0.4,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.6085793936743571
+     },
+     "paragraph": 68,
+     "pattern": "ab2c1977287657edfd8a2f7c78298f94742ff3b8",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 232,
+     "char_start": 199,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.030329566782345e-05,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -14.278186126978937,
+      "potential": 10.075660067569451,
+      "predictive_information": 1.5428033822992873,
+      "similarity": 0.47058823529411764,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.8708565195716546
+     },
+     "paragraph": 28,
+     "pattern": "95769e08896bb04e62eefdcbd1ed95cf785eb011",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 257,
+     "char_start": 203,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 5.030329566782345e-05,
+      "confidence": 1.0,
+      "evidence": 0.36363636363636365,
+      "frequency": 1,
+      "good_odds": -14.278186126978937,
+      "potential": 9.571638466842119,
+      "predictive_information": 0.5130039558625545,
+      "similarity": 0.36363636363636365,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.5481782984013454
+     },
+     "paragraph": 68,
+     "pattern": "afcba8fbfcbd0657a1a004d3a0fc885bea892622",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 288,
+     "char_start": 187,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 5.030329566782345e-05,
+      "confidence": 1.0,
+      "evidence": 0.23529411764705882,
+      "frequency": 1,
+      "good_odds": -14.278186126978937,
+      "potential": 9.571638466842119,
+      "predictive_information": 0.9320018670131268,
+      "similarity": 0.2857142857142857,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.4015151406887288
+     },
+     "paragraph": 28,
+     "pattern": "7a9286f8f98f303ed1fe002d6f06ef599a9d2947",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 479,
+     "char_start": 203,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 5.030329566782345e-05,
+      "confidence": 1.0,
+      "evidence": 0.07547169811320754,
+      "frequency": 1,
+      "good_odds": -14.278186126978937,
+      "potential": 9.571638466842119,
+      "predictive_information": 0.5130039558625545,
+      "similarity": 0.125,
+      "snr": 0.06666666666666667,
+      "tfidf_score": 0.1518319172421773
+     },
+     "paragraph": 68,
+     "pattern": "4b6844e48f8dc3610d418d9740826d69b2a930d7",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999996293294,
+    "ends_here": 0.05418040745775097,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733a55a4776f41900660f3b",
+   "n_responses": 5,
+   "question_symbols": 14,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.663332327356635e-12,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -37.36148594769088,
+      "potential": 7.936068357936209,
+      "predictive_information": 0.03721547080487165,
+      "similarity": 0.3333333333333333,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.8316661636783176e-12,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 7.46487859909068,
+      "predictive_information": 0.0,
+      "similarity": 0.35294117647058826,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.8316661636783176e-12,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 7.46487859909068,
+      "predictive_information": 0.09383268551910393,
+      "similarity": 0.2727272727272727,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.8316661636783176e-12,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 6.582840797817851,
+      "predictive_information": 0.009616659860677541,
+      "similarity": 0.21428571428571427,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.8316661636783176e-12,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -38.36148594769088,
+      "potential": 6.582840797817851,
+      "predictive_information": 0.009616659860677541,
+      "similarity": 0.3,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9997895681086122,
+    "ends_here": 0.0583887917565917,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733adb64776f41900661002",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.8118849867911023e-05,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -15.751845473254075,
+      "potential": 9.252217614987648,
+      "predictive_information": 0.06471447142759391,
+      "similarity": 0.46153846153846156,
+      "snr": 0.0,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.059424933955511e-06,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 8.781027856142119,
+      "predictive_information": 0.0,
+      "similarity": 0.5,
+      "snr": 0.0,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.059424933955511e-06,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 8.781027856142119,
+      "predictive_information": 0.12251889586355126,
+      "similarity": 0.35294117647058826,
+      "snr": 0.0,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.059424933955511e-06,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 7.89899005486929,
+      "predictive_information": 0.016722536255036162,
+      "similarity": 0.2608695652173913,
+      "snr": 0.0,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 9.059424933955511e-06,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -16.751845473254075,
+      "potential": 7.89899005486929,
+      "predictive_information": 0.016722536255036162,
+      "similarity": 0.4,
+      "snr": 0.0,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.30634692177031786,
+    "ends_here": 0.1043495258852179,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.4615384615384615,
+   "id": "5733b496d058e614000b60d0",
+   "n_responses": 5,
+   "question_symbols": 12,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 196,
+     "char_start": 157,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 0.3466261904608014,
+      "confidence": 1.0,
+      "evidence": 0.5714285714285714,
+      "frequency": 1,
+      "good_odds": 0.1782143111721659,
+      "potential": 8.062908407164123,
+      "predictive_information": 0.0,
+      "similarity": 0.42105263157894735,
+      "snr": 0.0,
+      "tfidf_score": 1.2979123856602668
+     },
+     "paragraph": 42,
+     "pattern": "fd96d6ae1137808710416d03f38a8ed502dc3fb2",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 208,
+     "char_start": 157,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.3466261904608014,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": 0.1782143111721659,
+      "potential": 8.062908407164123,
+      "predictive_information": 0.4567841390310616,
+      "similarity": 0.3333333333333333,
+      "snr": 0.0,
+      "tfidf_score": 0.6715798540783283
+     },
+     "paragraph": 42,
+     "pattern": "3e2e7ef7ce2a1c1247c8cde99f153626a8823da2",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 490,
+     "char_start": 157,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.00010017432680300924,
+      "confidence": 0.5,
+      "evidence": 0.08771929824561403,
+      "frequency": 1,
+      "good_odds": -11.578437825064395,
+      "potential": 7.049834760435707,
+      "predictive_information": 0.3907014088293135,
+      "similarity": 0.14492753623188406,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.1511391564897435
+     },
+     "paragraph": 42,
+     "pattern": "d84f9bdb4a29fc2d46d900b6f441131671de344d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 229,
+     "char_start": 157,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 0.00010017432680300924,
+      "confidence": 0.5,
+      "evidence": 0.29411764705882354,
+      "frequency": 1,
+      "good_odds": -11.578437825064395,
+      "potential": 7.049834760435707,
+      "predictive_information": 0.3907014088293135,
+      "similarity": 0.3448275862068966,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.42335446153423595
+     },
+     "paragraph": 42,
+     "pattern": "9a45207915d1d2240e2a2bf135671cce843cc9f4",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 299,
+     "char_start": 157,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 0.00010017432680300924,
+      "confidence": 0.5,
+      "evidence": 0.17857142857142858,
+      "frequency": 1,
+      "good_odds": -11.578437825064395,
+      "potential": 7.049834760435707,
+      "predictive_information": 0.3907014088293135,
+      "similarity": 0.25,
+      "snr": 0.17647058823529413,
+      "tfidf_score": 0.2555388245387955
+     },
+     "paragraph": 42,
+     "pattern": "9248c6875b781e5b146b7a4866b6e7a10c7810d2",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9994710713909793,
+    "ends_here": 0.03888273040297427,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573382a14776f41900660c30",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 95,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 8.157010855017421e-07,
+      "confidence": 1.0,
+      "evidence": 0.16666666666666666,
+      "frequency": 1,
+      "good_odds": -20.22469280768616,
+      "potential": 7.326132295677351,
+      "predictive_information": 0.03307908965439127,
+      "similarity": 0.2222222222222222,
+      "snr": 0.0,
+      "tfidf_score": 0.3284426461080161
+     },
+     "paragraph": 27,
+     "pattern": "f9e21227391886e27a442940c68cb1118e906957",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 963,
+     "char_start": 917,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 8.157010855017421e-07,
+      "confidence": 1.0,
+      "evidence": 0.2727272727272727,
+      "frequency": 1,
+      "good_odds": -20.22469280768616,
+      "potential": 7.326132295677351,
+      "predictive_information": 0.03744877777550225,
+      "similarity": 0.3,
+      "snr": 0.0,
+      "tfidf_score": 0.535418951787467
+     },
+     "paragraph": 21,
+     "pattern": "af6277f27af37b0dde4e793ee3fbab882823f223",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 109,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 8.157010855017421e-07,
+      "confidence": 1.0,
+      "evidence": 0.14285714285714285,
+      "frequency": 1,
+      "good_odds": -20.22469280768616,
+      "potential": 7.326132295677351,
+      "predictive_information": 0.03307908965439127,
+      "similarity": 0.2,
+      "snr": 0.0,
+      "tfidf_score": 0.28460955358451806
+     },
+     "paragraph": 27,
+     "pattern": "9dda5eda732bd7842ead76cb4cd7f1514b09d83c",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2519,
+     "char_start": 2479,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 8.157010855017421e-07,
+      "confidence": 1.0,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": -20.22469280768616,
+      "potential": 7.326132295677351,
+      "predictive_information": 0.02357830445718799,
+      "similarity": 0.375,
+      "snr": 0.0,
+      "tfidf_score": 0.8689119755459469
+     },
+     "paragraph": 20,
+     "pattern": "926e0f42676a5a6c60cda78b6a29e8596246b5e8",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2636,
+     "char_start": 2479,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 8.157010855017421e-07,
+      "confidence": 1.0,
+      "evidence": 0.09375,
+      "frequency": 1,
+      "good_odds": -20.22469280768616,
+      "potential": 7.326132295677351,
+      "predictive_information": 0.02357830445718799,
+      "similarity": 0.14634146341463414,
+      "snr": 0.0,
+      "tfidf_score": 0.21313035999341448
+     },
+     "paragraph": 20,
+     "pattern": "8b3ecfe60aea07f992c5e23bd5dce50c68a59582",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": true,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999978146540947,
+    "ends_here": 0.028979852307057845,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.4,
+   "f1@5": 0.4,
+   "id": "573383494776f41900660c44",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 416,
+     "char_start": 387,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.368620224088121e-08,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -26.122699434975406,
+      "potential": 8.123235588159067,
+      "predictive_information": 0.9908931056133515,
+      "similarity": 0.25,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.549339049124722
+     },
+     "paragraph": 3,
+     "pattern": "4a9e4ab32b517357019a1031d24395e664b118a7",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 427,
+     "char_start": 387,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.368620224088121e-08,
+      "confidence": 1.0,
+      "evidence": 0.2857142857142857,
+      "frequency": 1,
+      "good_odds": -26.122699434975406,
+      "potential": 8.123235588159067,
+      "predictive_information": 0.9908931056133515,
+      "similarity": 0.2222222222222222,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.1224968087500349
+     },
+     "paragraph": 3,
+     "pattern": "3a1d032922de56ee116dab928251baafbc5d5dca",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 476,
+     "char_start": 387,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.368620224088121e-08,
+      "confidence": 1.0,
+      "evidence": 0.11764705882352941,
+      "frequency": 1,
+      "good_odds": -26.122699434975406,
+      "potential": 8.123235588159067,
+      "predictive_information": 0.9908931056133515,
+      "similarity": 0.14285714285714285,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 0.42428965611955466
+     },
+     "paragraph": 3,
+     "pattern": "090d4919f8bfa8c8518b9ec557e38393afd52585",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 359,
+     "char_start": 331,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.8689222026317128e-11,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -35.63899937550552,
+      "potential": 6.280121607831987,
+      "predictive_information": 0.11872134627857078,
+      "similarity": 0.26666666666666666,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.8049830369456377
+     },
+     "paragraph": 51,
+     "pattern": "ef524bff9410f1da0f0a65492510112b7c9983e5",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 371,
+     "char_start": 331,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.8689222026317128e-11,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -35.63899937550552,
+      "potential": 6.280121607831987,
+      "predictive_information": 0.11872134627857078,
+      "similarity": 0.23529411764705882,
+      "snr": -0.38461538461538464,
+      "tfidf_score": 1.1463122357850688
+     },
+     "paragraph": 51,
+     "pattern": "d77b05bc1b44bbad99c5b049f910debd482ca4fb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999901533489165,
+    "ends_here": 0.04047448967690243,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573383e94776f41900660c5e",
+   "n_responses": 5,
+   "question_symbols": 8,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 590,
+     "char_start": 577,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 7.87376648033854e-08,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 3,
+      "good_odds": -23.598356627539864,
+      "potential": 6.306930494100431,
+      "predictive_information": 0.0,
+      "similarity": 0.36363636363636365,
+      "snr": -0.2,
+      "tfidf_score": 1.2032677120907447
+     },
+     "paragraph": 33,
+     "pattern": "a0778e38e7e1c62296c6b1a688f3dc596a14888a",
+     "places": 3
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 26,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.62458882677951e-08,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -25.183319128261022,
+      "potential": 6.295143896667113,
+      "predictive_information": 0.020833463863355658,
+      "similarity": 0.3076923076923077,
+      "snr": -0.2,
+      "tfidf_score": 1.0272793130241276
+     },
+     "paragraph": 54,
+     "pattern": "ff76d345d0b1de8f7af4c0cc8ea0b85be6317d2d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 35,
+     "char_start": 9,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.62458882677951e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.183319128261022,
+      "potential": 6.295143896667113,
+      "predictive_information": 0.04158110549404417,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 1.712897982077886
+     },
+     "paragraph": 30,
+     "pattern": "f478042badbf79cb61aef2e4d63c9b84cda9d99b",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 19,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.62458882677951e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.183319128261022,
+      "potential": 6.295143896667113,
+      "predictive_information": 0.02536419781076139,
+      "similarity": 0.3333333333333333,
+      "snr": -0.2,
+      "tfidf_score": 1.148861379685494
+     },
+     "paragraph": 33,
+     "pattern": "f2cd7608cd90378796b63b685fba92d65ed66946",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 561,
+     "char_start": 467,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 2.62458882677951e-08,
+      "confidence": 1.0,
+      "evidence": 0.10526315789473684,
+      "frequency": 1,
+      "good_odds": -25.183319128261022,
+      "potential": 6.295143896667113,
+      "predictive_information": 0.04732406924400836,
+      "similarity": 0.14814814814814814,
+      "snr": -0.2,
+      "tfidf_score": 0.3030725037165883
+     },
+     "paragraph": 10,
+     "pattern": "eb87722bb01f5070ff9fa60f56f53cec3699829b",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999919062576461,
+    "ends_here": 0.007744442256490656,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733849bd058e614000b5c5a",
+   "n_responses": 5,
+   "question_symbols": 13,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 299,
+     "char_start": 269,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.5354968877643245e-07,
+      "confidence": 0.8333333333333334,
+      "evidence": 0.7142857142857143,
+      "frequency": 1,
+      "good_odds": -21.43157199803158,
+      "potential": 7.379243150485118,
+      "predictive_information": 0.0075428268237890065,
+      "similarity": 0.5,
+      "snr": 0.1111111111111111,
+      "tfidf_score": 0.7151280809529373
+     },
+     "paragraph": 19,
+     "pattern": "e87c68dfaad61e55b3d487d0651d339a41e488cc",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 47,
+     "char_start": 18,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.2817753532854484e-14,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -46.148838217308565,
+      "potential": 6.706345227857321,
+      "predictive_information": 0.05178030571032993,
+      "similarity": 0.2222222222222222,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 1.1487976013116776
+     },
+     "paragraph": 7,
+     "pattern": "8ce6ae944db025c8182de8c92e0c60fb0f909fed",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1448,
+     "char_start": 1384,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.2817753532854484e-14,
+      "confidence": 1.0,
+      "evidence": 0.18181818181818182,
+      "frequency": 1,
+      "good_odds": -46.148838217308565,
+      "potential": 6.338829477326976,
+      "predictive_information": 0.044031184121459774,
+      "similarity": 0.16666666666666666,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 0.5501020349507485
+     },
+     "paragraph": 12,
+     "pattern": "ed7b2b2f8cbd4fe489081bfa6f1e52ea28118ce6",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1425,
+     "char_start": 1384,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.2817753532854484e-14,
+      "confidence": 1.0,
+      "evidence": 0.2857142857142857,
+      "frequency": 1,
+      "good_odds": -46.148838217308565,
+      "potential": 6.338829477326976,
+      "predictive_information": 0.044031184121459774,
+      "similarity": 0.2,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 0.8286513707349981
+     },
+     "paragraph": 12,
+     "pattern": "e408804a29aacb25a978795174e5c230b45d0ab7",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1413,
+     "char_start": 1384,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.2817753532854484e-14,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -46.148838217308565,
+      "potential": 6.338829477326976,
+      "predictive_information": 0.044031184121459774,
+      "similarity": 0.2222222222222222,
+      "snr": -0.4666666666666667,
+      "tfidf_score": 1.123420448081267
+     },
+     "paragraph": 12,
+     "pattern": "c93d51fb0bba6cef54576fd41eb33b5353ad0e16",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999975665550298,
+    "ends_here": 0.05450182625508492,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "573385394776f41900660c83",
+   "n_responses": 5,
+   "question_symbols": 11,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 1740,
+     "char_start": 1726,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.530654838438619e-08,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 2,
+      "good_odds": -24.3957016630288,
+      "potential": 7.567621986505737,
+      "predictive_information": 0.022953366676746356,
+      "similarity": 0.4,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.9276803380976777
+     },
+     "paragraph": 12,
+     "pattern": "5f1a120f28dfacec7a5e8e8152b56364195b65bf",
+     "places": 2
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 106,
+     "char_start": 93,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2653274192193095e-08,
+      "confidence": 1.0,
+      "evidence": 1.0,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 7.096432227660207,
+      "predictive_information": 0.0,
+      "similarity": 0.42857142857142855,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 1.4285297249374629
+     },
+     "paragraph": 13,
+     "pattern": "67f3acaab730d3022df7f35beb1c0175a6bb57ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 763,
+     "char_start": 740,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.2653274192193095e-08,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 7.096432227660207,
+      "predictive_information": 0.07432187314855425,
+      "similarity": 0.3157894736842105,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.6874648314236139
+     },
+     "paragraph": 59,
+     "pattern": "2bb72f2d85306e58ef14137b201703c7b49beb33",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 966,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.2653274192193095e-08,
+      "confidence": 1.0,
+      "evidence": 0.21428571428571427,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 6.214394426387378,
+      "predictive_information": 0.005931262327569024,
+      "similarity": 0.24,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.41756154316404676
+     },
+     "paragraph": 60,
+     "pattern": "f931a359c7b864322bacdc4ec70ac40d10c87094",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 935,
+     "char_start": 907,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.2653274192193095e-08,
+      "confidence": 1.0,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -25.3957016630288,
+      "potential": 6.214394426387378,
+      "predictive_information": 0.005931262327569024,
+      "similarity": 0.35294117647058826,
+      "snr": -0.14285714285714285,
+      "tfidf_score": 0.8503931309991793
+     },
+     "paragraph": 60,
+     "pattern": "36b10095afa7105fa8ffc9879a85b3cfc7f94acb",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999988027466465,
+    "ends_here": 0.03772783788876661,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.19999999999999998,
+   "id": "5733c0e6d058e614000b61d8",
+   "n_responses": 5,
+   "question_symbols": 14,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 245,
+     "char_start": 183,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.992698830720083e-07,
+      "confidence": 1.0,
+      "evidence": 0.3,
+      "frequency": 1,
+      "good_odds": -21.67204783594749,
+      "potential": 6.677172368907085,
+      "predictive_information": 0.08934790857655023,
+      "similarity": 0.25,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 0.8757390377519915
+     },
+     "paragraph": 53,
+     "pattern": "2d117e0e39fe7298c96c5f60e83f86318a053652",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 226,
+     "char_start": 183,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.992698830720083e-07,
+      "confidence": 1.0,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": -21.67204783594749,
+      "potential": 6.677172368907085,
+      "predictive_information": 0.08934790857655023,
+      "similarity": 0.2857142857142857,
+      "snr": -0.29411764705882354,
+      "tfidf_score": 1.2832261616513772
+     },
+     "paragraph": 53,
+     "pattern": "22c6d553b45f2f42fc85aff6a6f291c98b1b9fa7",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 133,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.021908346794976e-12,
+      "confidence": 0.35294117647058826,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -38.26767550654138,
+      "potential": 6.642182160404177,
+      "predictive_information": 0.043828695162544146,
+      "similarity": 0.3157894736842105,
+      "snr": 0.2,
+      "tfidf_score": 0.2619665011946653
+     },
+     "paragraph": 53,
+     "pattern": "fc63fe2c31b5ed8713bb4fce6cb30d5b44dbe257",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 385,
+     "char_start": 0,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 3.021908346794976e-12,
+      "confidence": 0.35294117647058826,
+      "evidence": 0.08333333333333333,
+      "frequency": 1,
+      "good_odds": -38.26767550654138,
+      "potential": 6.642182160404177,
+      "predictive_information": 0.043828695162544146,
+      "similarity": 0.13953488372093023,
+      "snr": 0.2,
+      "tfidf_score": 0.12644036304226938
+     },
+     "paragraph": 53,
+     "pattern": "d52adbba9e219e6fc4593aceae496db504210c49",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 182,
+     "char_start": 0,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 3.021908346794976e-12,
+      "confidence": 0.35294117647058826,
+      "evidence": 0.16666666666666666,
+      "frequency": 1,
+      "good_odds": -38.26767550654138,
+      "potential": 6.642182160404177,
+      "predictive_information": 0.043828695162544146,
+      "similarity": 0.24,
+      "snr": 0.2,
+      "tfidf_score": 0.18456798845375938
+     },
+     "paragraph": 53,
+     "pattern": "89ac603595679388f433ca13e9116930bcc9d34e",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999980486556385,
+    "ends_here": 0.011866825168138776,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733c1a94776f419006611a7",
+   "n_responses": 5,
+   "question_symbols": 13,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 284,
+     "char_start": 219,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.237375562282318e-09,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -28.202525299002136,
+      "potential": 6.809096083963575,
+      "predictive_information": 0.07369759344682805,
+      "similarity": 0.2727272727272727,
+      "snr": -0.25,
+      "tfidf_score": 0.768979613532914
+     },
+     "paragraph": 58,
+     "pattern": "baa5a5bb166d9b9c44fb25a6f68bd2b1b44a8048",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 286,
+     "char_start": 219,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.237375562282318e-09,
+      "confidence": 1.0,
+      "evidence": 0.3,
+      "frequency": 1,
+      "good_odds": -28.202525299002136,
+      "potential": 6.809096083963575,
+      "predictive_information": 0.07369759344682805,
+      "similarity": 0.2608695652173913,
+      "snr": -0.25,
+      "tfidf_score": 0.6706678056487162
+     },
+     "paragraph": 58,
+     "pattern": "656ce1e46ad9ccd1ce71157c957c80139477752d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 116,
+     "char_start": 86,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 9.674726865485926e-07,
+      "confidence": 1.0,
+      "evidence": 0.6666666666666666,
+      "frequency": 1,
+      "good_odds": -19.979272916994248,
+      "potential": 6.760483852534968,
+      "predictive_information": -0.006414371288019823,
+      "similarity": 0.42105263157894735,
+      "snr": -0.058823529411764705,
+      "tfidf_score": 0.6693680814557755
+     },
+     "paragraph": 11,
+     "pattern": "43f4e036e000a5a51179a291620af1253dc1ce10",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 156,
+     "char_start": 135,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 1.1405302177243377e-17,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 5,
+      "good_odds": -56.2830701273151,
+      "potential": 6.1927294269608275,
+      "predictive_information": 0.014779668678575764,
+      "similarity": 0.1111111111111111,
+      "snr": -0.7142857142857143,
+      "tfidf_score": 0.8110609173840668
+     },
+     "paragraph": 0,
+     "pattern": "19ad67da574700cac0ee3172120000592dae4237",
+     "places": 5
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 413,
+     "char_start": 398,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 9.12424174179466e-18,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 4,
+      "good_odds": -56.60499822220247,
+      "potential": 6.041040205565251,
+      "predictive_information": 0.012699508310385849,
+      "similarity": 0.11764705882352941,
+      "snr": -0.7142857142857143,
+      "tfidf_score": 0.9225970194104034
+     },
+     "paragraph": 25,
+     "pattern": "c5995ff980bb2f42b8e834900e159baebb66ed81",
+     "places": 4
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999950977934,
+    "ends_here": 0.004031348495348232,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.2857142857142857,
+   "id": "5733c29c4776f419006611b9",
+   "n_responses": 5,
+   "question_symbols": 17,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 426,
+     "char_start": 404,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 4.047827503670263e-12,
+      "confidence": 1.0,
+      "evidence": 0.75,
+      "frequency": 1,
+      "good_odds": -37.845989320027414,
+      "potential": 8.800043654687904,
+      "predictive_information": 1.4132917813251267,
+      "similarity": 0.2857142857142857,
+      "snr": -0.4,
+      "tfidf_score": 1.753740330408605
+     },
+     "paragraph": 55,
+     "pattern": "d7ef43dbae37451b58062d3b93ecc12d984f1d9d",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 426,
+     "char_start": 374,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.4490683642414846e-09,
+      "confidence": 0.5555555555555556,
+      "evidence": 0.5,
+      "frequency": 1,
+      "good_odds": -28.60511980050256,
+      "potential": 7.996521595882352,
+      "predictive_information": 0.6328002429072254,
+      "similarity": 0.37037037037037035,
+      "snr": -0.09090909090909091,
+      "tfidf_score": 0.7116970260821371
+     },
+     "paragraph": 55,
+     "pattern": "122639047eb470aba9c5f4926eb1a4f49128bc60",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 426,
+     "char_start": 305,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.4490683642414846e-09,
+      "confidence": 0.5555555555555556,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -28.60511980050256,
+      "potential": 7.351757121267711,
+      "predictive_information": 0.3320847892773256,
+      "similarity": 0.2702702702702703,
+      "snr": -0.09090909090909091,
+      "tfidf_score": 0.374493838699424
+     },
+     "paragraph": 55,
+     "pattern": "8c63680078372228b94b1bfe31aca1dd495b0361",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 403,
+     "char_start": 374,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.4923528242698086e-18,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -59.217117040877866,
+      "potential": 5.297905514372348,
+      "predictive_information": 0.038818460452664884,
+      "similarity": 0.17391304347826086,
+      "snr": -0.5789473684210527,
+      "tfidf_score": 1.197496036713223
+     },
+     "paragraph": 55,
+     "pattern": "d42033778d341149ac8809c0714b075121c10e0b",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 426,
+     "char_start": 207,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 8.13171132934209e-42,
+      "confidence": 0.15789473684210525,
+      "evidence": 0.15,
+      "frequency": 1,
+      "good_odds": -136.4974209768753,
+      "potential": 5.136860690890344,
+      "predictive_information": 0.03625197618714942,
+      "similarity": 0.21052631578947367,
+      "snr": 0.043478260869565216,
+      "tfidf_score": 0.19327830629470907
+     },
+     "paragraph": 55,
+     "pattern": "81fbe2b09a1c408e099c30ad9a74432865b48650",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999751851262519,
+    "ends_here": 0.021535321259104158,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733c3184776f419006611c4",
+   "n_responses": 5,
+   "question_symbols": 9,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 328,
+     "char_start": 294,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.5440494134051955e-06,
+      "confidence": 1.0,
+      "evidence": 0.4,
+      "frequency": 1,
+      "good_odds": -19.304813845425635,
+      "potential": 6.711618981351601,
+      "predictive_information": 0.20130238231759962,
+      "similarity": 0.2857142857142857,
+      "snr": -0.2727272727272727,
+      "tfidf_score": 1.339563565175915
+     },
+     "paragraph": 56,
+     "pattern": "ec57b767dc0ee47bb8ea967c7a98c20d351da8bf",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 366,
+     "char_start": 294,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 1.5440494134051955e-06,
+      "confidence": 1.0,
+      "evidence": 0.14285714285714285,
+      "frequency": 1,
+      "good_odds": -19.304813845425635,
+      "potential": 6.711618981351601,
+      "predictive_information": 0.20130238231759962,
+      "similarity": 0.17391304347826086,
+      "snr": -0.2727272727272727,
+      "tfidf_score": 0.3942320818063683
+     },
+     "paragraph": 56,
+     "pattern": "9ce00d1463c4f72d49f87a71eb0add858c4e6a16",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 342,
+     "char_start": 294,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.5440494134051955e-06,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -19.304813845425635,
+      "potential": 6.711618981351601,
+      "predictive_information": 0.20130238231759962,
+      "similarity": 0.23529411764705882,
+      "snr": -0.2727272727272727,
+      "tfidf_score": 0.8381464008291157
+     },
+     "paragraph": 56,
+     "pattern": "87dc1fb8e3cadfd225c3f2999020d158a65b56ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 78,
+     "char_start": 47,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.862351813405341e-08,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -24.62590937606508,
+      "potential": 5.641068131492155,
+      "predictive_information": -0.00641883982974119,
+      "similarity": 0.23529411764705882,
+      "snr": -0.2727272727272727,
+      "tfidf_score": 0.7384406417174368
+     },
+     "paragraph": 29,
+     "pattern": "36254f7b7960fcefc726c45e04d5acfd6f89ab81",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2224,
+     "char_start": 2216,
+     "level": "segment+sentence",
+     "metrics": {
+      "bayesian_posterior": 1.1490199053810514e-10,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -33.0188413569858,
+      "potential": 5.600736484767896,
+      "predictive_information": 0.03752345953622086,
+      "similarity": 0.16666666666666666,
+      "snr": -0.6,
+      "tfidf_score": 2.3414817131080348
+     },
+     "paragraph": 12,
+     "pattern": "ddc1ab691bedae00d890ef7a4b66ac5f32e5f51f",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999568336561,
+    "ends_here": 0.01042583810422343,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733c4494776f419006611dc",
+   "n_responses": 5,
+   "question_symbols": 15,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 416,
+     "char_start": 387,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.358464239499226e-08,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -26.133448108573536,
+      "potential": 8.872285359083582,
+      "predictive_information": 0.7332399501347155,
+      "similarity": 0.3,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.549339049124722
+     },
+     "paragraph": 3,
+     "pattern": "4a9e4ab32b517357019a1031d24395e664b118a7",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 427,
+     "char_start": 387,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.358464239499226e-08,
+      "confidence": 1.0,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": -26.133448108573536,
+      "potential": 8.872285359083582,
+      "predictive_information": 0.7332399501347155,
+      "similarity": 0.2727272727272727,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.1224968087500349
+     },
+     "paragraph": 3,
+     "pattern": "3a1d032922de56ee116dab928251baafbc5d5dca",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 476,
+     "char_start": 387,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.358464239499226e-08,
+      "confidence": 1.0,
+      "evidence": 0.17647058823529413,
+      "frequency": 1,
+      "good_odds": -26.133448108573536,
+      "potential": 8.872285359083582,
+      "predictive_information": 0.7332399501347155,
+      "similarity": 0.1875,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.42428965611955466
+     },
+     "paragraph": 3,
+     "pattern": "090d4919f8bfa8c8518b9ec557e38393afd52585",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 589,
+     "char_start": 264,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 1.1163436317841083e-20,
+      "confidence": 0.25,
+      "evidence": 0.06896551724137931,
+      "frequency": 1,
+      "good_odds": -66.27978065099114,
+      "potential": 5.146891154617689,
+      "predictive_information": 0.01767372012174823,
+      "similarity": 0.1095890410958904,
+      "snr": -0.15789473684210525,
+      "tfidf_score": 0.14103551289794286
+     },
+     "paragraph": 3,
+     "pattern": "bf1002741c885312a4a95b5dc15d3cd0695c89cb",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 476,
+     "char_start": 264,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 1.1163436317841083e-20,
+      "confidence": 0.25,
+      "evidence": 0.11428571428571428,
+      "frequency": 1,
+      "good_odds": -66.27978065099114,
+      "potential": 5.146891154617689,
+      "predictive_information": 0.01767372012174823,
+      "similarity": 0.16,
+      "snr": -0.15789473684210525,
+      "tfidf_score": 0.2081042407541611
+     },
+     "paragraph": 3,
+     "pattern": "621824d5c7ec316441b1f77826991bfb779373f4",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": true,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999999058273,
+    "ends_here": 0.04935111450194535,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.07142857142857142,
+   "f1@5": 0.1111111111111111,
+   "id": "5733c743d058e614000b6230",
+   "n_responses": 5,
+   "question_symbols": 16,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 588,
+     "char_start": 406,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 8.884508804278079e-12,
+      "confidence": 0.5,
+      "evidence": 0.11363636363636363,
+      "frequency": 1,
+      "good_odds": -36.71184512199079,
+      "potential": 9.499683124309076,
+      "predictive_information": 0.18689978176606734,
+      "similarity": 0.16666666666666666,
+      "snr": -0.047619047619047616,
+      "tfidf_score": 0.17184845258839712
+     },
+     "paragraph": 59,
+     "pattern": "d86516ff31cacb25e8ea108a63d4a738f9e867cf",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 689,
+     "char_start": 406,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 8.884508804278079e-12,
+      "confidence": 0.5,
+      "evidence": 0.078125,
+      "frequency": 1,
+      "good_odds": -36.71184512199079,
+      "potential": 9.499683124309076,
+      "predictive_information": 0.18689978176606734,
+      "similarity": 0.125,
+      "snr": -0.047619047619047616,
+      "tfidf_score": 0.1205828314688662
+     },
+     "paragraph": 59,
+     "pattern": "730d202bcd862ab34c88de306b566ac940d140ab",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 470,
+     "char_start": 406,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 8.884508804278079e-12,
+      "confidence": 0.5,
+      "evidence": 0.29411764705882354,
+      "frequency": 1,
+      "good_odds": -36.71184512199079,
+      "potential": 9.499683124309076,
+      "predictive_information": 0.18689978176606734,
+      "similarity": 0.30303030303030304,
+      "snr": -0.047619047619047616,
+      "tfidf_score": 0.44028814657434134
+     },
+     "paragraph": 59,
+     "pattern": "5ceb92e04d8d73d91d790561d2d8461a59130497",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 513,
+     "char_start": 406,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 8.884508804278079e-12,
+      "confidence": 0.5,
+      "evidence": 0.19230769230769232,
+      "frequency": 1,
+      "good_odds": -36.71184512199079,
+      "potential": 9.499683124309076,
+      "predictive_information": 0.18689978176606734,
+      "similarity": 0.23809523809523808,
+      "snr": -0.047619047619047616,
+      "tfidf_score": 0.3042295477277161
+     },
+     "paragraph": 59,
+     "pattern": "55d3f9cea36c77deb353323700d493d7dcc183b8",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 211,
+     "char_start": 0,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 3.419091323562877e-13,
+      "confidence": 0.5555555555555556,
+      "evidence": 0.10204081632653061,
+      "frequency": 1,
+      "good_odds": -41.41145227588396,
+      "potential": 8.697583836666796,
+      "predictive_information": 0.0838033731586484,
+      "similarity": 0.15384615384615385,
+      "snr": -0.047619047619047616,
+      "tfidf_score": 0.1618604126086996
+     },
+     "paragraph": 66,
+     "pattern": "beb24ac58ba753169c226f266d2d3bc079057f73",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9998958459029875,
+    "ends_here": 0.03527375923720116,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.08695652173913043,
+   "id": "5733ca05d058e614000b6266",
+   "n_responses": 5,
+   "question_symbols": 19,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 151,
+     "char_start": 0,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 1.1857410946905866e-10,
+      "confidence": 1.0,
+      "evidence": 0.15625,
+      "frequency": 1,
+      "good_odds": -32.97334164510936,
+      "potential": 5.804509169334606,
+      "predictive_information": 0.20617907462157728,
+      "similarity": 0.19607843137254902,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.2398811600610359
+     },
+     "paragraph": 63,
+     "pattern": "f4bb32ad9ef6caf814ddf6dbe50883345da09af0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 60,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 1.1857410946905866e-10,
+      "confidence": 1.0,
+      "evidence": 0.45454545454545453,
+      "frequency": 1,
+      "good_odds": -32.97334164510936,
+      "potential": 5.804509169334606,
+      "predictive_information": 0.20617907462157728,
+      "similarity": 0.3333333333333333,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.5153987334519732
+     },
+     "paragraph": 63,
+     "pattern": "ebcd39a3ee9b559db7880806047bc304a33ae9cf",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 85,
+     "char_start": 0,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 1.1857410946905866e-10,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -32.97334164510936,
+      "potential": 5.804509169334606,
+      "predictive_information": 0.20617907462157728,
+      "similarity": 0.29411764705882354,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.3798546346767288
+     },
+     "paragraph": 63,
+     "pattern": "68eafec4867be593b5699f13279cb2a3c174a203",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 108,
+     "char_start": 0,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 1.1857410946905866e-10,
+      "confidence": 1.0,
+      "evidence": 0.23809523809523808,
+      "frequency": 1,
+      "good_odds": -32.97334164510936,
+      "potential": 5.804509169334606,
+      "predictive_information": 0.20617907462157728,
+      "similarity": 0.25,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.30285758182858236
+     },
+     "paragraph": 63,
+     "pattern": "49999d6690411eb1bce21c04489a12f2ce2ae431",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 253,
+     "char_start": 0,
+     "level": "paragraph",
+     "metrics": {
+      "bayesian_posterior": 1.1857410946905866e-10,
+      "confidence": 1.0,
+      "evidence": 0.09615384615384616,
+      "frequency": 1,
+      "good_odds": -32.97334164510936,
+      "potential": 5.804509169334606,
+      "predictive_information": 0.20617907462157728,
+      "similarity": 0.14084507042253522,
+      "snr": -0.16666666666666666,
+      "tfidf_score": 0.16521108338730758
+     },
+     "paragraph": 63,
+     "pattern": "1f215de4bce537a3270dfce0760d599cbba00612",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": false,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999559929676,
+    "ends_here": 0.055924819865334735,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "id": "5733caf74776f4190066124f",
+   "n_responses": 5,
+   "question_symbols": 18,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 665,
+     "char_start": 625,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.559255292076739e-21,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -67.28559829410825,
+      "potential": 5.434762492297464,
+      "predictive_information": 0.0615825257807004,
+      "similarity": 0.14285714285714285,
+      "snr": -0.6,
+      "tfidf_score": 0.5621917942791489
+     },
+     "paragraph": 2,
+     "pattern": "de747781cffa4b4f29e52253dea2367d446363fa",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 167,
+     "char_start": 126,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 5.559255292076739e-21,
+      "confidence": 1.0,
+      "evidence": 0.2857142857142857,
+      "frequency": 1,
+      "good_odds": -67.28559829410825,
+      "potential": 5.434762492297464,
+      "predictive_information": 0.0615825257807004,
+      "similarity": 0.16,
+      "snr": -0.6,
+      "tfidf_score": 0.9138190198463303
+     },
+     "paragraph": 47,
+     "pattern": "8b95d3b649d39b63dd7a6ed82a16e18dfb609018",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 252,
+     "char_start": 219,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 5.559255292076739e-21,
+      "confidence": 1.0,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -67.28559829410825,
+      "potential": 5.434762492297464,
+      "predictive_information": 0.0615825257807004,
+      "similarity": 0.15384615384615385,
+      "snr": -0.6,
+      "tfidf_score": 0.6122036783586103
+     },
+     "paragraph": 47,
+     "pattern": "6758a87f6b4a54d631ba3b9d032ef96ea787ade0",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 178,
+     "char_start": 126,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 5.559255292076739e-21,
+      "confidence": 1.0,
+      "evidence": 0.2,
+      "frequency": 1,
+      "good_odds": -67.28559829410825,
+      "potential": 5.434762492297464,
+      "predictive_information": 0.0615825257807004,
+      "similarity": 0.14285714285714285,
+      "snr": -0.6,
+      "tfidf_score": 0.5687308057292996
+     },
+     "paragraph": 47,
+     "pattern": "2b376d67cf2d84a47791f2f7fa9177a7991118b6",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 334,
+     "char_start": 323,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.306577056959553e-16,
+      "confidence": 1.0,
+      "evidence": 0.6,
+      "frequency": 1,
+      "good_odds": -51.945095964674266,
+      "potential": 4.969673041669912,
+      "predictive_information": 0.08581713913370315,
+      "similarity": 0.2608695652173913,
+      "snr": -0.42857142857142855,
+      "tfidf_score": 1.0913184909481584
+     },
+     "paragraph": 61,
+     "pattern": "52870ae8122014c0409e3cbc2d49ce2d546f7732",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": false,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 0.9999999905457458,
+    "ends_here": 0.02905236771669604,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.0,
+   "f1@5": 0.5,
+   "id": "5733cbdad058e614000b6291",
+   "n_responses": 5,
+   "question_symbols": 15,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 676,
+     "char_start": 642,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 3.0439662689037623e-09,
+      "confidence": 0.75,
+      "evidence": 0.42857142857142855,
+      "frequency": 1,
+      "good_odds": -28.291400468349774,
+      "potential": 6.391845708213093,
+      "predictive_information": 0.032102299766756055,
+      "similarity": 0.2727272727272727,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.145871848703301
+     },
+     "paragraph": 64,
+     "pattern": "c882d1149fc0e5916c7b89e76890035a7d988391",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 683,
+     "char_start": 642,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 3.0439662689037623e-09,
+      "confidence": 0.75,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -28.291400468349774,
+      "potential": 6.391845708213093,
+      "predictive_information": 0.032102299766756055,
+      "similarity": 0.2608695652173913,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 1.0232479282756533
+     },
+     "paragraph": 64,
+     "pattern": "999fee7aa4906e6396413f60afd4a13a5607e890",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 696,
+     "char_start": 642,
+     "level": "sentence",
+     "metrics": {
+      "bayesian_posterior": 3.0439662689037623e-09,
+      "confidence": 0.75,
+      "evidence": 0.25,
+      "frequency": 1,
+      "good_odds": -28.291400468349774,
+      "potential": 6.391845708213093,
+      "predictive_information": 0.032102299766756055,
+      "similarity": 0.2222222222222222,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.6456743165265432
+     },
+     "paragraph": 64,
+     "pattern": "5401a557d4e6bec3023507f704af24322353a1bd",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 2136,
+     "char_start": 2093,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.665221476573753e-14,
+      "confidence": 1.0,
+      "evidence": 0.375,
+      "frequency": 1,
+      "good_odds": -45.092737890662704,
+      "potential": 5.557264263317385,
+      "predictive_information": 0.04825768579343209,
+      "similarity": 0.2608695652173913,
+      "snr": -0.3333333333333333,
+      "tfidf_score": 0.6967745474944467
+     },
+     "paragraph": 12,
+     "pattern": "c31ae29502bbd793ffdb0a4e88343c11a0bc8662",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 138,
+     "char_start": 130,
+     "level": "segment+merged",
+     "metrics": {
+      "bayesian_posterior": 7.412340645552544e-18,
+      "confidence": 1.0,
+      "evidence": 0.3333333333333333,
+      "frequency": 1,
+      "good_odds": -56.90477651016734,
+      "potential": 4.772038795420079,
+      "predictive_information": 0.026453813836384614,
+      "similarity": 0.19047619047619047,
+      "snr": -0.5294117647058824,
+      "tfidf_score": 0.873155649057022
+     },
+     "paragraph": 34,
+     "pattern": "b005159e21a6f15e623c1fcf26e451309d211a63",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  },
+  {
+   "answer_in_article": true,
+   "answer_in_response@1": true,
+   "answer_in_response@5": true,
+   "dependent": false,
+   "ensemble": {
+    "chance_posterior": 1.6847076678315034e-05,
+    "ends_here": 0.06030530212158073,
+    "predictions": 100
+   },
+   "exact@1": 0,
+   "exact@5": 0,
+   "f1@1": 0.3636363636363636,
+   "f1@5": 0.6666666666666666,
+   "id": "5733ccbe4776f41900661274",
+   "n_responses": 5,
+   "question_symbols": 13,
+   "responses": [
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 62,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.1176991639024707e-11,
+      "confidence": 0.8,
+      "evidence": 0.26666666666666666,
+      "frequency": 1,
+      "good_odds": -19.60156918703321,
+      "potential": 8.11741609322214,
+      "predictive_information": 0.0812987860119755,
+      "similarity": 0.2857142857142857,
+      "snr": -0.058823529411764705,
+      "tfidf_score": 0.5131398502933874
+     },
+     "paragraph": 66,
+     "pattern": "64a930257bd0dad23a634daa4872d74034124c64",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 26,
+     "char_start": 0,
+     "level": "segment",
+     "metrics": {
+      "bayesian_posterior": 2.1176991639024707e-11,
+      "confidence": 0.8,
+      "evidence": 0.5714285714285714,
+      "frequency": 1,
+      "good_odds": -19.60156918703321,
+      "potential": 8.11741609322214,
+      "predictive_information": 0.0812987860119755,
+      "similarity": 0.4,
+      "snr": -0.058823529411764705,
+      "tfidf_score": 0.7519548604436929
+     },
+     "paragraph": 66,
+     "pattern": "520ee0a9c7e1a11ebbfd1d545dde63025921b81a",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 41,
+     "char_start": 0,
+     "level": "merged",
+     "metrics": {
+      "bayesian_posterior": 2.1176991639024707e-11,
+      "confidence": 0.8,
+      "evidence": 0.36363636363636365,
+      "frequency": 1,
+      "good_odds": -19.60156918703321,
+      "potential": 8.11741609322214,
+      "predictive_information": 0.0812987860119755,
+      "similarity": 0.3333333333333333,
+      "snr": -0.058823529411764705,
+      "tfidf_score": 0.5913878942497987
+     },
+     "paragraph": 66,
+     "pattern": "3003aaea96c0e7d0f5813834d95b9ad2ccc293aa",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 588,
+     "char_start": 406,
+     "level": "group2",
+     "metrics": {
+      "bayesian_posterior": 0.16666384422583816,
+      "confidence": 0.8571428571428571,
+      "evidence": 0.13636363636363635,
+      "frequency": 1,
+      "good_odds": 13.272155266750527,
+      "potential": 7.965328305912944,
+      "predictive_information": 0.12284780559365512,
+      "similarity": 0.21052631578947367,
+      "snr": 0.2631578947368421,
+      "tfidf_score": 0.17184845258839712
+     },
+     "paragraph": 59,
+     "pattern": "d86516ff31cacb25e8ea108a63d4a738f9e867cf",
+     "places": 1
+    },
+    {
+     "article": "University_of_Notre_Dame",
+     "char_end": 689,
+     "char_start": 406,
+     "level": "group3",
+     "metrics": {
+      "bayesian_posterior": 0.16666384422583816,
+      "confidence": 0.8571428571428571,
+      "evidence": 0.09375,
+      "frequency": 1,
+      "good_odds": 13.272155266750527,
+      "potential": 7.965328305912944,
+      "predictive_information": 0.12284780559365512,
+      "similarity": 0.15584415584415584,
+      "snr": 0.2631578947368421,
+      "tfidf_score": 0.1205828314688662
+     },
+     "paragraph": 59,
+     "pattern": "730d202bcd862ab34c88de306b566ac940d140ab",
+     "places": 1
+    }
+   ],
+   "right_article@1": true,
+   "right_article@5": true
+  }
+ ],
+ "questions_available": 269,
+ "summary": {
+  "all": {
+   "answer_in_response@1": 6.0,
+   "answer_in_response@5": 22.0,
+   "answered": 50,
+   "exact@1": 0.0,
+   "exact@5": 0.0,
+   "f1@1": 2.898701298701299,
+   "f1@5": 8.865575427500577,
+   "questions": 50,
+   "right_article@1": 100.0,
+   "right_article@5": 100.0
+  },
+  "answer_in_article": {
+   "answer_in_response@1": 6.666666666666667,
+   "answer_in_response@5": 24.444444444444443,
+   "answered": 45,
+   "exact@1": 0.0,
+   "exact@5": 0.0,
+   "f1@1": 2.10966810966811,
+   "f1@5": 8.739528252778419,
+   "questions": 45,
+   "right_article@1": 100.0,
+   "right_article@5": 100.0
+  },
+  "answer_not_in_article": {
+   "answer_in_response@1": 0.0,
+   "answer_in_response@5": 0.0,
+   "answered": 5,
+   "exact@1": 0.0,
+   "exact@5": 0.0,
+   "f1@1": 10.0,
+   "f1@5": 10.0,
+   "questions": 5,
+   "right_article@1": 100.0,
+   "right_article@5": 100.0
+  },
+  "dependent": {
+   "answer_in_response@1": 0.0,
+   "answer_in_response@5": 0.0,
+   "answered": 1,
+   "exact@1": 0.0,
+   "exact@5": 0.0,
+   "f1@1": 0.0,
+   "f1@5": 0.0,
+   "questions": 1,
+   "right_article@1": 100.0,
+   "right_article@5": 100.0
+  },
+  "not_dependent": {
+   "answer_in_response@1": 6.122448979591836,
+   "answer_in_response@5": 22.448979591836736,
+   "answered": 49,
+   "exact@1": 0.0,
+   "exact@5": 0.0,
+   "f1@1": 2.9578584680625495,
+   "f1@5": 9.046505538265894,
+   "questions": 49,
+   "right_article@1": 100.0,
+   "right_article@5": 100.0
+  }
+ }
+}

@@ -52,6 +52,7 @@ class Agent:
     counts: Counts = field(default_factory=Counts)
     articles: dict = field(default_factory=dict)       # title -> Article, the source that responses cite
     learned: Counter = field(default_factory=Counter)  # spans learned, by level
+    places: dict = field(default_factory=dict)         # pattern name -> where it was learned, kept as KATO returns the names
 
     def __post_init__(self) -> None:
         self._rule = self.config.cut_rule(self.counts)
@@ -73,6 +74,7 @@ class Agent:
         self.articles[article.title] = article
         single_pass = self.config.cut.startswith("entropy") and self.config.entropy_counts == "so_far"
         learned = Counter()
+        items, places = [], []
         for index, block in enumerate(article.paragraphs):
             paragraph = Paragraph.of(block)
             spans = paragraph_spans(
@@ -81,10 +83,20 @@ class Agent:
                 after_sentence=self.counts.observe if single_pass else None)
             for span in spans:
                 where = trace(article.title, index, span.char_start, span.char_end, span.label)
-                name = self.node.learn(paragraph.symbols(span.start, span.end), {TRACE_KEY: where})
-                if name is None:
-                    raise RuntimeError(f"KATO learned nothing for the span at {where!r}")
+                items.append((paragraph.symbols(span.start, span.end), {TRACE_KEY: where}))
+                places.append(where)
                 learned[span.level] += 1
+        # The spans are cut here, in reading order. A node that can take many at once is given them all.
+        if hasattr(self.node, "learn_many"):
+            names = self.node.learn_many(items)
+        else:
+            names = [self.node.learn(symbols, metadata) for symbols, metadata in items]
+        for name, where in zip(names, places):
+            if name is None:
+                raise RuntimeError(f"KATO learned nothing for the span at {where!r}")
+            known = self.places.setdefault(name, [])
+            if where not in known:
+                known.append(where)
         self.learned.update(learned)
         return learned
 
@@ -115,9 +127,20 @@ class Agent:
             answers = [self._answer(p) for p in predictions[:config.responses]]
         return answers, ensemble
 
+    def where(self, name: str) -> list[str]:
+        """The places a pattern was learned at, in a fixed order.
+
+        The agent keeps them as it learns. For a node it did not teach in this run it reads them from
+        the pattern's metadata in KATO, which holds the same strings.
+        """
+        name = name if name.startswith("PTRN|") else "PTRN|" + name
+        known = self.places.get(name)
+        if known is None:
+            known = self.places[name] = list(self.node.pattern(name).get("metadata", {}).get(TRACE_KEY, []))
+        return sorted(known, key=read_trace)
+
     def _answer(self, prediction: dict) -> Answer:
-        stored = self.node.pattern(prediction["name"])
-        places = sorted(stored.get("metadata", {}).get(TRACE_KEY, []), key=read_trace)
+        places = self.where(prediction["name"])
         title, paragraph, char_start, char_end, level = read_trace(places[0])
         return Answer(
             text=self.articles[title].paragraphs[paragraph][char_start:char_end],
