@@ -25,7 +25,12 @@ class Config:
     recall_threshold: float = 0.1
     max_predictions: int = 100
     rank_sort_algo: str = "potential"
-    filter_pipeline: tuple = ("jaccard",)
+    # No filter stage by default: KATO then keeps every pattern that can reach recall_threshold (its
+    # lossless recall bound). KATO's Jaccard stage at its own default of 0.3 drops a sentence that a
+    # short question shares only a few words with, so its settings are options here too.
+    filter_pipeline: tuple = ()
+    jaccard_threshold: float = 0.05
+    jaccard_min_overlap: int = 1
     # what is given back
     response: str = "first"
     response_level: str = "sentence"         # for first_at_level
@@ -54,7 +59,11 @@ class Config:
 
     def session(self) -> dict:
         """The KATO session settings this configuration asks for."""
+        filters = {}
+        if "jaccard" in self.filter_pipeline:
+            filters = {"jaccard_threshold": self.jaccard_threshold, "jaccard_min_overlap": self.jaccard_min_overlap}
         return {
+            **filters,
             "recall_threshold": self.recall_threshold,
             "max_predictions": self.max_predictions,
             "rank_sort_algo": self.rank_sort_algo,

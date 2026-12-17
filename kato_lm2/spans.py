@@ -10,10 +10,10 @@ Levels, shortest first:
 - ``group2``, ``group3``: two and three neighbouring sentences.
 - ``paragraph``: the whole paragraph.
 
-A range of tokens is given once per paragraph, at the first level that makes
-it: a sentence of one segment is a ``segment`` and is not repeated as a
-``sentence``. Spans shorter than ``min_symbols`` are left out. The order of
-the result is fixed: it is the order in which the spans are learned.
+A range of tokens is given once per paragraph, however many levels make it,
+and it carries all of them: a sentence of one segment is both a ``segment``
+and a ``sentence``. Spans shorter than ``min_symbols`` are left out. The order
+of the result is fixed: it is the order in which the spans are learned.
 """
 
 from __future__ import annotations
@@ -29,11 +29,20 @@ MERGES = ("pairs", "runs")
 
 @dataclass(frozen=True)
 class Span:
-    level: str
+    levels: tuple     # every level that makes this range, shortest first
     start: int        # index of the first token in the paragraph
     end: int          # one past the last token
     char_start: int   # offsets into the paragraph's text
     char_end: int
+
+    @property
+    def level(self) -> str:
+        """The first level that makes the range."""
+        return self.levels[0]
+
+    @property
+    def label(self) -> str:
+        return "+".join(self.levels)
 
 
 @dataclass(frozen=True)
@@ -89,15 +98,15 @@ def paragraph_spans(paragraph: Paragraph, cut_rule, *, merge: str = "pairs", lev
     unknown = [level for level in levels if level not in LEVELS]
     if unknown:
         raise ValueError(f"unknown levels {unknown}; known: {LEVELS}")
-    seen: set[tuple[int, int]] = set()
-    spans: list[Span] = []
+    made: dict[tuple[int, int], list[str]] = {}     # insertion order is the learning order
     toks = paragraph.tokens
 
     def give(level: str, start: int, end: int) -> None:
-        if level not in levels or end - start < min_symbols or (start, end) in seen:
+        if level not in levels or end - start < min_symbols:
             return
-        seen.add((start, end))
-        spans.append(Span(level, start, end, toks[start].start, toks[end - 1].end))
+        names = made.setdefault((start, end), [])
+        if level not in names:
+            names.append(level)
 
     for a, b in paragraph.sentence_ranges:
         sentence_words = paragraph.words(a, b)
@@ -115,4 +124,4 @@ def paragraph_spans(paragraph: Paragraph, cut_rule, *, merge: str = "pairs", lev
             give(level, ranges[i][0], ranges[i + size - 1][1])
     if ranges:
         give("paragraph", ranges[0][0], ranges[-1][1])
-    return spans
+    return [Span(tuple(names), start, end, toks[start].start, toks[end - 1].end) for (start, end), names in made.items()]

@@ -34,7 +34,8 @@ def test_a_range_is_given_once_at_the_first_level_that_makes_it():
     result = spans.paragraph_spans(p, cuts.WordList())
     ranges = [(s.start, s.end) for s in result]
     assert len(ranges) == len(set(ranges))
-    # each sentence is one segment, so it is a segment and not a sentence; the two together are group2, not paragraph
+    # each sentence is one segment, and the two together are the paragraph: every level is kept
+    assert [s.label for s in result] == ["segment+sentence", "segment+sentence", "group2+paragraph"]
     assert [s.level for s in result] == ["segment", "segment", "group2"]
 
 

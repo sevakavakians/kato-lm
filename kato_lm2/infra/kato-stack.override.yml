@@ -1,0 +1,43 @@
+# Laid over KATO's own deployment/docker-compose.yml to give kato_lm2 a KATO of its own:
+# the same services and settings, a pinned KATO image, and every container, volume, network
+# and port renamed so that it can never touch another KATO on the same machine.
+services:
+  clickhouse:
+    container_name: kato-lm2-clickhouse
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${KATO_LM2_CLICKHOUSE_PORT:-18123}:8123"
+    ulimits: !reset null
+    deploy: !reset null
+  qdrant:
+    container_name: kato-lm2-qdrant
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${KATO_LM2_QDRANT_PORT:-16333}:6333"
+  redis:
+    container_name: kato-lm2-redis
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${KATO_LM2_REDIS_PORT:-16379}:6379"
+    deploy: !reset null
+  kato:
+    image: ghcr.io/sevakavakians/kato:${KATO_LM2_KATO_VERSION:-8.1.0}
+    container_name: kato-lm2-kato
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${KATO_LM2_PORT:-18000}:8000"
+
+networks:
+  kato-network:
+    name: kato_lm2-network
+    ipam: !reset null
+
+volumes:
+  clickhouse-data:
+    name: kato_lm2_clickhouse-data
+  clickhouse-logs:
+    name: kato_lm2_clickhouse-logs
+  qdrant-data:
+    name: kato_lm2_qdrant-data
+  redis-data:
+    name: kato_lm2_redis-data
