@@ -1,0 +1,20 @@
+
+== train: 441 articles
+article text: chars total 19,186,504 mean 43,507 median 38,947 max 111,646
+              symbols total 3,651,233 mean 8,279; paragraphs total 34,208; sentences total 135,233
+SQuAD paragraph chars / article chars: overall 72.4%; per article median 72.3%
+SQuAD paragraphs found verbatim: 8,612/18,846 = 45.7%; SQuAD sentences verbatim: 70,982/92,104 = 77.1%
+questions 87,599; article absent 213
+  a reference answer occurs in its article: exact string 82,694 = 94.4%; after official normalisation 82,865 = 94.6%
+  the answer's own sentence occurs verbatim in the article: 62,905 = 71.8%
+  question holds a pronoun or demonstrative: with 'it/its' 8,273 = 9.4%; without 'it/its' 5,813 = 6.6%
+
+== dev: 48 articles
+article text: chars total 2,312,278 mean 48,172 median 44,286 max 123,366
+              symbols total 437,008 mean 9,104; paragraphs total 4,035; sentences total 15,967
+SQuAD paragraph chars / article chars: overall 69.2%; per article median 70.2%
+SQuAD paragraphs found verbatim: 915/2,067 = 44.3%; SQuAD sentences verbatim: 7,880/10,346 = 76.2%
+questions 10,570; article absent 0
+  a reference answer occurs in its article: exact string 10,133 = 95.9%; after official normalisation 10,150 = 96.0%
+  the answer's own sentence occurs verbatim in the article: 7,308 = 69.1%
+  question holds a pronoun or demonstrative: with 'it/its' 1,026 = 9.7%; without 'it/its' 733 = 6.9%

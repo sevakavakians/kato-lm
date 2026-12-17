@@ -1,0 +1,50 @@
+{
+ "train": {
+  "articles": {
+   "chars": 19186504,
+   "symbols": 3651233,
+   "blocks": 34208,
+   "sents": 135233,
+   "squad_chars": 13884814,
+   "par_total": 18846,
+   "par_verb": 8612,
+   "sen_total": 92104,
+   "sen_verb": 70982
+  },
+  "questions": {
+   "n": 87599,
+   "no_article": 213,
+   "exact": 82694,
+   "normed": 82865,
+   "evidence": 62905,
+   "dep": 8273,
+   "dep2": 5813,
+   "exact_nodep": 77323,
+   "n_nodep": 81573
+  }
+ },
+ "dev": {
+  "articles": {
+   "chars": 2312278,
+   "symbols": 437008,
+   "blocks": 4035,
+   "sents": 15967,
+   "squad_chars": 1600501,
+   "par_total": 2067,
+   "par_verb": 915,
+   "sen_total": 10346,
+   "sen_verb": 7880
+  },
+  "questions": {
+   "n": 10570,
+   "no_article": 0,
+   "exact": 10133,
+   "normed": 10150,
+   "evidence": 7308,
+   "dep": 1026,
+   "dep2": 733,
+   "exact_nodep": 9443,
+   "n_nodep": 9837
+  }
+ }
+}

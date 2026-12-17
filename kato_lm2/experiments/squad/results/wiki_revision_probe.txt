@@ -1,0 +1,9 @@
+Run once on 2026-12-17 (rate-limited; not repeated).
+== Normans: 45 SQuAD paragraphs, 29,569 characters
+  2016-06-15 rev 724614457 2016-06-10 | article text 40,468 chars in 100 blocks | SQuAD paragraphs verbatim 40/45 = 88.9% | SQuAD chars / article chars 73.1%
+  2016-12-21 rev 755651057 2016-12-19 | article text 41,439 chars in 107 blocks | SQuAD paragraphs verbatim 36/45 = 80.0% | SQuAD chars / article chars 71.4%
+== Super_Bowl_50: 54 SQuAD paragraphs, 33,718 characters
+  2016-01-01 rev 697645146 2015-12-31 | SQuAD paragraphs verbatim 3/54 = 5.6%   (first run; article text 16,474 chars)
+  2016-03-01 rev 707629753 2016-02-29 | SQuAD paragraphs verbatim 18/54 = 33.3% (first run; article text 57,169 chars)
+  2016-06-15 rev 725064840 2016-06-13 | article text 61,081 chars in 327 blocks | SQuAD paragraphs verbatim 14/54 = 25.9% | SQuAD chars / article chars 55.2%
+  2016-12-21 rev 755729201 2016-12-19 | article text 61,523 chars in 331 blocks | SQuAD paragraphs verbatim 13/54 = 24.1% | SQuAD chars / article chars 54.8%

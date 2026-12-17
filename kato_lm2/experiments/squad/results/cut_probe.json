@@ -1,0 +1,70 @@
+{
+ "sentences": 94239,
+ "symbols": 2638414,
+ "gaps": 2544175,
+ "rules": {
+  "fixed length 5 (kato-lm)": {
+   "gaps_cut": 0.18519873829433903,
+   "mean_segment": 4.666315303572407,
+   "answers": 86663,
+   "kept_whole": 0.6501044274950094,
+   "kept_whole_chance": 0.7023446308509046,
+   "exactly_one_piece": 0.014596771401867003,
+   "exactly_one_piece_chance": 0.03236412628023007
+  },
+  "punctuation + function-word list": {
+   "gaps_cut": 0.19631982862814076,
+   "mean_segment": 4.443936528041421,
+   "answers": 86663,
+   "kept_whole": 0.7838870106042948,
+   "kept_whole_chance": 0.6907018481111213,
+   "exactly_one_piece": 0.01968544823050206,
+   "exactly_one_piece_chance": 0.035074379590735213
+  },
+  "entropy, forward only @20%": {
+   "gaps_cut": 0.21725274401328526,
+   "mean_segment": 4.078121329030184,
+   "answers": 86663,
+   "kept_whole": 0.6768517129570867,
+   "kept_whole_chance": 0.6698333032399195,
+   "exactly_one_piece": 0.002353945743858394,
+   "exactly_one_piece_chance": 0.04036031560353231
+  },
+  "entropy, backward only @20%": {
+   "gaps_cut": 0.20398989849361776,
+   "mean_segment": 4.302521912837865,
+   "answers": 86663,
+   "kept_whole": 0.7515894903245907,
+   "kept_whole_chance": 0.6829024869736928,
+   "exactly_one_piece": 0.019754681928850836,
+   "exactly_one_piece_chance": 0.0369841031110791
+  },
+  "entropy, both sides (min) @20%": {
+   "gaps_cut": 0.20040759774779643,
+   "mean_segment": 4.367432475157711,
+   "answers": 86663,
+   "kept_whole": 0.8080149544788433,
+   "kept_whole_chance": 0.686522450326496,
+   "exactly_one_piece": 0.014446765055444653,
+   "exactly_one_piece_chance": 0.03608815684164541
+  },
+  "entropy, backward only @list-rule rate": {
+   "gaps_cut": 0.20398989849361776,
+   "mean_segment": 4.302521912837865,
+   "answers": 86663,
+   "kept_whole": 0.7515894903245907,
+   "kept_whole_chance": 0.6829024869736928,
+   "exactly_one_piece": 0.019754681928850836,
+   "exactly_one_piece_chance": 0.0369841031110791
+  },
+  "entropy, both sides (min) @list-rule rate": {
+   "gaps_cut": 0.19637878683659732,
+   "mean_segment": 4.442814059182199,
+   "answers": 86663,
+   "kept_whole": 0.8105996792171977,
+   "kept_whole_chance": 0.6906411942429026,
+   "exactly_one_piece": 0.013973668116728016,
+   "exactly_one_piece_chance": 0.0350889354874796
+  }
+ }
+}

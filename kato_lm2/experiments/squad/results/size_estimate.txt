@@ -1,0 +1,8 @@
+level                patterns   distinct  symbols stored mean len  p90 len    max
+segment               831,840    694,324       3,962,606      4.8        8     85
+merged segments       763,361    669,488       8,621,855     11.3       20    257
+sentence              151,134    150,255       4,086,330     27.0       45    392
+2 sentences           112,957    112,875       5,987,313     53.0       79    359
+3 sentences            80,223     80,198       6,258,238     78.0      111    401
+paragraph              18,302     18,302       2,846,403    155.5      241   1880
+total               1,957,817  1,725,442      31,762,745

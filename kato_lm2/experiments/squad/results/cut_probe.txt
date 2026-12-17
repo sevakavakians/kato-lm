@@ -1,0 +1,35 @@
+sentences 94239  symbols 2638414  gaps 2544175  distinct symbols 91022
+answers used 86663 of 87599
+
+rule                                       gaps cut mean seg |  whole chance |  exact chance ratio
+fixed length 5 (kato-lm)                      18.5%     4.67 |  65.0%  70.2% |   1.5%   3.2%  0.45
+punctuation + function-word list              19.6%     4.44 |  78.4%  69.1% |   2.0%   3.5%  0.56
+entropy, forward only @20%                    21.7%     4.08 |  67.7%  67.0% |   0.2%   4.0%  0.06
+entropy, backward only @20%                   20.4%     4.30 |  75.2%  68.3% |   2.0%   3.7%  0.53
+entropy, both sides (min) @20%                20.0%     4.37 |  80.8%  68.7% |   1.4%   3.6%  0.40
+entropy, backward only @list-rule rate        20.4%     4.30 |  75.2%  68.3% |   2.0%   3.7%  0.53
+entropy, both sides (min) @list-rule rate     19.6%     4.44 |  81.1%  69.1% |   1.4%   3.5%  0.40
+
+worked example (bits):
+       Here | is        forward  3.60  backward  9.62  min  3.60  seen: 31/19972
+         is | a         forward  8.20  backward  7.27  min  7.27  seen: 19971/38264
+          a | sentence  forward 11.02  backward  4.00  min  4.00  seen: 38264/65
+   sentence | that      forward  4.52  backward 10.04  min  4.52  seen: 65/15604
+       that | is        forward  8.59  backward  9.62  min  8.59  seen: 15603/19972
+         is | very      forward  8.20  backward  5.60  min  5.60  seen: 19971/890
+       very | long      forward  7.15  backward  5.74  min  5.74  seen: 890/915
+       long | and       forward  5.96  backward 10.66  min  5.96  seen: 915/70641
+        and | can       forward 11.48  backward  8.93  min  8.93  seen: 70643/2816
+        can | be        forward  5.47  backward  3.64  min  3.64  seen: 2816/7243
+         be | parsed    forward  9.32  backward  0.00  min  0.00  seen: 7242/0
+     parsed | in        forward  0.00  backward 11.45  min  0.00  seen: 0/53098
+         in | multiple  forward  8.43  backward  6.02  min  6.02  seen: 53098/241
+   multiple | lengths   forward  7.50  backward  3.42  min  3.42  seen: 241/12
+    lengths | .         forward  2.52  backward 12.06  min  2.52  seen: 12/104277
+  fixed length 5 (kato-lm)                   Here is a sentence that | is very long and can | be parsed in multiple lengths | .
+  punctuation + function-word list           Here is a sentence | that is very long | and can be parsed | in multiple lengths .
+  entropy, forward only @20%                 Here is a | sentence that is very long and | can be parsed in multiple lengths .
+  entropy, backward only @20%                Here is a sentence that is very long | and can be parsed | in multiple lengths | .
+  entropy, both sides (min) @20%             Here is | a sentence that | is very long | and | can be parsed in | multiple lengths .
+  entropy, backward only @list-rule rate     Here is a sentence that is very long | and can be parsed | in multiple lengths | .
+  entropy, both sides (min) @list-rule rate  Here is | a sentence that | is very long and | can be parsed in | multiple lengths .

@@ -1,0 +1,28 @@
+{
+ "squad": {
+  "source": "https://github.com/rajpurkar/SQuAD-explorer (dataset/)",
+  "commit": "eee5fdb",
+  "licence": "CC BY-SA 4.0",
+  "sha256": {
+   "train-v1.1.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+   "dev-v1.1.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+   "train-v2.0.json": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+   "dev-v2.0.json": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+  }
+ },
+ "wikipedia": {
+  "source": "https://dl.fbaipublicfiles.com/drqa/docs.db.gz (DrQA project, https://github.com/facebookresearch/DrQA)",
+  "dump_date": "2016-12-21",
+  "documents": 5075182,
+  "bytes_gz": 4545585216,
+  "bytes_db": 13254692864,
+  "sha256_gz": "b10e19a4a14ccbdfa4df5c6e83a11123f5a2b9be4a342cccba2a6cf5075024ce",
+  "licence": "Wikipedia text, CC BY-SA"
+ },
+ "extracted_articles": {
+  "train.jsonl": {"articles": 441, "of": 442, "sha256": "edff4c93d6592b69ed8079728672e48807fc22f0c8cbc56c42b4d135d43a2fed"},
+  "dev.jsonl": {"articles": 48, "of": 48, "sha256": "0dc257bfa54bca537d18e3584cf376f792b05e6078f32d9674b4c3ec29b4dbe2"},
+  "absent": ["List_of_numbered_streets_in_Manhattan"],
+  "note": "Article text is fetched at run time and is not stored in this repository."
+ }
+}

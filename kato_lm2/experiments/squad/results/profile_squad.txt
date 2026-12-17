@@ -1,0 +1,40 @@
+
+== train-v1.1.json
+articles 442  paragraphs 18896  questions 87599  unanswerable 0
+paragraph words: mean 139.7 median 129.0 p90 215 max 854  total 2639787
+sentences/paragraph: mean 4.99 median 5.0 p90 8  total sentences 94239
+sentence words: mean 28.0 median 25 p90 47 max 209
+question words: mean 11.5 median 11 p90 17
+answer words (first gold): mean 3.63 median 2 p90 8;  <=3 words 0.685  <=5 words 0.838
+first gold answer inside one sentence (regex splitter): 86663/87599 = 0.9893
+
+== dev-v1.1.json
+articles 48  paragraphs 2067  questions 10570  unanswerable 0
+paragraph words: mean 146.1 median 133 p90 222 max 708  total 302068
+sentences/paragraph: mean 5.10 median 5 p90 8  total sentences 10543
+sentence words: mean 28.6 median 26 p90 48 max 269
+question words: mean 11.7 median 11.0 p90 17
+answer words (first gold): mean 3.43 median 2.0 p90 7;  <=3 words 0.690  <=5 words 0.849
+first gold answer inside one sentence (regex splitter): 10466/10570 = 0.9902
+
+titles shared by train and dev v1.1: 0
+
+== train-v2.0.json
+articles 442  paragraphs 19035  questions 130319  unanswerable 43498
+paragraph words: mean 139.6 median 129 p90 215 max 854  total 2658223
+sentences/paragraph: mean 4.98 median 5 p90 8  total sentences 94871
+sentence words: mean 28.0 median 25 p90 47 max 209
+question words: mean 11.4 median 11 p90 16
+answer words (first gold): mean 3.63 median 2 p90 8;  <=3 words 0.685  <=5 words 0.838
+first gold answer inside one sentence (regex splitter): 85890/86821 = 0.9893
+
+== dev-v2.0.json
+articles 35  paragraphs 1204  questions 11873  unanswerable 5945
+paragraph words: mean 150.0 median 134.0 p90 225 max 708  total 180595
+sentences/paragraph: mean 5.33 median 5.0 p90 8  total sentences 6415
+sentence words: mean 28.1 median 25 p90 47 max 152
+question words: mean 11.4 median 11 p90 16
+answer words (first gold): mean 3.64 median 2.0 p90 8;  <=3 words 0.674  <=5 words 0.829
+first gold answer inside one sentence (regex splitter): 5877/5928 = 0.9914
+
+titles shared by train and dev v2.0: 0 | dev v2.0 titles subset of dev v1.1: True 35 48
