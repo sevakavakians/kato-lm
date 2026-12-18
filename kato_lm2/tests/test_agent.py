@@ -12,8 +12,10 @@ import pytest
 
 from kato_lm2 import agent as agent_module
 from kato_lm2.agent import Agent, read_trace, trace
-from kato_lm2.config import Config
+from kato_lm2.config import Config, thresholds_for
 from kato_lm2.data import Article
+from kato_lm2.node import pattern_name
+from kato_lm2.spans import LEVELS, Paragraph, paragraph_spans
 
 
 class StandInNode:
@@ -24,7 +26,7 @@ class StandInNode:
     def learn(self, symbols, metadata=None):
         if len(symbols) < 2:
             return None
-        name = "PTRN|" + hashlib.sha1(" ".join(symbols).encode()).hexdigest()
+        name = "PTRN|" + pattern_name(symbols)
         stored = self.patterns.setdefault(name, (list(symbols), []))
         place = (metadata or {}).get("at")
         if place and place not in stored[1]:
@@ -129,3 +131,141 @@ def test_config_refuses_unknown_values_and_names_its_session_settings():
     assert session["filter_pipeline"] == [] and "jaccard_threshold" not in session
     assert Config(filter_pipeline=("jaccard",)).session()["jaccard_threshold"] == 0.05
     assert agent_module.TRACE_KEY == "at"
+
+
+# ---------------------------------------------------------------- a node for each level
+
+
+def level_agent(**changes):
+    config = dataclasses.replace(Config(), layout="node_per_level", **changes)
+    return Agent(nodes={level: StandInNode() for level in config.levels}, config=config)
+
+
+def test_layout_needs_its_nodes():
+    with pytest.raises(ValueError, match="needs `node`"):
+        Agent()
+    with pytest.raises(ValueError, match="missing: \\['paragraph'\\]"):
+        Agent(nodes={level: StandInNode() for level in LEVELS[:-1]}, config=Config(layout="node_per_level"))
+
+
+def test_each_level_node_holds_the_spans_of_its_level_and_no_other():
+    agent = level_agent()
+    agent.learn(ARTICLE)
+    expected = {level: set() for level in LEVELS}
+    for block in ARTICLE.paragraphs:
+        paragraph = Paragraph.of(block)
+        for span in paragraph_spans(paragraph, Config().cut_rule()):
+            for level in span.levels:
+                expected[level].add("PTRN|" + pattern_name(paragraph.symbols(span.start, span.end)))
+    for level in LEVELS:
+        assert set(agent.nodes[level].patterns) == expected[level], level
+    # The second paragraph is one sentence: that span is learned in the sentence node and in the paragraph node.
+    assert expected["sentence"] & expected["paragraph"]
+    # Every place a level node holds names that level.
+    for level in LEVELS:
+        for _, places in agent.nodes[level].patterns.values():
+            assert all(level in read_trace(place)[4].split("+") for place in places)
+
+
+def scripted(agent, lists):
+    """Give each level node a fixed ensemble of spans it has learned, in the order given, with the scores given."""
+    for level, picks in lists.items():
+        node = agent.nodes[level]
+        names = sorted(node.patterns)
+        predictions = [{"name": names[i][5:], "sequence": [[s] for s in node.patterns[names[i]][0]], "potential": score}
+                       for i, score in picks]
+        node.predict = lambda symbols, predictions=predictions: {
+            "predictions": predictions, "chance_posterior": 0.25, "ends_here": 0.0}
+
+
+def test_pooled_order_is_katos_order_over_all_level_nodes():
+    agent = level_agent(responses=10)
+    agent.learn(ARTICLE)
+    scripted(agent, {"segment": [(0, 3.0), (1, 1.0)], "sentence": [(0, 2.0), (1, 1.0)], "paragraph": [(0, 2.5)]})
+    ranked, ensemble = agent.rank("anything")
+    scores = [p["potential"] for _, p in ranked]
+    assert scores == sorted(scores, reverse=True) == [3.0, 2.5, 2.0, 1.0, 1.0]
+    tied = [(key, p["name"]) for key, p in ranked if p["potential"] == 1.0]
+    assert [name for _, name in tied] == sorted((name for _, name in tied), reverse=True)   # by name, highest first
+    assert ensemble["predictions"] == 5 and ensemble["levels"]["segment"] == {
+        "chance_posterior": 0.25, "ends_here": 0.0, "predictions": 2}
+    assert ensemble["levels"]["merged"]["predictions"] == 0
+
+
+def test_interleaved_order_takes_the_first_of_each_level_then_the_second():
+    agent = level_agent(level_pool="interleaved", responses=10)
+    agent.learn(ARTICLE)
+    scripted(agent, {"segment": [(0, 3.0), (1, 1.0)], "sentence": [(0, 2.0), (1, 1.0)], "paragraph": [(0, 2.5)]})
+    ranked, _ = agent.rank("anything")
+    assert [(key, p["potential"]) for key, p in ranked] == [
+        ("segment", 3.0), ("sentence", 2.0), ("paragraph", 2.5), ("segment", 1.0), ("sentence", 1.0)]
+
+
+def test_a_span_that_two_level_nodes_return_is_given_once():
+    agent = level_agent(responses=10)
+    agent.learn(ARTICLE)
+    shared = sorted(set(agent.nodes["sentence"].patterns) & set(agent.nodes["paragraph"].patterns))[0]
+    for level in ("sentence", "paragraph"):
+        node = agent.nodes[level]
+        node.predict = lambda symbols, node=node: {"predictions": [
+            {"name": shared[5:], "sequence": [[s] for s in node.patterns[shared][0]], "potential": 1.0}]}
+    answers, ensemble = agent.ask("anything")
+    assert ensemble["predictions"] == 2 and len(answers) == 1
+    assert answers[0].node == "sentence" and answers[0].level == "sentence+paragraph"
+
+
+# ---------------------------------------------------------------- the enclosing sentence
+
+
+def test_enclosing_sentence_gives_the_learned_sentence_of_a_shorter_match():
+    node = StandInNode()
+    agent = Agent(node, dataclasses.replace(Config(), response="enclosing_sentence"))
+    agent.learn(ARTICLE)
+    plain = Agent(node, Config(), articles=agent.articles, places=agent.places)
+    question = "seven hills"
+    first = plain.ask(question)[0][0]
+    assert first.text == "It has seven hills," and first.level == "segment"      # shorter than its sentence
+    answers, _ = agent.ask(question)
+    answer = answers[0]
+    assert answer.text == "It has seven hills, they say." and answer.level == "sentence"
+    assert answer.via == first.pattern and answer.via_level == "segment" and answer.metrics == first.metrics
+    # The sentence is a learned pattern, and its name is the one KATO gives its symbols.
+    paragraph = Paragraph.of(ARTICLE.paragraphs[0])
+    stored = node.pattern(answer.pattern)
+    assert [e[0] for e in stored["pattern_data"]] == paragraph.symbols(*paragraph.sentence_ranges[1])
+    assert answer.places == 1
+    # No sentence is given twice, though several of the leading spans lie in it.
+    assert len({(a.paragraph, a.char_start, a.char_end) for a in answers}) == len(answers)
+    for a in answers:
+        assert a.text == ARTICLE.paragraphs[a.paragraph][a.char_start:a.char_end]
+        assert set(a.level.split("+")) & {"sentence", "group2", "group3", "paragraph"}
+
+
+def test_enclosing_sentence_leaves_a_sentence_or_longer_as_it_is():
+    node = StandInNode()
+    agent = Agent(node, dataclasses.replace(Config(), response="enclosing_sentence", levels=("sentence", "paragraph")))
+    agent.learn(ARTICLE)
+    answers, _ = agent.ask("The Tiber runs through Rome and it is slow in summer .")
+    assert answers[0].via == "" and answers[0].level == "sentence+paragraph"
+
+
+def test_enclosing_sentence_with_a_node_for_each_level_reads_the_sentence_node():
+    agent = level_agent(response="enclosing_sentence")
+    agent.learn(ARTICLE)
+    answers, _ = agent.ask("seven hills")
+    assert answers[0].text == "It has seven hills, they say." and answers[0].node == "sentence"
+    assert "PTRN|" + answers[0].pattern in agent.nodes["sentence"].patterns
+
+
+def test_settings_are_checked():
+    with pytest.raises(ValueError, match="sentence level"):
+        Config(response="enclosing_sentence", levels=("segment", "merged"))
+    with pytest.raises(ValueError, match="layout"):
+        Config(layout="two_nodes")
+    with pytest.raises(ValueError, match="unknown levels"):
+        Config(level_thresholds={"clause": 0.2})
+    config = Config(layout="node_per_level", level_thresholds={"sentence": 0.2})
+    assert config.session("sentence")["recall_threshold"] == 0.2
+    assert config.session("segment")["recall_threshold"] == config.recall_threshold == config.session()["recall_threshold"]
+    assert dict(Config().level_thresholds) == dict(thresholds_for(1.5)) and set(dict(Config().level_thresholds)) == set(LEVELS)
+    assert dict(thresholds_for(2, lengths=(("sentence", 28.0),), question_length=12.0)) == {"sentence": 0.1}

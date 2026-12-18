@@ -1,0 +1,19 @@
+{
+ "articles": 8,
+ "entropy_backward": {
+  "cut_rate": 0.204,
+  "threshold_bits": 8.1392
+ },
+ "entropy_both": {
+  "cut_rate": 0.1923,
+  "threshold_bits": 4.1106
+ },
+ "entropy_forward": {
+  "cut_rate": 0.1997,
+  "threshold_bits": 7.8987
+ },
+ "fixed_5_cut_rate": 0.1848,
+ "gaps": 75159,
+ "sentences": 2892,
+ "word_list_cut_rate": 0.1922
+}

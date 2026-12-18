@@ -9,9 +9,21 @@ from __future__ import annotations
 
 import json
 import urllib.error
-from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha1
+
+
+def pattern_name(symbols: list[str]) -> str:
+    """The name KATO gives the pattern of `symbols`, one symbol per event.
+
+    KATO names a pattern by the SHA-1 of the text of its list of events
+    (``kato/representations/pattern.py``). The tests hold this equal to the
+    name a node returns. A prediction carries the name bare, as here; ``learn``
+    returns it with the prefix ``PTRN|``.
+    """
+    return sha1(f"{[[s] for s in symbols]}".encode(), usedforsecurity=False).hexdigest()
 
 
 class KatoError(RuntimeError):
@@ -125,6 +137,14 @@ class RestPool:
     patterns arrived: a name is a hash of the pattern's content, and counts and
     places add up the same in any order. Only learning is spread over the
     sessions; questions are asked through the first one.
+
+    One pattern is never learned by two sessions at once. KATO 8.1.0 counts a
+    repeated pattern atomically, but it merges the pattern's metadata by reading
+    the stored values and writing back the union, so two learns of one pattern
+    at the same moment can lose a value (measured: 8 sessions kept about 50 of
+    200 places of one pattern; one session kept all 200). Every learn of a
+    pattern therefore goes to the session that its name selects, in the order
+    given.
     """
 
     def __init__(self, base_url: str, node_id: str, session: dict | None = None, sessions: int = 8, timeout: float = 600.0):
@@ -137,15 +157,19 @@ class RestPool:
     def learn_many(self, items: list[tuple[list[str], dict | None]]) -> list[str | None]:
         """Learn every (symbols, metadata) of `items`. The names come back in the order of `items`."""
         count = len(self._nodes)
+        queues = [[] for _ in range(count)]
+        for index, (symbols, _) in enumerate(items):
+            queues[int(pattern_name(symbols)[:12], 16) % count].append(index)
 
         def work(k: int) -> list:
-            return [self._nodes[k].learn(symbols, metadata) for symbols, metadata in items[k::count]]
+            return [self._nodes[k].learn(*items[index]) for index in queues[k]]
 
         with ThreadPoolExecutor(count) as pool:
             parts = list(pool.map(work, range(count)))
         names = [None] * len(items)
-        for k, part in enumerate(parts):
-            names[k::count] = part
+        for queue, part in zip(queues, parts):
+            for index, name in zip(queue, part):
+                names[index] = name
         return names
 
     def predict(self, symbols: list[str]) -> dict:

@@ -1,0 +1,110 @@
+{
+ "corpus": {
+  "articles": 1,
+  "paragraphs": 73,
+  "symbols": 11108
+ },
+ "kato_in_process": "8.1.0",
+ "kato_live": "8.1.0",
+ "layouts": {
+  "node_per_level": {
+   "asks": [
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 600,
+     "ask": {},
+     "fields_different": {},
+     "predictions_compared": 52607,
+     "sha256_in_process": "feac4c7a16363c849157396b17a3641ee1048fc63f11be2df616bdc6c027716c",
+     "sha256_live": "feac4c7a16363c849157396b17a3641ee1048fc63f11be2df616bdc6c027716c"
+    },
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 600,
+     "ask": {
+      "level_pool": "interleaved",
+      "rank_sort_algo": "snr"
+     },
+     "fields_different": {},
+     "predictions_compared": 52607,
+     "sha256_in_process": "729cb12e68077374a4ca7308e7f94d7a86fb5d5262f082e4f39d75b82065c8c7",
+     "sha256_live": "729cb12e68077374a4ca7308e7f94d7a86fb5d5262f082e4f39d75b82065c8c7"
+    }
+   ],
+   "stored": {
+    "counts_equal": true,
+    "different": 1,
+    "patterns": 5092,
+    "places_equal": true
+   }
+  },
+  "one_node": {
+   "asks": [
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 100,
+     "ask": {},
+     "fields_different": {},
+     "predictions_compared": 10000,
+     "sha256_in_process": "a1de366b29f5fba1840e6250c1b75f87c08030d55958d96c5d7c6106e5b1440f",
+     "sha256_live": "a1de366b29f5fba1840e6250c1b75f87c08030d55958d96c5d7c6106e5b1440f"
+    },
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 100,
+     "ask": {
+      "rank_sort_algo": "snr"
+     },
+     "fields_different": {},
+     "predictions_compared": 10000,
+     "sha256_in_process": "94b9d759aea89836d0b0ccc4107c5526321cb4f46d2442c9002a7da5a85c65d9",
+     "sha256_live": "94b9d759aea89836d0b0ccc4107c5526321cb4f46d2442c9002a7da5a85c65d9"
+    },
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 100,
+     "ask": {
+      "max_predictions": 25,
+      "rank_sort_algo": "good_odds"
+     },
+     "fields_different": {},
+     "predictions_compared": 2500,
+     "sha256_in_process": "b354d0705a925157bf850c9cbcf7643b32fa7151367c6850e29ec4d5a5034d78",
+     "sha256_live": "b354d0705a925157bf850c9cbcf7643b32fa7151367c6850e29ec4d5a5034d78"
+    },
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 100,
+     "ask": {
+      "rank_sort_algo": "similarity",
+      "recall_threshold": 0.05
+     },
+     "fields_different": {},
+     "predictions_compared": 10000,
+     "sha256_in_process": "43c6a06a06cb5b4d2094d737ccb2d2c19c89bc26eca2c0920463a1963b0bcdbc",
+     "sha256_live": "43c6a06a06cb5b4d2094d737ccb2d2c19c89bc26eca2c0920463a1963b0bcdbc"
+    },
+    {
+     "agent_answers_different": 0,
+     "answers_compared": 100,
+     "ask": {
+      "rank_sort_algo": "tfidf_score",
+      "recall_threshold": 0.2
+     },
+     "fields_different": {},
+     "predictions_compared": 8863,
+     "sha256_in_process": "a92754812d999258aa2de6e9b396a0b5645039d024063e678d4ea9d648db32c7",
+     "sha256_live": "a92754812d999258aa2de6e9b396a0b5645039d024063e678d4ea9d648db32c7"
+    }
+   ],
+   "stored": {
+    "counts_equal": true,
+    "different": 3,
+    "patterns": 4861,
+    "places_equal": true
+   }
+  }
+ },
+ "passed": false,
+ "questions": 100
+}
