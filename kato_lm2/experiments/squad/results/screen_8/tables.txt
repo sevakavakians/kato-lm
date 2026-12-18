@@ -1,0 +1,210 @@
+## step1_one_node
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | starting values | rank_sort_algo=potential | response=first | 9.2 | 1.3 | 28.8 | 2.7 | 51.4 | 54.2 | 10.3 |
+| 1 | starting values | rank_sort_algo=potential | response=first_at_level, response_level=sentence | 12.8 | 1.5 | 36.4 | 2.7 | 42.4 | 54.2 | 13.1 |
+| 2 | starting values | rank_sort_algo=potential | response=shortest_leading | 1.8 | 0.6 | 28.8 | 1.5 | 57.8 | 54.2 | 4.5 |
+| 3 | starting values | rank_sort_algo=potential | response=enclosing_sentence | 19.6 | 1.8 | 43.4 | 3.7 | 51.4 | 54.2 | 27.7 |
+| 4 | starting values | rank_sort_algo=potential | response=sentence | 19.6 | 1.8 | 43.4 | 4.0 | 51.4 | 54.2 | 26.3 |
+| 5 | starting values | rank_sort_algo=snr | response=first | 36.4 | 2.2 | 50.0 | 5.1 | 78.8 | 68.2 | 57.9 |
+| 6 | starting values | rank_sort_algo=snr | response=first_at_level, response_level=sentence | 30.8 | 2.1 | 41.4 | 6.0 | 78.0 | 68.2 | 36.7 |
+| 7 | starting values | rank_sort_algo=snr | response=shortest_leading | 23.6 | 1.9 | 50.0 | 6.9 | 74.2 | 68.2 | 25.8 |
+| 8 | starting values | rank_sort_algo=snr | response=enclosing_sentence | 38.4 | 2.2 | 51.2 | 4.7 | 78.8 | 68.2 | 61.9 |
+| 9 | starting values | rank_sort_algo=snr | response=sentence | 33.6 | 2.1 | 43.8 | 6.5 | 77.8 | 68.2 | 39.0 |
+| 10 | starting values | rank_sort_algo=good_odds | response=first | 27.0 | 2.0 | 41.2 | 6.5 | 80.0 | 62.6 | 23.8 |
+| 11 | starting values | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.2 | 62.6 | 29.0 |
+| 12 | starting values | rank_sort_algo=good_odds | response=shortest_leading | 9.4 | 1.3 | 41.2 | 4.6 | 78.0 | 62.6 | 8.5 |
+| 13 | starting values | rank_sort_algo=good_odds | response=enclosing_sentence | 38.8 | 2.2 | 54.2 | 6.5 | 80.0 | 62.6 | 39.5 |
+| 14 | starting values | rank_sort_algo=good_odds | response=sentence | 38.2 | 2.2 | 55.8 | 7.3 | 80.0 | 62.6 | 33.9 |
+| 15 | starting values | rank_sort_algo=similarity | response=first | 8.6 | 1.3 | 21.8 | 3.9 | 72.0 | 49.8 | 7.6 |
+| 16 | starting values | rank_sort_algo=similarity | response=first_at_level, response_level=sentence | 19.6 | 1.8 | 28.4 | 5.2 | 63.2 | 49.8 | 15.4 |
+| 17 | starting values | rank_sort_algo=similarity | response=shortest_leading | 0.6 | 0.3 | 21.8 | 1.2 | 64.8 | 49.8 | 4.6 |
+| 18 | starting values | rank_sort_algo=similarity | response=enclosing_sentence | 29.8 | 2.0 | 44.0 | 6.2 | 72.0 | 49.8 | 35.0 |
+| 19 | starting values | rank_sort_algo=similarity | response=sentence | 29.6 | 2.0 | 43.8 | 6.1 | 72.0 | 49.8 | 35.0 |
+| 20 | starting values | rank_sort_algo=predictive_information | response=first | 7.6 | 1.2 | 24.4 | 2.7 | 49.6 | 42.2 | 10.8 |
+| 21 | starting values | rank_sort_algo=predictive_information | response=first_at_level, response_level=sentence | 20.2 | 1.8 | 29.0 | 4.8 | 62.4 | 42.2 | 24.8 |
+| 22 | starting values | rank_sort_algo=predictive_information | response=shortest_leading | 3.6 | 0.8 | 24.4 | 2.1 | 56.8 | 42.2 | 5.0 |
+| 23 | starting values | rank_sort_algo=predictive_information | response=enclosing_sentence | 15.0 | 1.6 | 34.4 | 3.5 | 49.6 | 42.2 | 30.0 |
+| 24 | starting values | rank_sort_algo=predictive_information | response=sentence | 15.2 | 1.6 | 33.6 | 3.8 | 49.8 | 42.2 | 28.8 |
+
+## step2_node_per_level
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | layout=node_per_level | level_pool=pooled, rank_sort_algo=good_odds | response=first | 34.6 | 2.1 | 46.4 | 4.4 | 78.6 | 78.6 | 90.3 |
+| 1 | layout=node_per_level | level_pool=pooled, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 33.0 | 2.1 | 43.2 | 7.0 | 75.4 | 78.6 | 31.6 |
+| 2 | layout=node_per_level | level_pool=pooled, rank_sort_algo=good_odds | response=shortest_leading | 21.6 | 1.8 | 46.2 | 6.5 | 80.2 | 78.6 | 24.5 |
+| 3 | layout=node_per_level | level_pool=pooled, rank_sort_algo=good_odds | response=enclosing_sentence | 41.2 | 2.2 | 52.2 | 4.6 | 78.6 | 78.6 | 95.2 |
+| 4 | layout=node_per_level | level_pool=pooled, rank_sort_algo=good_odds | response=sentence | 38.4 | 2.2 | 54.0 | 7.7 | 80.0 | 78.6 | 33.1 |
+| 5 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=good_odds | response=first | 6.2 | 1.1 | 43.2 | 3.8 | 80.6 | 78.6 | 7.3 |
+| 6 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 33.0 | 2.1 | 43.2 | 6.9 | 75.8 | 78.6 | 31.0 |
+| 7 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=good_odds | response=shortest_leading | 6.2 | 1.1 | 43.2 | 3.8 | 80.6 | 78.6 | 7.2 |
+| 8 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=good_odds | response=enclosing_sentence | 34.6 | 2.1 | 52.6 | 6.9 | 80.6 | 78.6 | 33.8 |
+| 9 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=good_odds | response=sentence | 34.6 | 2.1 | 55.2 | 6.9 | 80.6 | 78.6 | 33.8 |
+| 10 | layout=node_per_level | level_pool=pooled, rank_sort_algo=snr | response=first | 38.4 | 2.2 | 53.8 | 4.0 | 74.0 | 84.6 | 132.0 |
+| 11 | layout=node_per_level | level_pool=pooled, rank_sort_algo=snr | response=first_at_level, response_level=sentence | 30.8 | 2.1 | 41.4 | 5.9 | 77.2 | 84.6 | 38.7 |
+| 12 | layout=node_per_level | level_pool=pooled, rank_sort_algo=snr | response=shortest_leading | 28.8 | 2.0 | 53.8 | 6.7 | 76.4 | 84.6 | 42.2 |
+| 13 | layout=node_per_level | level_pool=pooled, rank_sort_algo=snr | response=enclosing_sentence | 40.0 | 2.2 | 53.8 | 3.8 | 74.0 | 84.6 | 133.9 |
+| 14 | layout=node_per_level | level_pool=pooled, rank_sort_algo=snr | response=sentence | 33.2 | 2.1 | 43.0 | 6.4 | 77.2 | 84.6 | 39.8 |
+| 15 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=snr | response=first | 4.4 | 0.9 | 49.2 | 2.9 | 70.0 | 84.6 | 8.7 |
+| 16 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=snr | response=first_at_level, response_level=sentence | 29.8 | 2.0 | 41.6 | 5.8 | 76.8 | 84.6 | 37.6 |
+| 17 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=snr | response=shortest_leading | 4.6 | 0.9 | 49.2 | 2.9 | 70.0 | 84.6 | 8.7 |
+| 18 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=snr | response=enclosing_sentence | 24.0 | 1.9 | 52.6 | 5.5 | 70.0 | 84.6 | 34.0 |
+| 19 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=snr | response=sentence | 24.0 | 1.9 | 45.0 | 5.5 | 70.0 | 84.6 | 34.0 |
+| 20 | layout=node_per_level | level_pool=pooled, rank_sort_algo=potential | response=first | 10.6 | 1.4 | 30.2 | 3.4 | 53.6 | 87.4 | 9.7 |
+| 21 | layout=node_per_level | level_pool=pooled, rank_sort_algo=potential | response=first_at_level, response_level=sentence | 10.4 | 1.4 | 40.8 | 2.2 | 36.2 | 87.4 | 10.6 |
+| 22 | layout=node_per_level | level_pool=pooled, rank_sort_algo=potential | response=shortest_leading | 3.0 | 0.8 | 29.8 | 1.7 | 56.2 | 87.4 | 5.5 |
+| 23 | layout=node_per_level | level_pool=pooled, rank_sort_algo=potential | response=enclosing_sentence | 22.0 | 1.9 | 42.8 | 3.8 | 53.6 | 87.4 | 19.2 |
+| 24 | layout=node_per_level | level_pool=pooled, rank_sort_algo=potential | response=sentence | 22.0 | 1.9 | 46.4 | 3.9 | 53.2 | 87.4 | 17.5 |
+| 25 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=potential | response=first | 4.2 | 0.9 | 34.4 | 2.9 | 73.0 | 87.4 | 5.8 |
+| 26 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=potential | response=first_at_level, response_level=sentence | 10.4 | 1.4 | 40.2 | 2.2 | 35.8 | 87.4 | 10.6 |
+| 27 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=potential | response=shortest_leading | 2.2 | 0.7 | 33.4 | 1.7 | 59.2 | 87.4 | 5.0 |
+| 28 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=potential | response=enclosing_sentence | 27.4 | 2.0 | 45.2 | 5.8 | 73.0 | 87.4 | 31.7 |
+| 29 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=potential | response=sentence | 27.4 | 2.0 | 46.8 | 5.8 | 73.0 | 87.4 | 31.7 |
+| 30 | layout=node_per_level | level_pool=pooled, rank_sort_algo=similarity | response=first | 8.6 | 1.3 | 21.8 | 3.9 | 72.0 | 81.4 | 7.6 |
+| 31 | layout=node_per_level | level_pool=pooled, rank_sort_algo=similarity | response=first_at_level, response_level=sentence | 20.2 | 1.8 | 31.8 | 5.2 | 60.6 | 81.4 | 16.5 |
+| 32 | layout=node_per_level | level_pool=pooled, rank_sort_algo=similarity | response=shortest_leading | 0.6 | 0.3 | 21.8 | 1.2 | 64.8 | 81.4 | 4.6 |
+| 33 | layout=node_per_level | level_pool=pooled, rank_sort_algo=similarity | response=enclosing_sentence | 29.8 | 2.0 | 44.0 | 6.2 | 72.0 | 81.4 | 35.0 |
+| 34 | layout=node_per_level | level_pool=pooled, rank_sort_algo=similarity | response=sentence | 29.6 | 2.0 | 43.8 | 6.1 | 72.0 | 81.4 | 34.9 |
+| 35 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=similarity | response=first | 4.2 | 0.9 | 33.4 | 2.5 | 71.2 | 81.4 | 6.0 |
+| 36 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=similarity | response=first_at_level, response_level=sentence | 20.2 | 1.8 | 29.8 | 5.2 | 60.6 | 81.4 | 16.5 |
+| 37 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=similarity | response=shortest_leading | 2.6 | 0.7 | 33.4 | 1.9 | 68.2 | 81.4 | 5.6 |
+| 38 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=similarity | response=enclosing_sentence | 27.4 | 2.0 | 42.4 | 5.6 | 71.2 | 81.4 | 35.1 |
+| 39 | layout=node_per_level | level_pool=interleaved, rank_sort_algo=similarity | response=sentence | 27.4 | 2.0 | 43.0 | 5.6 | 71.2 | 81.4 | 35.1 |
+
+## step3a_one_node_thresholds
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=first | 24.8 | 1.9 | 38.8 | 7.4 | 80.6 | 51.4 | 14.4 |
+| 1 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=first_at_level, response_level=sentence | 24.8 | 1.9 | 31.6 | 6.2 | 69.4 | 51.4 | 19.1 |
+| 2 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=shortest_leading | 4.8 | 1.0 | 38.8 | 2.8 | 75.2 | 51.4 | 6.3 |
+| 3 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=enclosing_sentence | 39.0 | 2.2 | 57.0 | 7.2 | 80.6 | 51.4 | 34.4 |
+| 4 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=sentence | 38.4 | 2.2 | 56.0 | 7.4 | 80.6 | 51.4 | 33.4 |
+| 5 | starting values | rank_sort_algo=good_odds, recall_threshold=0.3 | response=first | 17.4 | 1.7 | 25.2 | 5.9 | 73.2 | 28.6 | 9.4 |
+| 6 | starting values | rank_sort_algo=good_odds, recall_threshold=0.3 | response=first_at_level, response_level=sentence | 18.4 | 1.7 | 22.6 | 5.7 | 68.8 | 28.6 | 10.7 |
+| 7 | starting values | rank_sort_algo=good_odds, recall_threshold=0.3 | response=shortest_leading | 2.2 | 0.7 | 25.2 | 1.7 | 67.8 | 28.6 | 5.0 |
+| 8 | starting values | rank_sort_algo=good_odds, recall_threshold=0.3 | response=enclosing_sentence | 34.0 | 2.1 | 44.8 | 6.5 | 73.2 | 28.6 | 30.5 |
+| 9 | starting values | rank_sort_algo=good_odds, recall_threshold=0.3 | response=sentence | 33.8 | 2.1 | 44.4 | 6.5 | 73.2 | 28.6 | 30.4 |
+| 10 | starting values | rank_sort_algo=good_odds, recall_threshold=0.05 | response=first | 27.6 | 2.0 | 41.6 | 6.0 | 80.4 | 67.0 | 32.3 |
+| 11 | starting values | rank_sort_algo=good_odds, recall_threshold=0.05 | response=first_at_level, response_level=sentence | 32.6 | 2.1 | 44.2 | 6.8 | 76.6 | 67.0 | 31.8 |
+| 12 | starting values | rank_sort_algo=good_odds, recall_threshold=0.05 | response=shortest_leading | 12.2 | 1.5 | 41.6 | 5.2 | 77.8 | 67.0 | 10.4 |
+| 13 | starting values | rank_sort_algo=good_odds, recall_threshold=0.05 | response=enclosing_sentence | 38.8 | 2.2 | 51.6 | 6.1 | 80.4 | 67.0 | 45.9 |
+| 14 | starting values | rank_sort_algo=good_odds, recall_threshold=0.05 | response=sentence | 38.2 | 2.2 | 55.6 | 7.3 | 80.4 | 67.0 | 34.4 |
+| 15 | starting values | rank_sort_algo=snr, recall_threshold=0.2 | response=first | 29.0 | 2.0 | 37.0 | 6.4 | 77.0 | 52.0 | 25.4 |
+| 16 | starting values | rank_sort_algo=snr, recall_threshold=0.2 | response=first_at_level, response_level=sentence | 26.0 | 2.0 | 32.2 | 6.1 | 71.8 | 52.0 | 23.8 |
+| 17 | starting values | rank_sort_algo=snr, recall_threshold=0.2 | response=shortest_leading | 8.0 | 1.2 | 37.0 | 3.7 | 68.6 | 52.0 | 11.4 |
+| 18 | starting values | rank_sort_algo=snr, recall_threshold=0.2 | response=enclosing_sentence | 33.6 | 2.1 | 44.4 | 6.1 | 77.0 | 52.0 | 37.4 |
+| 19 | starting values | rank_sort_algo=snr, recall_threshold=0.2 | response=sentence | 32.4 | 2.1 | 42.2 | 6.7 | 77.2 | 52.0 | 34.8 |
+
+## step3b_level_thresholds
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=first | 33.4 | 2.1 | 44.8 | 4.8 | 76.6 | 76.2 | 76.0 |
+| 1 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 30.0 | 2.0 | 39.0 | 6.6 | 73.6 | 76.2 | 26.5 |
+| 2 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=shortest_leading | 18.8 | 1.7 | 44.6 | 5.7 | 77.0 | 76.2 | 19.4 |
+| 3 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=enclosing_sentence | 40.4 | 2.2 | 50.4 | 5.0 | 76.6 | 76.2 | 81.1 |
+| 4 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=sentence | 36.6 | 2.2 | 49.6 | 7.3 | 78.0 | 76.2 | 30.6 |
+| 5 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=first | 5.8 | 1.0 | 41.2 | 3.1 | 74.8 | 76.2 | 7.3 |
+| 6 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 30.0 | 2.0 | 38.4 | 6.5 | 73.6 | 76.2 | 25.4 |
+| 7 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=shortest_leading | 5.6 | 1.0 | 41.0 | 3.2 | 74.4 | 76.2 | 7.1 |
+| 8 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=enclosing_sentence | 32.2 | 2.1 | 50.4 | 6.4 | 74.8 | 76.2 | 33.3 |
+| 9 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.0775, "group3": 0.0559, "merged": 0.2193, "paragraph": 0.0299, "segment": 0.3067, "sentence": 0.1299}, rank_sort_algo=good_odds | response=sentence | 32.2 | 2.1 | 49.4 | 6.4 | 74.8 | 76.2 | 33.3 |
+| 10 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=first | 29.8 | 2.0 | 40.4 | 4.5 | 76.0 | 71.2 | 65.5 |
+| 11 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 24.4 | 1.9 | 30.6 | 5.8 | 68.0 | 71.2 | 24.9 |
+| 12 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=shortest_leading | 15.0 | 1.6 | 40.2 | 5.0 | 73.2 | 71.2 | 17.7 |
+| 13 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=enclosing_sentence | 36.4 | 2.2 | 45.4 | 4.6 | 76.0 | 71.2 | 70.8 |
+| 14 | layout=node_per_level | level_pool=pooled, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=sentence | 31.2 | 2.1 | 40.0 | 6.5 | 73.8 | 71.2 | 28.6 |
+| 15 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=first | 10.4 | 1.4 | 39.6 | 4.6 | 74.2 | 71.2 | 10.8 |
+| 16 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 24.6 | 1.9 | 31.2 | 5.9 | 70.6 | 71.2 | 21.9 |
+| 17 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=shortest_leading | 8.2 | 1.2 | 39.6 | 3.9 | 70.4 | 71.2 | 9.7 |
+| 18 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=enclosing_sentence | 28.8 | 2.0 | 44.8 | 5.9 | 74.2 | 71.2 | 30.2 |
+| 19 | layout=node_per_level | level_pool=interleaved, level_thresholds={"group2": 0.1085, "group3": 0.0782, "merged": 0.307, "paragraph": 0.0419, "segment": 0.4294, "sentence": 0.1818}, rank_sort_algo=good_odds | response=sentence | 28.6 | 2.0 | 39.8 | 5.9 | 73.2 | 71.2 | 29.9 |
+
+## step4a_cut_rules
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | cut=fixed | rank_sort_algo=good_odds | response=first | 26.0 | 2.0 | 42.0 | 5.9 | 81.6 | 61.8 | 26.4 |
+| 1 | cut=fixed | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.4 | 2.1 | 41.8 | 7.0 | 76.2 | 61.8 | 28.9 |
+| 2 | cut=fixed | rank_sort_algo=good_odds | response=shortest_leading | 10.0 | 1.3 | 42.0 | 4.8 | 78.8 | 61.8 | 8.0 |
+| 3 | cut=fixed | rank_sort_algo=good_odds | response=enclosing_sentence | 40.0 | 2.2 | 55.2 | 6.8 | 81.6 | 61.8 | 41.3 |
+| 4 | cut=fixed | rank_sort_algo=good_odds | response=sentence | 39.2 | 2.2 | 56.2 | 7.7 | 81.8 | 61.8 | 34.4 |
+| 5 | cut=entropy_backward, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=first | 30.2 | 2.1 | 44.4 | 6.6 | 81.2 | 63.0 | 28.6 |
+| 6 | cut=entropy_backward, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 63.0 | 29.0 |
+| 7 | cut=entropy_backward, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=shortest_leading | 16.6 | 1.7 | 44.4 | 6.1 | 77.2 | 63.0 | 11.3 |
+| 8 | cut=entropy_backward, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=enclosing_sentence | 39.0 | 2.2 | 53.0 | 6.5 | 81.2 | 63.0 | 39.9 |
+| 9 | cut=entropy_backward, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=sentence | 38.0 | 2.2 | 54.2 | 7.5 | 81.0 | 63.0 | 33.0 |
+| 10 | cut=entropy_both, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=first | 28.4 | 2.0 | 42.8 | 6.5 | 80.8 | 64.6 | 27.2 |
+| 11 | cut=entropy_both, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 64.6 | 29.0 |
+| 12 | cut=entropy_both, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=shortest_leading | 13.2 | 1.5 | 42.8 | 5.8 | 75.8 | 64.6 | 10.5 |
+| 13 | cut=entropy_both, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=enclosing_sentence | 39.2 | 2.2 | 54.4 | 6.4 | 80.8 | 64.6 | 40.9 |
+| 14 | cut=entropy_both, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=sentence | 37.8 | 2.2 | 54.4 | 7.4 | 80.6 | 64.6 | 34.2 |
+| 15 | cut=entropy_forward, entropy_threshold=7.8987 | rank_sort_algo=good_odds | response=first | 30.0 | 2.0 | 43.6 | 6.4 | 80.2 | 63.4 | 29.5 |
+| 16 | cut=entropy_forward, entropy_threshold=7.8987 | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.2 | 63.4 | 29.0 |
+| 17 | cut=entropy_forward, entropy_threshold=7.8987 | rank_sort_algo=good_odds | response=shortest_leading | 14.4 | 1.6 | 43.6 | 6.2 | 74.0 | 63.4 | 11.7 |
+| 18 | cut=entropy_forward, entropy_threshold=7.8987 | rank_sort_algo=good_odds | response=enclosing_sentence | 39.8 | 2.2 | 52.6 | 6.5 | 80.2 | 63.4 | 40.3 |
+| 19 | cut=entropy_forward, entropy_threshold=7.8987 | rank_sort_algo=good_odds | response=sentence | 38.4 | 2.2 | 52.6 | 7.4 | 80.0 | 63.4 | 32.6 |
+| 20 | cut=entropy_backward, entropy_counts=counting_pass, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=first | 29.2 | 2.0 | 42.6 | 6.8 | 81.2 | 63.0 | 25.8 |
+| 21 | cut=entropy_backward, entropy_counts=counting_pass, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.4 | 2.1 | 41.8 | 7.0 | 76.4 | 63.0 | 29.0 |
+| 22 | cut=entropy_backward, entropy_counts=counting_pass, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=shortest_leading | 13.8 | 1.5 | 42.6 | 5.8 | 78.6 | 63.0 | 10.0 |
+| 23 | cut=entropy_backward, entropy_counts=counting_pass, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=enclosing_sentence | 39.4 | 2.2 | 53.6 | 6.7 | 81.2 | 63.0 | 39.8 |
+| 24 | cut=entropy_backward, entropy_counts=counting_pass, entropy_threshold=8.1392 | rank_sort_algo=good_odds | response=sentence | 38.8 | 2.2 | 54.8 | 7.7 | 81.2 | 63.0 | 34.2 |
+| 25 | cut=entropy_both, entropy_counts=counting_pass, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=first | 26.4 | 2.0 | 42.6 | 6.4 | 82.0 | 63.6 | 26.0 |
+| 26 | cut=entropy_both, entropy_counts=counting_pass, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.4 | 2.1 | 41.8 | 7.0 | 76.4 | 63.6 | 29.0 |
+| 27 | cut=entropy_both, entropy_counts=counting_pass, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=shortest_leading | 13.0 | 1.5 | 42.6 | 5.8 | 77.6 | 63.6 | 9.4 |
+| 28 | cut=entropy_both, entropy_counts=counting_pass, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=enclosing_sentence | 38.8 | 2.2 | 54.6 | 6.7 | 82.0 | 63.6 | 40.3 |
+| 29 | cut=entropy_both, entropy_counts=counting_pass, entropy_threshold=4.1106 | rank_sort_algo=good_odds | response=sentence | 37.6 | 2.2 | 55.2 | 7.5 | 81.8 | 63.6 | 34.0 |
+
+## step4b_merge_and_levels
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | merge=runs | rank_sort_algo=good_odds | response=first | 26.8 | 2.0 | 40.0 | 7.3 | 80.8 | 61.6 | 22.5 |
+| 1 | merge=runs | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.0 | 2.1 | 41.4 | 6.9 | 76.4 | 61.6 | 28.7 |
+| 2 | merge=runs | rank_sort_algo=good_odds | response=shortest_leading | 15.0 | 1.6 | 40.0 | 6.0 | 80.2 | 61.6 | 10.7 |
+| 3 | merge=runs | rank_sort_algo=good_odds | response=enclosing_sentence | 40.0 | 2.2 | 54.6 | 7.3 | 80.8 | 61.6 | 37.4 |
+| 4 | merge=runs | rank_sort_algo=good_odds | response=sentence | 39.6 | 2.2 | 55.2 | 7.8 | 80.8 | 61.6 | 34.0 |
+| 5 | levels=["sentence"] | rank_sort_algo=good_odds | response=first | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 57.4 | 29.0 |
+| 6 | levels=["sentence"] | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 57.4 | 29.0 |
+| 7 | levels=["sentence"] | rank_sort_algo=good_odds | response=shortest_leading | 5.2 | 1.0 | 41.8 | 2.5 | 56.0 | 57.4 | 15.1 |
+| 8 | levels=["sentence"] | rank_sort_algo=good_odds | response=enclosing_sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 57.4 | 29.0 |
+| 9 | levels=["sentence"] | rank_sort_algo=good_odds | response=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.0 | 57.4 | 29.0 |
+
+## step4c_levels
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | levels=["segment", "sentence"] | rank_sort_algo=good_odds | response=first | 24.4 | 1.9 | 40.4 | 5.9 | 80.4 | 56.4 | 19.5 |
+| 1 | levels=["segment", "sentence"] | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 75.8 | 56.4 | 28.9 |
+| 2 | levels=["segment", "sentence"] | rank_sort_algo=good_odds | response=shortest_leading | 2.8 | 0.7 | 40.4 | 2.0 | 74.2 | 56.4 | 5.5 |
+| 3 | levels=["segment", "sentence"] | rank_sort_algo=good_odds | response=enclosing_sentence | 37.4 | 2.2 | 53.6 | 7.4 | 80.4 | 56.4 | 32.7 |
+| 4 | levels=["segment", "sentence"] | rank_sort_algo=good_odds | response=sentence | 37.4 | 2.2 | 53.6 | 7.4 | 80.4 | 56.4 | 32.7 |
+| 5 | levels=["segment", "merged", "sentence"] | rank_sort_algo=good_odds | response=first | 25.6 | 2.0 | 40.4 | 7.3 | 80.2 | 60.4 | 16.9 |
+| 6 | levels=["segment", "merged", "sentence"] | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.2 | 2.1 | 41.8 | 6.9 | 76.2 | 60.4 | 28.7 |
+| 7 | levels=["segment", "merged", "sentence"] | rank_sort_algo=good_odds | response=shortest_leading | 4.6 | 0.9 | 40.4 | 3.0 | 77.6 | 60.4 | 7.0 |
+| 8 | levels=["segment", "merged", "sentence"] | rank_sort_algo=good_odds | response=enclosing_sentence | 38.2 | 2.2 | 56.2 | 7.3 | 80.2 | 60.4 | 33.8 |
+| 9 | levels=["segment", "merged", "sentence"] | rank_sort_algo=good_odds | response=sentence | 38.2 | 2.2 | 56.2 | 7.3 | 80.2 | 60.4 | 33.8 |
+| 10 | levels=["sentence", "group2", "group3", "paragraph"] | rank_sort_algo=good_odds | response=first | 34.4 | 2.1 | 42.0 | 5.7 | 76.8 | 59.4 | 40.7 |
+| 11 | levels=["sentence", "group2", "group3", "paragraph"] | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 32.4 | 2.1 | 41.8 | 7.0 | 76.4 | 59.4 | 29.0 |
+| 12 | levels=["sentence", "group2", "group3", "paragraph"] | rank_sort_algo=good_odds | response=shortest_leading | 15.2 | 1.6 | 42.0 | 4.4 | 64.4 | 59.4 | 19.5 |
+| 13 | levels=["sentence", "group2", "group3", "paragraph"] | rank_sort_algo=good_odds | response=enclosing_sentence | 34.4 | 2.1 | 42.0 | 5.7 | 76.8 | 59.4 | 40.7 |
+| 14 | levels=["sentence", "group2", "group3", "paragraph"] | rank_sort_algo=good_odds | response=sentence | 32.4 | 2.1 | 41.8 | 7.0 | 76.4 | 59.4 | 29.0 |
+
+## conf_one_node
+
+| # | Store | Ask | Response | Answer in first response | se | In first five | F1 of first | Right article | Answer in any returned | First response, symbols |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=first | 20.9 | 1.3 | 36.0 | 6.8 | 82.8 | 50.5 | 14.3 |
+| 1 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=first_at_level, response_level=sentence | 22.2 | 1.3 | 28.6 | 6.0 | 73.0 | 50.5 | 18.1 |
+| 2 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=shortest_leading | 4.2 | 0.6 | 36.0 | 3.0 | 75.8 | 50.5 | 6.3 |
+| 3 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=enclosing_sentence | 38.5 | 1.5 | 53.9 | 7.8 | 82.8 | 50.5 | 33.3 |
+| 4 | starting values | rank_sort_algo=good_odds, recall_threshold=0.2 | response=sentence | 37.9 | 1.5 | 52.8 | 7.9 | 82.8 | 50.5 | 32.5 |
+| 5 | starting values | rank_sort_algo=good_odds | response=first | 24.8 | 1.4 | 41.6 | 6.5 | 82.1 | 65.3 | 23.1 |
+| 6 | starting values | rank_sort_algo=good_odds | response=first_at_level, response_level=sentence | 30.6 | 1.5 | 41.3 | 7.0 | 75.9 | 65.3 | 28.4 |
+| 7 | starting values | rank_sort_algo=good_odds | response=shortest_leading | 8.6 | 0.9 | 41.6 | 4.4 | 81.9 | 65.3 | 8.3 |
+| 8 | starting values | rank_sort_algo=good_odds | response=enclosing_sentence | 40.1 | 1.5 | 54.0 | 7.4 | 82.1 | 65.3 | 37.5 |
+| 9 | starting values | rank_sort_algo=good_odds | response=sentence | 38.8 | 1.5 | 53.6 | 8.0 | 82.0 | 65.3 | 32.6 |
+

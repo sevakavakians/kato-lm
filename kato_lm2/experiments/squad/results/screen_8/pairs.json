@@ -1,0 +1,204 @@
+{
+ "measure": "answer_in_response@1",
+ "note": "second_minus_first is in points; each pair is asked the same questions",
+ "pairs": {
+  "starting values (potential, first) -> good_odds, sentence": {
+   "questions": 500,
+   "both": 43,
+   "only_first": 3,
+   "only_second": 148,
+   "neither": 306,
+   "second_minus_first": 29.0,
+   "standard_error": 2.09
+  },
+  "good_odds: first_at_level sentence -> sentence": {
+   "questions": 500,
+   "both": 146,
+   "only_first": 15,
+   "only_second": 45,
+   "neither": 294,
+   "second_minus_first": 6.0,
+   "standard_error": 1.53
+  },
+  "sentence response: snr -> good_odds": {
+   "questions": 500,
+   "both": 137,
+   "only_first": 31,
+   "only_second": 54,
+   "neither": 278,
+   "second_minus_first": 4.6,
+   "standard_error": 1.83
+  },
+  "sentence response: similarity -> good_odds": {
+   "questions": 500,
+   "both": 134,
+   "only_first": 14,
+   "only_second": 57,
+   "neither": 295,
+   "second_minus_first": 8.6,
+   "standard_error": 1.64
+  },
+  "sentence response: potential -> good_odds": {
+   "questions": 500,
+   "both": 90,
+   "only_first": 8,
+   "only_second": 101,
+   "neither": 301,
+   "second_minus_first": 18.6,
+   "standard_error": 1.92
+  },
+  "good_odds, sentence: node per level pooled -> one node": {
+   "questions": 500,
+   "both": 184,
+   "only_first": 8,
+   "only_second": 7,
+   "neither": 301,
+   "second_minus_first": -0.2,
+   "standard_error": 0.77
+  },
+  "good_odds, sentence: node per level interleaved -> one node": {
+   "questions": 500,
+   "both": 157,
+   "only_first": 16,
+   "only_second": 34,
+   "neither": 293,
+   "second_minus_first": 3.6,
+   "standard_error": 1.41
+  },
+  "good_odds, sentence, one node: threshold 0.1 -> 0.2": {
+   "questions": 500,
+   "both": 188,
+   "only_first": 3,
+   "only_second": 4,
+   "neither": 305,
+   "second_minus_first": 0.2,
+   "standard_error": 0.53
+  },
+  "good_odds, sentence, one node: threshold 0.1 -> 0.3": {
+   "questions": 500,
+   "both": 157,
+   "only_first": 34,
+   "only_second": 12,
+   "neither": 297,
+   "second_minus_first": -4.4,
+   "standard_error": 1.34
+  },
+  "good_odds, sentence, one node: threshold 0.1 -> 0.05": {
+   "questions": 500,
+   "both": 191,
+   "only_first": 0,
+   "only_second": 0,
+   "neither": 309,
+   "second_minus_first": 0.0,
+   "standard_error": 0.0
+  },
+  "good_odds, sentence: cut word_list -> fixed": {
+   "questions": 500,
+   "both": 186,
+   "only_first": 5,
+   "only_second": 10,
+   "neither": 299,
+   "second_minus_first": 1.0,
+   "standard_error": 0.77
+  },
+  "good_odds, sentence: cut word_list -> entropy_backward": {
+   "questions": 500,
+   "both": 178,
+   "only_first": 13,
+   "only_second": 12,
+   "neither": 297,
+   "second_minus_first": -0.2,
+   "standard_error": 1.0
+  },
+  "good_odds, sentence: cut word_list -> entropy_both": {
+   "questions": 500,
+   "both": 178,
+   "only_first": 13,
+   "only_second": 11,
+   "neither": 298,
+   "second_minus_first": -0.4,
+   "standard_error": 0.98
+  },
+  "good_odds, sentence: cut word_list -> entropy_forward": {
+   "questions": 500,
+   "both": 177,
+   "only_first": 14,
+   "only_second": 15,
+   "neither": 294,
+   "second_minus_first": 0.2,
+   "standard_error": 1.08
+  },
+  "good_odds, sentence: cut word_list -> entropy_backward, counting pass": {
+   "questions": 500,
+   "both": 183,
+   "only_first": 8,
+   "only_second": 11,
+   "neither": 298,
+   "second_minus_first": 0.6,
+   "standard_error": 0.87
+  },
+  "good_odds, sentence: cut word_list -> entropy_both, counting pass": {
+   "questions": 500,
+   "both": 178,
+   "only_first": 13,
+   "only_second": 10,
+   "neither": 299,
+   "second_minus_first": -0.6,
+   "standard_error": 0.96
+  },
+  "good_odds, sentence: merge pairs -> runs": {
+   "questions": 500,
+   "both": 188,
+   "only_first": 3,
+   "only_second": 10,
+   "neither": 299,
+   "second_minus_first": 1.4,
+   "standard_error": 0.72
+  },
+  "good_odds, sentence: all levels -> sentence only": {
+   "questions": 500,
+   "both": 146,
+   "only_first": 45,
+   "only_second": 15,
+   "neither": 294,
+   "second_minus_first": -6.0,
+   "standard_error": 1.53
+  },
+  "good_odds, sentence: all levels -> segment, sentence": {
+   "questions": 500,
+   "both": 181,
+   "only_first": 10,
+   "only_second": 6,
+   "neither": 303,
+   "second_minus_first": -0.8,
+   "standard_error": 0.8
+  },
+  "good_odds, sentence: all levels -> segment, merged, sentence": {
+   "questions": 500,
+   "both": 191,
+   "only_first": 0,
+   "only_second": 0,
+   "neither": 309,
+   "second_minus_first": 0.0,
+   "standard_error": 0.0
+  },
+  "good_odds, sentence: all levels -> sentence, group2, group3, paragraph": {
+   "questions": 500,
+   "both": 146,
+   "only_first": 45,
+   "only_second": 16,
+   "neither": 293,
+   "second_minus_first": -5.8,
+   "standard_error": 1.54
+  },
+  "confirmation, good_odds, sentence: threshold 0.1 -> 0.2": {
+   "questions": 1000,
+   "both": 375,
+   "only_first": 13,
+   "only_second": 4,
+   "neither": 608,
+   "second_minus_first": -0.9,
+   "standard_error": 0.41
+  }
+ }
+}
