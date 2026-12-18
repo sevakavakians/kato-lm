@@ -77,11 +77,12 @@ def _merged(segs: list[tuple[int, int]], merge: str) -> list[tuple[int, int]]:
     if merge == "runs":
         n = len(segs)
         return [(segs[i][0], segs[i + k - 1][1]) for k in range(2, n) for i in range(n - k + 1)]
-    out, cur = [], segs
+    out, cur, single = [], segs, set(segs)
     while len(cur) > 2:
         cur = [(cur[i][0], cur[min(i + 1, len(cur) - 1)][1]) for i in range(0, len(cur), 2)]
         if len(cur) > 1:
-            out.extend(cur)
+            # An odd segment left over is carried up alone. It is still one segment, not a merged span.
+            out.extend(r for r in cur if r not in single)
     return out
 
 

@@ -93,3 +93,16 @@ def test_unknown_options_are_refused():
         spans.paragraph_spans(p, cuts.WordList(), merge="triples")
     with pytest.raises(ValueError):
         spans.paragraph_spans(p, cuts.WordList(), levels=("clause",))
+
+
+def test_a_merged_span_joins_at_least_two_segments():
+    """With an odd number of segments the last is carried up alone; it stays a segment and is not also `merged`."""
+    paragraph = spans.Paragraph.of("one two three four five six seven eight nine ten.")
+    made = spans.paragraph_spans(paragraph, cuts.FixedLength(2), min_symbols=1)     # six segments: five of 2 symbols and "."
+    by_range = {(s.start, s.end): s.levels for s in made}
+    segments = [r for r, levels in by_range.items() if "segment" in levels]
+    for r, levels in by_range.items():
+        if "merged" in levels:
+            assert sum(1 for a, b in segments if r[0] <= a and b <= r[1]) >= 2, (r, levels)
+            assert "segment" not in levels
+    assert len(segments) == 6 and any("merged" in levels for levels in by_range.values())

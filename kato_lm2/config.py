@@ -8,7 +8,7 @@ from . import cuts, spans
 
 CUT_RULES = ("fixed", "word_list", "entropy_forward", "entropy_backward", "entropy_both")
 COUNT_MODES = ("so_far", "counting_pass")
-RESPONSES = ("first", "first_at_level", "shortest_leading", "enclosing_sentence")
+RESPONSES = ("first", "first_at_level", "shortest_leading", "enclosing_sentence", "sentence")
 LAYOUTS = ("one_node", "node_per_level")
 LEVEL_POOLS = ("pooled", "interleaved")
 
@@ -64,6 +64,9 @@ class Config:
     #   first_at_level      the leading predictions whose span is a `response_level`
     #   shortest_leading    the shortest of the `leading` predictions first
     #   enclosing_sentence  for a prediction shorter than a sentence, the sentence it lies in
+    #   sentence            always one sentence: a sentence as it is, a shorter span by the sentence it lies
+    #                       in, and a longer span passed over. Every response then has the same kind of length,
+    #                       so two ways of asking can be compared without one gaining by longer responses.
     response: str = "first"
     response_level: str = "sentence"         # for first_at_level
     leading: int = 5                         # for shortest_leading
@@ -86,8 +89,8 @@ class Config:
         unknown = [level for level, _ in self.level_thresholds if level not in spans.LEVELS]
         if unknown:
             raise ValueError(f"level_thresholds names unknown levels {unknown}")
-        if self.response == "enclosing_sentence" and "sentence" not in self.levels:
-            raise ValueError("the enclosing_sentence response needs the sentence level to be learned")
+        if self.response in ("enclosing_sentence", "sentence") and "sentence" not in self.levels:
+            raise ValueError(f"the {self.response} response needs the sentence level to be learned")
 
     def threshold(self, level: str | None = None) -> float:
         """The recall threshold of a level's node; of the one node when no level is given or none is set for it."""

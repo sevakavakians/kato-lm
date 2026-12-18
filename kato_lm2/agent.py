@@ -191,6 +191,12 @@ class Agent:
                 continue
             if config.response == "enclosing_sentence":
                 answer = self._enclosing(answer)
+            elif config.response == "sentence":
+                levels = set(answer.level.split("+"))
+                if "sentence" not in levels:
+                    if levels & SENTENCE_OR_LONGER:
+                        continue                      # two sentences or more
+                    answer = self._enclosing(answer)
             place = (answer.article, answer.paragraph, answer.char_start, answer.char_end)
             if place in seen:
                 continue

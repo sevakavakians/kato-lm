@@ -269,3 +269,19 @@ def test_settings_are_checked():
     assert config.session("segment")["recall_threshold"] == config.recall_threshold == config.session()["recall_threshold"]
     assert dict(Config().level_thresholds) == dict(thresholds_for(1.5)) and set(dict(Config().level_thresholds)) == set(LEVELS)
     assert dict(thresholds_for(2, lengths=(("sentence", 28.0),), question_length=12.0)) == {"sentence": 0.1}
+
+
+def test_sentence_response_is_always_one_sentence():
+    node = StandInNode()
+    agent = Agent(node, dataclasses.replace(Config(), response="sentence", responses=50))
+    agent.learn(ARTICLE)
+    answers, _ = agent.ask("Rome is old and the Tiber is slow , they say .")
+    sentences = set()
+    for block in ARTICLE.paragraphs:
+        paragraph = Paragraph.of(block)
+        for a, b in paragraph.sentence_ranges:
+            sentences.add(block[paragraph.tokens[a].start:paragraph.tokens[b - 1].end])
+    assert {a.text for a in answers} == sentences and len(answers) == len(sentences) == 3
+    assert all("sentence" in a.level.split("+") for a in answers)
+    with pytest.raises(ValueError, match="sentence level"):
+        Config(response="sentence", levels=("segment", "paragraph"))
