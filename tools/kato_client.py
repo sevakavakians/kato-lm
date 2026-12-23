@@ -6,16 +6,15 @@ Sessions are handled automatically - one client instance equals one isolated KAT
 
 Features:
 - Automatic session creation and cleanup
-- Session-based configuration updates (v3.3.0+)
-- Automatic session recreation on 404 errors (expired/lost sessions)
-- STM state recovery after session recreation
+- Session configuration per client; node configuration shared by a node's sessions
+- Automatic session recreation when KATO answers that the session is gone,
+  with configuration re-applied. The STM is not recovered: see Resilience below.
+- Waits for KATO to come back when it cannot be reached, then retries
 - Exponential backoff retry for transient failures
-- **NEW (v3.6.0)**: Automatic connection retry for service restarts
-- **NEW (v3.6.0)**: Health check verification before retry
-- **NEW (v3.6.0)**: Transparent handling of uvicorn request limit restarts
+- Every KATO error raised as KATOError, with KATO's code, message and context
 
 USAGE:
-    from sample_kato_client import KATOClient
+    from sample_kato_client import KATOClient, KATOError
 
     # Create client with auto-session creation
     client = KATOClient(
@@ -30,11 +29,18 @@ USAGE:
     client.learn()
     predictions = client.get_predictions()
 
-    # Update configuration dynamically (v3.3.0+)
+    # Update this session's configuration
     client.update_session_config({
         'recall_threshold': 0.1,
         'max_predictions': 100
     })
+
+    # A refused request names its problem
+    try:
+        client.update_session_config({'recal_threshold': 0.2})
+    except KATOError as error:
+        print(error.code, error.context['validation_errors'])
+        # INVALID_CONFIGURATION {'recal_threshold': 'Not a session setting; did you mean recall_threshold?'}
 
     # Cleanup
     client.close()
@@ -44,29 +50,65 @@ USAGE:
         client.observe(strings=["hello", "world"])
         predictions = client.get_predictions()
 
-RESILIENCE (v3.6.0+):
-    The client automatically handles KATO service restarts:
-
-    - Service restart (uvicorn --limit-max-requests): Detected via ConnectionError
-    - Health check wait: Up to 60 seconds for service to become healthy (v3.7.0+)
-    - Session recreation: Creates new session with same configuration
-    - Transparent retry: Failed request automatically retried (up to 3 attempts)
-
-    This means long-running training workloads (1000s of samples) will continue
-    seamlessly even when KATO restarts (now every ~100,000 requests instead of 10,000).
-
 Author: KATO Team
-Version: 3.7.0 - Improved resilience for long training runs (60s health check, 100k request limit)
+Version: 5.0.0 - KATOError, session config sent at session create, reconnect wait,
+    get_predictions(unique_id), retire/un-retire/purge, rank_sort_algo, and
+    invalidate_cache() without its unused session_id
 """
 
-import json
+import logging
 import time
-from typing import Any, Dict, List, Optional, Union
-from urllib.parse import urljoin
+from typing import Any, Dict, List
+from urllib.parse import quote, urljoin
 
 import requests
 from requests.adapters import HTTPAdapter
+from urllib3.exceptions import MaxRetryError, NewConnectionError
 from urllib3.util.retry import Retry
+
+logger = logging.getLogger(__name__)
+
+
+class KATOError(requests.HTTPError):
+    """An error answer from KATO.
+
+    KATO answers every error with one body:
+    {"error": {"code": ..., "message": ..., "context": {...}}}. This exception
+    carries those three, and the HTTP status:
+
+        status_code: the HTTP status (404, 400, 503...)
+        code: KATO's stable error code to branch on, such as
+              SESSION_NOT_FOUND, INVALID_CONFIGURATION, VALIDATION_ERROR,
+              VECTOR_DIMENSION_ERROR, STORAGE_ERROR or NOT_FOUND; None when the
+              body is not KATO's (a proxy's error page, for example)
+        message: the text for a person
+        context: what the error is about, such as validation_errors,
+                 session_id or expected_dimension ({} when empty)
+
+    It is a requests.HTTPError, so `except requests.HTTPError` and
+    `error.response` keep working.
+    """
+
+    def __init__(self, response: requests.Response):
+        self.status_code = response.status_code
+        self.code = None
+        self.message = (response.text or '')[:500]
+        self.context: Dict[str, Any] = {}
+        try:
+            body = response.json()
+        except ValueError:
+            body = None
+        error = body.get('error') if isinstance(body, dict) else None
+        if isinstance(error, dict):
+            self.code = error.get('code')
+            self.message = str(error.get('message') or self.message)
+            context = error.get('context')
+            self.context = context if isinstance(context, dict) else {}
+        text = f"{self.status_code} {self.code or 'error'}: {self.message}"
+        problems = self.context.get('validation_errors')
+        if problems:
+            text += f" {problems}"
+        super().__init__(text, response=response)
 
 
 class KATOClient:
@@ -78,18 +120,21 @@ class KATOClient:
 
     Features:
         - Automatic session creation and cleanup
-        - Session-based configuration updates (v3.3.0+)
-        - Automatic session recreation on 404 errors (expired/lost sessions)
-        - STM state recovery after session recreation
+        - Session configuration per client; node configuration shared by a node's sessions
+        - Automatic session recreation when KATO answers that the session is
+          gone, with configuration re-applied (the STM is not recovered)
+        - Waits for KATO to come back when it cannot be reached, then retries
         - Exponential backoff retry for transient failures
+        - Errors raised as KATOError, with KATO's code, message and context
 
     Configuration Parameters:
         max_pattern_length: int (0+, default=0)
             - 0 = manual learning only
             - N > 0 = auto-learn after N observations
 
-        persistence: int (1-100, default=5)
-            - Rolling window size for emotive values per pattern
+        persistence: int (1-100, default=the node maximum)
+            - How many of each pattern's newest emotive entries predictions
+              average, capped at the node maximum (update_node_config)
 
         recall_threshold: float (0.0-1.0, default=0.1)
             - Pattern matching threshold (0.1=permissive, 0.9=strict)
@@ -98,52 +143,94 @@ class KATOClient:
             - 'CLEAR': STM cleared after auto-learn
             - 'ROLLING': STM maintained as sliding window
 
-        indexer_type: str ('VI'/'LSH'/'ANNOY'/'FAISS', default='VI')
-            - Vector indexer type for similarity search
+        return_vector_search_results: bool (default=False)
+            - Include request-local vector search diagnostics in responses
 
         max_predictions: int (1-10000, default=100)
             - Maximum number of predictions to return
 
-        rank_sort_algo: str or None (default=None)
-            - Prediction ranking algorithm (e.g. 'tfidf_score', 'potential',
-              'similarity', 'evidence', 'confidence', 'snr', 'frequency',
-              'itfdf_similarity', 'bayesian_posterior', ...)
-            - None = use server default
-
-        sort_symbols: bool (default=True)
-            - Whether to sort symbols alphabetically within events
-
         process_predictions: bool (default=True)
             - Whether to process predictions
 
+        rank_sort_algo: str (default=None, KATO's default 'potential')
+            - The prediction metric predictions are ranked by, such as
+              'potential', 'similarity', 'tfidf_score' or 'evidence'
+
+        Every other session setting (use_token_matching, filter_pipeline,
+        potential_weights, ...) is set with update_session_config(). A key
+        that is not a session setting is refused with a KATOError naming it.
+
+        Node values (sort_symbols, vector_event_mode, vector_search_limit,
+        max_persistence) are shared by every session of the node: set them
+        with update_node_config(). A session config refuses them.
+
         auto_recreate_session: bool (default=True)
-            - Automatically recreate session on 404 errors
-            - Attempts to restore STM state when recreating
+            - Recreate the session when KATO answers that it is gone
+            - The recreated session gets the same configuration but starts
+              with an empty STM
 
         max_session_recreate_attempts: int (default=3)
             - Maximum attempts to recreate session before failing
             - Uses exponential backoff: 0.5s, 1s, 2s
 
-    Node Isolation (v3.4.0+):
-        **BREAKING CHANGE**: Optional node_id parameters removed from all methods.
-        One client instance = one node, always. To access multiple nodes, create
-        multiple client instances.
-        
+        reconnect_wait: float (default=60)
+            - Seconds to wait for KATO to come back when a request cannot
+              reach it, before retrying the request; 0 raises at once
+
+    One Node Per Client:
+        One client instance = one node, always. Methods take no node_id. To
+        access several nodes, create one client per node:
+
             node0 = KATOClient(node_id="node0")
             node1 = KATOClient(node_id="node1")
-            node0.get_session_config("recall_threshold")  # Always uses node0
-            node1.get_session_config("recall_threshold")  # Always uses node1
+            node0.get_pattern_count()  # Always uses node0
+            node1.get_pattern_count()  # Always uses node1
 
-    Configuration Updates (v3.3.0+):
-        **IMPORTANT**: Use update_session_config() for runtime configuration changes.
+    Configuration Updates:
+        Use update_session_config() to change this session's configuration:
 
             client.update_session_config({'recall_threshold': 0.1})
 
+        Updates are remembered by the client and re-applied if the session
+        is recreated, so a recovered session keeps the same configuration.
+
+    Errors:
+        Every error answer from KATO is raised as KATOError (a
+        requests.HTTPError) with KATO's `code`, `message` and `context`:
+
+            try:
+                client.observe(vectors=[[0.1, 0.2]])
+            except KATOError as error:
+                if error.code == 'VECTOR_DIMENSION_ERROR':
+                    print(error.context['expected_dimension'])
+
+    Not Covered By This Client:
+        The WebSocket event stream (ws://<host>/ws/events) is not wrapped here.
+        This client is built on `requests`, which cannot speak WebSocket; use
+        `websockets` or `websocket-client` directly if you need event streaming.
+
     Resilience:
         The client is designed for long-running tasks and handles:
-        - Session expiration: Auto-recreates and restores STM
+        - Session expiration: Auto-recreates the session and re-applies its
+          configuration, then retries the request. Only a 404 that says the
+          session is gone does this; a 404 for anything else (an unknown
+          pattern or metric) is raised and the session is kept
+        - KATO unreachable (restarting, or the network down): a request
+          that could not connect never reached KATO, so the client waits up
+          to reconnect_wait seconds for /health to answer and sends it again.
+          The session lives in Redis and survives a KATO restart, so the
+          retry uses the same session; if KATO lost it, the session recovery
+          above takes over. Only a failure to connect waits: other
+          connection errors are raised
         - Network failures: Retries with exponential backoff
         - Transient errors: HTTP 502/503/504 automatic retry
+
+        Session expiration loses the STM. The server discards an expired
+        session's STM, so by the time the client sees the 404 there is
+        nothing left to restore, and the recreated session starts empty.
+        Anything observed but not yet learned is gone. For long runs, learn
+        at natural boundaries or keep SESSION_AUTO_EXTEND on (the default)
+        so an active session does not expire.
 
     Timeout Configuration:
         The timeout parameter controls how long to wait for server responses.
@@ -180,21 +267,21 @@ class KATOClient:
         base_url: str = "http://localhost:8000",
         node_id: str = None,
         timeout: int = 120,
-        metadata: Optional[Dict[str, Any]] = None,
-        ttl_seconds: Optional[int] = None,
+        metadata: Dict[str, Any] | None = None,
+        ttl_seconds: int | None = None,
         # Configuration parameters with defaults from KATO settings
         max_pattern_length: int = 0,
-        persistence: int = 5,
+        persistence: int | None = None,
         recall_threshold: float = 0.1,
         stm_mode: str = 'CLEAR',
-        indexer_type: str = 'VI',
+        return_vector_search_results: bool = False,
         max_predictions: int = 100,
-        rank_sort_algo: Optional[str] = None,
-        sort_symbols: bool = True,
         process_predictions: bool = True,
+        rank_sort_algo: str | None = None,
         # Retry configuration
         auto_recreate_session: bool = True,
-        max_session_recreate_attempts: int = 3
+        max_session_recreate_attempts: int = 3,
+        reconnect_wait: float = 60
     ):
         """
         Initialize KATO client with automatic session creation.
@@ -208,20 +295,29 @@ class KATOClient:
             metadata: Optional session metadata
             ttl_seconds: Session TTL in seconds (default: 3600)
             max_pattern_length: Auto-learn after N observations (0=manual, default: 0)
-            persistence: Rolling window size for emotives (1-100, default: 5)
+            persistence: Emotive entries predictions average (1-100, default: the node maximum)
             recall_threshold: Pattern matching threshold (0.0-1.0, default: 0.1)
             stm_mode: STM mode 'CLEAR' or 'ROLLING' (default: 'CLEAR')
-            indexer_type: Vector indexer type (default: 'VI')
+            return_vector_search_results: Include vector search diagnostics
+                    in responses (default: False)
             max_predictions: Max predictions to return (1-10000, default: 100)
-            rank_sort_algo: Prediction ranking algorithm (e.g. 'tfidf_score',
-                'potential', 'similarity'; default: None — uses server default)
-            sort_symbols: Sort symbols alphabetically (default: True)
             process_predictions: Enable prediction processing (default: True)
-            auto_recreate_session: Auto-recreate session on 404 errors (default: True)
+            rank_sort_algo: Metric predictions are ranked by, e.g. 'potential',
+                    'similarity' or 'tfidf_score' (default: None, KATO's default)
+            auto_recreate_session: Auto-recreate the session when KATO answers that
+                    it is not found or expired (default: True). Other 404s are
+                    raised without touching the session
             max_session_recreate_attempts: Max attempts to recreate session (default: 3)
+            reconnect_wait: Seconds to wait for KATO to come back when a request
+                    cannot connect, before sending it again (default: 60; 0 raises
+                    at once)
+
+        The configuration is sent with the session create request, so a
+        configuration KATO refuses creates no session.
 
         Raises:
             ValueError: If node_id is not provided
+            KATOError: If KATO refuses the session or its configuration
         """
         if node_id is None:
             raise ValueError("node_id is required for KATO client initialization")
@@ -234,6 +330,7 @@ class KATOClient:
         # Retry configuration
         self.auto_recreate_session = auto_recreate_session
         self.max_session_recreate_attempts = max_session_recreate_attempts
+        self.reconnect_wait = reconnect_wait
 
         # Store session creation parameters for recreation
         self._session_metadata = metadata or {}
@@ -255,26 +352,27 @@ class KATOClient:
         config = {}
         if max_pattern_length != 0:
             config['max_pattern_length'] = max_pattern_length
-        if persistence != 5:
+        if persistence is not None:
             config['persistence'] = persistence
         if recall_threshold != 0.1:
             config['recall_threshold'] = recall_threshold
         if stm_mode != 'CLEAR':
             config['stm_mode'] = stm_mode
-        if indexer_type != 'VI':
-            config['indexer_type'] = indexer_type
+        if return_vector_search_results is not False:
+            config['return_vector_search_results'] = return_vector_search_results
         if max_predictions != 100:
             config['max_predictions'] = max_predictions
+        if process_predictions is not True:
+            config['process_predictions'] = process_predictions
         if rank_sort_algo is not None:
             config['rank_sort_algo'] = rank_sort_algo
 
-        # Always include boolean flags to ensure they're explicitly set
-        # (don't rely on server defaults which may differ from client assumptions)
-        config['sort_symbols'] = sort_symbols
-        config['process_predictions'] = process_predictions
-
         # Store config for session recreation
         self._session_config = config
+
+        # Guards against re-entering session recovery from the replay
+        # observes inside _recreate_session_with_state_recovery()
+        self._recovering = False
 
         # Auto-create session (bypass retry logic for initial creation)
         self._session_id = None
@@ -288,55 +386,78 @@ class KATOClient:
         }
         if self._session_ttl_seconds is not None:
             session_data['ttl_seconds'] = self._session_ttl_seconds
-
-        # Direct request without retry wrapper for session creation
-        url = urljoin(self.base_url, '/sessions')
-        response = self._http_session.post(url, json=session_data, timeout=self.timeout)
-        response.raise_for_status()
-        session_response = response.json()
-        self._session_id = session_response['session_id']
-
-        # Update config if any non-default values provided
+        # The configuration goes with the create request: KATO checks it
+        # before it makes the session, so a refused configuration leaves no
+        # session behind.
         if self._session_config:
-            url = urljoin(self.base_url, f'/sessions/{self._session_id}/config')
-            response = self._http_session.post(
-                url,
-                json={'config': self._session_config},
-                timeout=self.timeout
-            )
-            response.raise_for_status()
+            session_data['config'] = self._session_config
 
-    def _wait_for_kato_healthy(self, max_wait: int = 60, check_interval: float = 2) -> bool:
+        # Direct request without the session-recovery wrapper
+        url = urljoin(self.base_url, '/sessions')
+        response = self._send('POST', url, json=session_data, timeout=self.timeout)
+        self._session_id = response.json()['session_id']
+
+    def _send(self, method: str, url: str, **kwargs) -> requests.Response:
         """
-        Wait for KATO service to become healthy after restart.
+        Send one request and raise KATOError for an error answer.
 
-        Args:
-            max_wait: Maximum seconds to wait for service (default: 60, increased for training workloads)
-            check_interval: Seconds between health checks (default: 2)
-
-        Returns:
-            True if service becomes healthy, False if timeout
+        A request that could not connect never reached KATO, so it is safe to
+        send again: wait up to reconnect_wait seconds for KATO's /health to
+        answer, then send it once more. Any other connection error is raised.
         """
-        start_time = time.time()
-        while time.time() - start_time < max_wait:
+        waited = False
+        while True:
             try:
-                url = urljoin(self.base_url, '/health')
-                response = self._http_session.get(url, timeout=5)
-                if response.status_code == 200:
+                response = self._http_session.request(method, url, **kwargs)
+            except requests.ConnectionError as error:
+                if (waited or not self.reconnect_wait
+                        or not self._could_not_connect(error)
+                        or not self._wait_for_kato(self.reconnect_wait)):
+                    raise
+                waited = True
+                continue
+            if response.status_code >= 400:
+                raise KATOError(response)
+            return response
+
+    @staticmethod
+    def _could_not_connect(error: requests.ConnectionError) -> bool:
+        """Whether a connection error happened before the request was sent."""
+        if isinstance(error, requests.exceptions.ConnectTimeout):
+            return True
+        reason = error.args[0] if error.args else None
+        if isinstance(reason, MaxRetryError):
+            reason = reason.reason
+        return isinstance(reason, NewConnectionError)
+
+    def _wait_for_kato(self, max_wait: float, check_interval: float = 2.0) -> bool:
+        """Wait until KATO's /health answers 200, for at most max_wait seconds."""
+        logger.warning("KATO at %s cannot be reached; waiting up to %ss for it to come back",
+                       self.base_url, max_wait)
+        url = urljoin(self.base_url, '/health')
+        deadline = time.monotonic() + max_wait
+        while time.monotonic() < deadline:
+            try:
+                if requests.get(url, timeout=5).status_code == 200:
+                    logger.warning("KATO at %s is back; sending the request again", self.base_url)
                     return True
-            except Exception:
+            except requests.RequestException:
                 pass
             time.sleep(check_interval)
+        logger.warning("KATO at %s did not come back within %ss", self.base_url, max_wait)
         return False
 
     def _recreate_session_with_state_recovery(self) -> None:
         """
-        Recreate session and attempt to restore STM state.
+        Recreate the session with the stored configuration.
 
-        This is called automatically when a 404 error occurs, indicating
-        the session has expired or been lost.
+        This is called automatically when KATO answers that the session is
+        not found (it expired or was deleted). It also tries to copy the old
+        session's STM across, but the old session already answered 404, so
+        in practice there is no STM to read and the new session starts empty.
         """
-        # Try to get current STM state before recreation (may fail)
+        # Try to get current STM state before recreation. After a real expiry
+        # this read also returns 404, so cached_stm stays None.
         cached_stm = None
         try:
             # Attempt direct GET without retry wrapper
@@ -350,11 +471,14 @@ class KATOClient:
             pass
 
         # Create new session
-        old_session_id = self._session_id
         self._create_session()
 
-        # Restore STM if we retrieved it
+        # Restore STM if we retrieved it.
+        # self.observe() routes through _request, which can itself trigger
+        # recovery on a 404 - set the re-entrancy flag so a failing replay
+        # cannot recurse back into this method.
         if cached_stm:
+            self._recovering = True
             try:
                 # Replay observations to restore STM state
                 for event in cached_stm:
@@ -362,34 +486,26 @@ class KATOClient:
             except Exception:
                 # STM restoration failed, continue with empty STM
                 pass
+            finally:
+                self._recovering = False
 
     def _request(
         self,
         method: str,
         endpoint: str,
-        data: Optional[Dict] = None,
-        params: Optional[Dict] = None,
+        data: Dict | None = None,
+        params: Dict | None = None,
         **kwargs
     ) -> Dict[str, Any]:
         """
-        Internal method to make HTTP requests with automatic session recreation and connection retry.
+        Internal method to make HTTP requests with automatic session recreation.
 
-        This method implements retry logic for:
-        1. Session recreation on 404 errors (expired sessions)
-        2. Connection failures (service restarts, network issues)
-        3. Automatic health check verification before retry
-
-        Connection Failure Handling:
-        - Detects ConnectionError (service restart, network down)
-        - Waits for service to become healthy (up to 30s)
-        - Retries with exponential backoff
-        - Recreates session if needed
-
-        Session Recreation:
-        - Triggered on 404 errors (session not found)
-        - Attempts to cache and restore STM state
-        - Creates new session automatically
-        - Retries original request
+        This method implements retry logic with session recreation on a session
+        404 (see _is_session_not_found). If a session expires or is lost, it will:
+        1. Recreate the session with the stored configuration
+        2. Retry the original request against the new session
+        The new session starts with an empty STM; see Resilience in the
+        class docstring.
 
         Args:
             method: HTTP method (GET, POST, DELETE, etc.)
@@ -402,65 +518,50 @@ class KATOClient:
             Response JSON as dictionary
 
         Raises:
-            requests.HTTPError: On HTTP error responses after all retry attempts
-            requests.ConnectionError: On connection failures after all retry attempts
+            KATOError: On an error answer after all retry attempts (a
+                requests.HTTPError carrying KATO's code, message and context)
+            requests.ConnectionError: When KATO cannot be reached within
+                reconnect_wait, or a connection is lost after sending
         """
-        url = urljoin(self.base_url, endpoint.lstrip('/'))
-
         kwargs.setdefault('timeout', self.timeout)
         if data is not None:
             kwargs['json'] = data
         if params is not None:
             kwargs['params'] = params
 
-        # Retry loop with session recreation and connection handling
+        # Retry loop with session recreation
         for attempt in range(self.max_session_recreate_attempts):
+            # Callers build `endpoint` by interpolating self._session_id, so the
+            # id baked into it goes stale the moment a session is recreated.
+            # Capture the current id each attempt so the retry below can rewrite it.
+            session_id_at_request = self._session_id
+            url = urljoin(self.base_url, endpoint.lstrip('/'))
+
             try:
-                response = self._http_session.request(method, url, **kwargs)
-                response.raise_for_status()
-                return response.json()
-
-            except requests.exceptions.ConnectionError as e:
-                # Connection refused - likely KATO service restarting (e.g., uvicorn limit hit)
-                # Don't retry on last attempt
-                if attempt >= self.max_session_recreate_attempts - 1:
-                    raise
-
-                # Wait for KATO service to become healthy
-                # Note: Using print instead of logging for visibility in notebooks
-                print(f"⚠️  KATO service connection lost (attempt {attempt + 1}/{self.max_session_recreate_attempts})")
-                print(f"   Likely cause: Service restart (uvicorn --limit-max-requests)")
-                print(f"   Waiting for service to become healthy (timeout: 60s)...")
-
-                if self._wait_for_kato_healthy(max_wait=60):
-                    print(f"   ✓ Service healthy, recreating session and retrying...")
-
-                    # Recreate session (old session is lost after restart)
-                    try:
-                        # Don't try to recover STM state - service restarted so it's lost
-                        old_session_id = self._session_id
-                        self._create_session()
-
-                        # Update URL with new session_id if endpoint contains session reference
-                        if self._session_id and old_session_id in url:
-                            url = url.replace(old_session_id, self._session_id)
-
-                        # Exponential backoff before retry
-                        backoff_time = 0.5 * (2 ** attempt)
-                        time.sleep(backoff_time)
-                        continue  # Retry the request
-                    except Exception as create_error:
-                        print(f"   ✗ Session recreation failed: {str(create_error)[:100]}")
-                        raise e
-                else:
-                    print(f"   ✗ Service did not become healthy within 60s")
-                    raise e
+                return self._send(method, url, **kwargs).json()
 
             except requests.HTTPError as e:
-                # Check if this is a 404 error (session not found)
-                if e.response.status_code == 404 and self.auto_recreate_session:
-                    # Don't retry session creation/deletion endpoints
-                    if '/sessions' in endpoint and method in ['POST', 'DELETE']:
+                # Recover only when KATO says the session is gone. Any other
+                # 404 (a pattern or metric that does not exist, a path the
+                # server does not serve) is the answer to the request: raise
+                # it, and leave the session and its STM alone.
+                if (e.response.status_code == 404 and self.auto_recreate_session
+                        and not self._recovering
+                        and self._is_session_not_found(e.response, session_id_at_request)):
+                    # Don't retry session lifecycle operations - recreating a
+                    # session to retry its own creation or deletion is nonsense.
+                    # Match only those two shapes: POST /sessions and
+                    # DELETE /sessions/{id}. A broader check would also swallow
+                    # every session-scoped POST (observe, learn, clear-stm, ...),
+                    # which is exactly what recovery exists for.
+                    path_parts = endpoint.split('?')[0].strip('/').split('/')
+                    is_session_create = (method == 'POST' and path_parts == ['sessions'])
+                    is_session_delete = (
+                        method == 'DELETE'
+                        and len(path_parts) == 2
+                        and path_parts[0] == 'sessions'
+                    )
+                    if is_session_create or is_session_delete:
                         raise
 
                     # Don't retry on last attempt
@@ -470,19 +571,65 @@ class KATOClient:
                     # Recreate session and retry
                     try:
                         self._recreate_session_with_state_recovery()
-                        # Update URL with new session_id if endpoint contains session reference
-                        if self._session_id and '{session_id}' not in endpoint:
-                            # Replace old session_id in URL
-                            url = urljoin(self.base_url, endpoint.lstrip('/'))
-                        # Exponential backoff before retry
-                        time.sleep(0.5 * (2 ** attempt))
-                        continue  # Retry the request
                     except Exception:
                         # Session recreation failed, re-raise original error
                         raise e
+
+                    # Point the endpoint at the new session. Session ids are
+                    # UUIDs, so this substring swap cannot collide with any
+                    # other part of the path.
+                    if (session_id_at_request and self._session_id
+                            and session_id_at_request in endpoint):
+                        endpoint = endpoint.replace(
+                            session_id_at_request, self._session_id
+                        )
+
+                    # Exponential backoff before retry
+                    time.sleep(0.5 * (2 ** attempt))
+                    continue  # Retry the request
                 else:
-                    # Not a 404 or auto-recreate disabled, re-raise
+                    # Not a session 404, or auto-recreate disabled: re-raise
                     raise
+
+    @staticmethod
+    def _is_session_not_found(response: requests.Response, session_id: str | None) -> bool:
+        """
+        Whether a 404 says the session itself is gone.
+
+        KATO answers a missing or expired session with
+        {"error": {"code": "SESSION_NOT_FOUND", "message", "context": {"session_id"}}}
+        on every session path. Servers before 9.0 used two more bodies,
+        still recognised here:
+        - {"detail": {"code": "SESSION_NOT_FOUND", ...}} when the session
+          expired while the request ran
+        - {"detail": "Session <id> not found..."} from GET /sessions/{id}
+
+        Every other 404 - an unknown pattern or metric, an unknown path, a
+        body that is not JSON - is not about the session.
+
+        Args:
+            response: The 404 response
+            session_id: The session id the request used
+
+        Returns:
+            True only for a session 404
+        """
+        try:
+            body = response.json()
+        except ValueError:
+            return False
+        if not isinstance(body, dict):
+            return False
+
+        error = body.get('error')
+        if isinstance(error, dict) and error.get('code') == 'SESSION_NOT_FOUND':
+            return True
+
+        detail = body.get('detail')
+        if isinstance(detail, dict):
+            return detail.get('code') == 'SESSION_NOT_FOUND'
+        return (isinstance(detail, str) and session_id is not None
+                and detail.startswith(f"Session {session_id} not found"))
 
     # ========================================================================
     # Root Endpoint
@@ -512,7 +659,7 @@ class KATOClient:
         Get complete session information including configuration.
 
         This returns the ACTUAL session configuration that's being used,
-        not the processor's default configuration.
+        not the processor's default genes.
 
         Returns:
             Dictionary with:
@@ -533,10 +680,10 @@ class KATOClient:
 
     def get_session_config(self) -> Dict[str, Any]:
         """
-        Get the current session configuration.
+        Get the effective configuration for this client's session.
 
-        This is the ACTUAL configuration being used for this session's operations.
-        Use this to check your session's config.
+        This is the ACTUAL configuration being used for this session's
+        operations: session overrides merged over the system defaults.
 
         Returns:
             Dictionary of session configuration parameters
@@ -546,8 +693,8 @@ class KATOClient:
             >>> print(config['recall_threshold'])
             0.6  # The value you set when creating the client
         """
-        info = self.get_session_info()
-        return info.get('session_config', {})
+        result = self._request('GET', f'/sessions/{self._session_id}/config')
+        return result.get('config', {})
 
     def extend_session(self, ttl_seconds: int = 3600) -> Dict[str, Any]:
         """
@@ -588,6 +735,23 @@ class KATOClient:
         """
         return self._request('GET', f'/sessions/{self._session_id}/exists')
 
+    def get_active_session_count(self) -> Dict[str, Any]:
+        """
+        Get the number of active sessions on the server.
+
+        Server-wide, not scoped to this client's node_id. The server caches
+        this value briefly, so it may lag session creation/deletion by a
+        few seconds.
+
+        Returns:
+            Result with active_session_count
+
+        Example:
+            >>> client.get_active_session_count()['active_session_count']
+            3
+        """
+        return self._request('GET', '/sessions/count')
+
     def close(self) -> None:
         """
         Close the client and delete the session.
@@ -612,17 +776,17 @@ class KATOClient:
 
     def observe(
         self,
-        strings: Optional[List[str]] = None,
-        vectors: Optional[List[List[float]]] = None,
-        emotives: Optional[Dict[str, float]] = None,
-        metadata: Optional[Dict[str, Any]] = None
+        strings: List[str] | None = None,
+        vectors: List[List[float]] | None = None,
+        emotives: Dict[str, float] | None = None,
+        metadata: Dict[str, Any] | None = None
     ) -> Dict[str, Any]:
         """
         Process an observation.
 
         Args:
             strings: List of string symbols to observe
-            vectors: List of vector embeddings (768-dim recommended)
+            vectors: List of vector embeddings (1 to 65,536 dimensions; the first vector sent to a node sets its dimension)
             emotives: Emotional values as {emotion_name: value} (values -1.0 to 1.0)
             metadata: Pattern metadata as {key: value} (stored as unique string lists)
 
@@ -688,6 +852,43 @@ class KATOClient:
         """
         return self._request('POST', f'/sessions/{self._session_id}/clear-stm')
 
+    def clear_all(self) -> Dict[str, Any]:
+        """
+        Clear ALL memory: this session's STM *and* the node's learned patterns.
+
+        .. warning::
+            This is destructive and node-scoped, not session-scoped. Long-term
+            memory is shared by every session using the same node_id, so this
+            wipes learned patterns for all of them - not just this client.
+            Use clear_stm() if you only want to reset the current sequence.
+
+        Returns:
+            Status response with 'scope': 'all'
+
+        Example:
+            >>> client.clear_all()
+            {'status': 'cleared', 'session_id': '...', 'scope': 'all'}
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/clear-all')
+
+    def finalize_training(self) -> Dict[str, Any]:
+        """
+        Pre-compute pattern metrics after training completes.
+
+        Computes Shannon entropy and TF (term frequency) vectors for all
+        patterns in this node's knowledge base. Call once after training
+        is complete, before running predictions.
+
+        Returns:
+            Result with status, patterns_processed, time_ms, node_id, message
+
+        Example:
+            >>> result = client.finalize_training()
+            >>> print(result['patterns_processed'])
+            42
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/finalize-training')
+
     def observe_sequence(
         self,
         observations: List[Dict[str, Any]],
@@ -727,41 +928,32 @@ class KATOClient:
         }
         return self._request('POST', f'/sessions/{self._session_id}/observe-sequence', data=data)
 
-    def get_predictions(self) -> Dict[str, Any]:
+    def get_predictions(self, unique_id: str | None = None) -> Dict[str, Any]:
         """
-        Get predictions based on the current STM.
+        Get predictions based on the current STM, or those of one observation.
+
+        Args:
+            unique_id: The unique_id an observe answered with. Given, KATO
+                returns the predictions that observation made, as stored for
+                the session's TTL; an unknown or expired id raises KATOError
+                (404). Omitted, KATO predicts from the current STM.
 
         Returns:
-            Predictions response with predictions list, future_potentials, count
+            Predictions response: the ranked `predictions` list (each with its
+            pattern's `metadata`); `future_potentials`, the probability of each
+            next event; `ends_here`, the probability that no event follows;
+            `chance_posterior`, the probability that no learned pattern explains
+            the STM better than chance; and `count`
 
         Example:
             >>> result = client.get_predictions()
             >>> for pred in result['predictions']:
             ...     print(pred['future'])
+            >>> observed = client.observe(strings=['hello'])
+            >>> then = client.get_predictions(unique_id=observed['unique_id'])
         """
-        return self._request('GET', f'/sessions/{self._session_id}/predictions')
-
-    def finalize_training(self) -> Dict[str, Any]:
-        """
-        Run post-training computations for all patterns in this node.
-
-        Computes and stores Shannon entropy and TF (term frequency) vectors
-        for every pattern in the node's knowledge base. These metrics are
-        pattern-intrinsic but depend on corpus-level statistics that are only
-        stable after training completes.
-
-        Call this once after a training session is complete, before running
-        predictions.
-
-        Returns:
-            Result dict with status, patterns_processed, time_ms, session_id,
-            node_id, and message
-
-        Example:
-            >>> result = client.finalize_training()
-            >>> print(f"Processed {result['patterns_processed']} patterns in {result['time_ms']}ms")
-        """
-        return self._request('POST', f'/sessions/{self._session_id}/finalize-training')
+        params = {'unique_id': unique_id} if unique_id is not None else None
+        return self._request('GET', f'/sessions/{self._session_id}/predictions', params=params)
 
     # ========================================================================
     # Configuration Management
@@ -774,29 +966,47 @@ class KATOClient:
         config: Dict[str, Any]
     ) -> Dict[str, Any]:
         """
-        Update session configuration (RECOMMENDED method).
+        Update this session's configuration.
 
-        This is the proper way to update configuration in KATO v2.1.0+.
         Configuration changes affect this session immediately and persist
         across requests.
 
-        Available configuration parameters:
+        Session settings:
             - max_pattern_length: int (0+) - Auto-learn after N observations
-            - persistence: int (1-100) - Rolling window size for emotives
+            - persistence: int (1-100) - Emotive entries predictions average (capped at the node maximum)
             - recall_threshold: float (0.0-1.0) - Pattern matching threshold
             - stm_mode: str - STM mode 'CLEAR' or 'ROLLING'
-            - indexer_type: str - Vector indexer type
+            - return_vector_search_results: bool - Include vector search diagnostics
             - max_predictions: int (1-10000) - Max predictions to return
-            - rank_sort_algo: str - Prediction ranking algorithm (e.g. 'tfidf_score')
-            - sort_symbols: bool - Sort symbols alphabetically
             - process_predictions: bool - Enable prediction processing
             - use_token_matching: bool - Token-level vs character-level matching
+            - fuzzy_token_threshold: float (0.0-1.0) - Fuzzy token matching threshold
+            - rank_sort_algo: str - Metric predictions are ranked by
+            - potential_weights: list of 11 numbers - Weights of potential's terms
+            - affinity_emotive: str - Emotive the affinity metrics weight by
+            - filter_pipeline and its parameters (jaccard_threshold,
+              jaccard_min_overlap, minhash_*, bloom_false_positive_rate,
+              max_candidates_per_stage)
+
+        KATO refuses the whole update, applying nothing of it, when a key is
+        not a session setting (a typo gets "did you mean ...?") or is a node
+        or server value (sort_symbols, vector_event_mode, vector_search_limit:
+        use update_node_config()). The KATOError has code
+        INVALID_CONFIGURATION and names each key in
+        error.context['validation_errors'].
+
+        Accepted updates are merged into the configuration the client
+        re-applies when it recreates an expired session, so the recovered
+        session keeps them. A rejected update is not remembered.
 
         Args:
             config: Configuration parameters to update
 
         Returns:
-            Status response with updated configuration
+            Status response
+
+        Raises:
+            KATOError: INVALID_CONFIGURATION when KATO refuses the update
 
         Example:
             >>> # Update recall threshold for this session
@@ -812,7 +1022,38 @@ class KATOClient:
             >>> predictions = client.get_predictions()  # Uses recall_threshold=0.1
         """
         data = {'config': config}
-        return self._request('POST', f'/sessions/{self._session_id}/config', data=data)
+        result = self._request('POST', f'/sessions/{self._session_id}/config', data=data)
+        # Remember the update only once the server has accepted it, so session
+        # recreation re-applies it instead of reverting to constructor values.
+        self._session_config = {**self._session_config, **config}
+        return result
+
+    def get_node_config(self) -> Dict[str, Any]:
+        """The configuration of this session's node, shared by all its sessions.
+
+        Returns max_persistence, sort_symbols, vector_event_mode and
+        vector_search_limit as in effect, and `sources`: per field, 'node'
+        when the node set it and 'default' when it uses the default.
+        """
+        return self._request('GET', f'/sessions/{self._session_id}/node-config')
+
+    def update_node_config(self, config: Dict[str, Any]) -> Dict[str, Any]:
+        """Set fields of the node's configuration; the fields not sent keep their value.
+
+        These values shape what the node stores, so they apply to every session
+        of the node and outlive this one. None resets a field to its default.
+
+            - max_persistence: int (1-100, default 5) - Emotive entries each pattern keeps
+            - sort_symbols: bool (default True) - Sort the symbols within each event.
+              Event order is part of a pattern's name; character-level matching
+              needs the observed order (False)
+            - vector_event_mode: 'neighbors_plus_self' (default) or 'self_only'
+            - vector_search_limit: int (1-100, default 3) - Nearest vectors per vector event
+
+        Example:
+            >>> client.update_node_config({'sort_symbols': False})
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/node-config', data=config)
 
     def get_pattern(
         self,
@@ -822,21 +1063,105 @@ class KATOClient:
         Get a specific pattern by ID from this client's node.
 
         Args:
-            pattern_id: Pattern identifier (e.g., "PTRN|a1b2c3...")
+            pattern_id: Pattern identifier, with or without the "PTRN|" prefix
+                (e.g., "PTRN|a1b2c3..." or "a1b2c3...")
 
         Returns:
-            Pattern data
+            {'pattern': {'status': 'okay', 'pattern': {...}}, 'node_id': kb_id}.
+            The inner pattern holds name, pattern_data, length, frequency,
+            emotives (a list, one dict per observation that carried emotives),
+            metadata and retired.
 
         Example:
             >>> result = client.get_pattern("PTRN|abc123...")
-            >>> print(result['pattern'])
+            >>> result['pattern']['pattern']['frequency']
+            1
         """
         params = {'node_id': self.node_id}
         return self._request('GET', f'/pattern/{pattern_id}', params=params)
 
+    def get_pattern_count(self, flush: bool = True) -> Dict[str, Any]:
+        """
+        Get the number of patterns learned in this client's node.
+
+        Pattern counts are node-scoped: long-term memory is shared by every
+        session using the same node_id, so this is not limited to this
+        client's session.
+
+        Args:
+            flush: Flush pending database writes before counting (default True).
+                Set False for frequent polling where a count ~200ms stale is fine.
+
+        Returns:
+            Result with pattern_count and node_id
+
+        Example:
+            >>> client.observe(strings=['A'])
+            >>> client.learn()
+            >>> client.get_pattern_count()['pattern_count']
+            1
+        """
+        params = {'node_id': self.node_id, 'flush': flush}
+        return self._request('GET', '/patterns/count', params=params)
+
+    def retire_patterns(self, pattern_ids: List[str]) -> Dict[str, Any]:
+        """
+        Hide patterns from this node's predictions without deleting them.
+
+        Node-scoped and durable: every session of the node stops seeing them,
+        and a learn of the same sequence does not bring them back. get_pattern()
+        still returns them, marked retired. Undo with un_retire_patterns();
+        erase for good with purge_patterns().
+
+        Args:
+            pattern_ids: 1 to 1000 pattern names, with or without "PTRN|"
+
+        Returns:
+            Result with requested, retired and already_retired
+
+        Example:
+            >>> client.retire_patterns([learned['pattern_name']])['retired']
+            ['a1b2c3...']
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/patterns/retire',
+                             data={'pattern_ids': list(pattern_ids)})
+
+    def un_retire_patterns(self, pattern_ids: List[str]) -> Dict[str, Any]:
+        """
+        Make retired patterns visible and learnable again.
+
+        Args:
+            pattern_ids: 1 to 1000 pattern names, with or without "PTRN|"
+
+        Returns:
+            Result with requested, un_retired and not_retired
+        """
+        return self._request('POST', f'/sessions/{self._session_id}/patterns/un-retire',
+                             data={'pattern_ids': list(pattern_ids)})
+
+    def purge_patterns(self, pattern_ids: List[str] | None = None) -> Dict[str, Any]:
+        """
+        Permanently erase retired patterns from this node. There is no undo.
+
+        Only retired patterns can be purged. Each one's rows are deleted and its
+        share of the node's counters subtracted; its tombstone stays, so the
+        sequence is not re-learned unless it is un-retired first. A purge
+        interrupted part way answers status 'partial' with a reason per failed
+        id, and calling it again continues it.
+
+        Args:
+            pattern_ids: Retired pattern names to purge (up to 1000); None
+                purges every retired pattern of the node
+
+        Returns:
+            Result with status, purged, failed and remaining
+        """
+        data = {'pattern_ids': list(pattern_ids)} if pattern_ids is not None else {}
+        return self._request('POST', f'/sessions/{self._session_id}/patterns/purge', data=data)
+
     def get_percept_data(self) -> Dict[str, Any]:
         """
-        Get current percept data from this client's node.
+        Get current percept data for this client's session.
 
         Returns:
             Percept data
@@ -845,12 +1170,11 @@ class KATOClient:
             >>> result = client.get_percept_data()
             >>> print(result['percept_data'])
         """
-        params = {'node_id': self.node_id}
-        return self._request('GET', '/percept-data', params=params)
+        return self._request('GET', f'/sessions/{self._session_id}/percept-data')
 
     def get_cognition_data(self) -> Dict[str, Any]:
         """
-        Get current cognition data from this client's node.
+        Get current cognition data for this client's session.
 
         Returns:
             Cognition data
@@ -859,19 +1183,90 @@ class KATOClient:
             >>> result = client.get_cognition_data()
             >>> print(result['cognition_data'])
         """
+        return self._request('GET', f'/sessions/{self._session_id}/cognition-data')
+
+    # ========================================================================
+    # Symbols
+    # ========================================================================
+
+    def get_symbol_affinities(self) -> Dict[str, Any]:
+        """
+        Get cumulative emotive affinity for every symbol in this node's KB.
+
+        Affinity is a running sum of averaged emotive values, accumulated each
+        time a pattern containing the symbol is learned with emotives.
+
+        Returns:
+            Result with affinities (symbol -> affinity) and node_id
+
+        Example:
+            >>> client.get_symbol_affinities()['affinities']
+            {'A': {'joy': 0.8}, 'B': {'joy': 0.4}}
+        """
         params = {'node_id': self.node_id}
-        return self._request('GET', '/cognition-data', params=params)
+        return self._request('GET', '/symbols/affinity', params=params)
+
+    def get_symbol_stats(self) -> Dict[str, Any]:
+        """
+        Get frequency and pattern member frequency (PMF) for every symbol
+        in this node's knowledge base.
+
+        Returns:
+            Result with symbols (symbol -> stats) and node_id
+
+        Example:
+            >>> client.get_symbol_stats()['symbols']['A']
+            {'frequency': 3, 'pattern_member_frequency': 2}
+        """
+        params = {'node_id': self.node_id}
+        return self._request('GET', '/symbols/stats', params=params)
+
+    def get_symbol_affinity(self, symbol: str) -> Dict[str, Any]:
+        """
+        Get cumulative emotive affinity for a single symbol.
+
+        Args:
+            symbol: Symbol name. Any symbol is safe, including ones
+                containing '|' or '/' (e.g. 'VCTR|abc123', 'a/b') - the
+                value is URL-encoded for you.
+
+        Returns:
+            Result with symbol, affinity and node_id
+
+        Example:
+            >>> client.get_symbol_affinity('A')['affinity']
+            {'joy': 0.8}
+        """
+        params = {'node_id': self.node_id}
+        return self._request(
+            'GET', f'/symbols/{quote(symbol, safe="")}/affinity', params=params
+        )
 
     # ========================================================================
     # Monitoring and Metrics
     # ========================================================================
 
-    def get_cache_stats(self) -> Dict[str, Any]:
+    def get_concurrency_stats(self) -> Dict[str, Any]:
         """
-        Get Redis pattern cache performance statistics.
+        Get request concurrency metrics for the service.
+
+        Server-wide, not scoped to this client's node or session.
 
         Returns:
-            Cache performance stats and health
+            Concurrency metrics
+
+        Example:
+            >>> stats = client.get_concurrency_stats()
+        """
+        return self._request('GET', '/concurrency')
+
+    def get_cache_stats(self) -> Dict[str, Any]:
+        """
+        Get the statistics of KATO's in-process caches and the monitor's health.
+
+        Returns:
+            cache_performance (each cache's counters, per worker and in
+            total) and cache_health (the monitor's status)
 
         Example:
             >>> stats = client.get_cache_stats()
@@ -879,22 +1274,23 @@ class KATOClient:
         """
         return self._request('GET', '/cache/stats')
 
-    def invalidate_cache(self, session_id: Optional[str] = None) -> Dict[str, Any]:
+    def invalidate_cache(self) -> Dict[str, Any]:
         """
-        Invalidate pattern cache (optionally for specific session).
+        Clear every worker's caches (symbol tables and session searchers).
 
-        Args:
-            session_id: Optional session identifier to invalidate
+        With Redis, every worker drops its caches at its next flush, within
+        applies_within_seconds (status 'scheduled', scope 'cluster'). Without
+        Redis, the worker that answers drops its own at once (status
+        'applied', scope 'worker').
 
         Returns:
-            Invalidation result with counts
+            Result with status, scope, generation and applies_within_seconds
 
         Example:
             >>> result = client.invalidate_cache()
-            >>> print(result['patterns_invalidated'])
+            >>> print(result['generation'])
         """
-        params = {'session_id': session_id} if session_id else None
-        return self._request('POST', '/cache/invalidate', params=params)
+        return self._request('POST', '/cache/invalidate')
 
     def get_distributed_stm_stats(self) -> Dict[str, Any]:
         """
@@ -927,7 +1323,7 @@ class KATOClient:
         Get time-series statistics for the last N minutes.
 
         Args:
-            minutes: Number of minutes of history (default: 10)
+            minutes: Number of minutes of history, 1 to 1440 (default: 10)
 
         Returns:
             Time-series statistics
@@ -944,10 +1340,14 @@ class KATOClient:
 
         Args:
             metric_name: Name of metric (e.g., 'cpu_percent', 'memory_percent')
-            minutes: Number of minutes of history (default: 10)
+            minutes: Number of minutes of history, 1 to 1440 (default: 10)
 
         Returns:
             Metric history with statistics and data points
+
+        Raises:
+            KATOError: NOT_FOUND (404) for a metric KATO does not know; its
+                message lists the known ones
 
         Example:
             >>> history = client.get_metric_history('cpu_percent', minutes=30)
@@ -960,13 +1360,32 @@ class KATOClient:
         Get connection pool health and statistics.
 
         Returns:
-            Connection pool status for MongoDB, Redis, Qdrant
+            Connection pool status for database services
 
         Example:
             >>> status = client.get_connection_pools_status()
             >>> print(status['health'])
         """
         return self._request('GET', '/connection-pools')
+
+    def get_prometheus_metrics(self) -> str:
+        """
+        Get metrics in Prometheus text exposition format.
+
+        Unlike every other method here this returns a raw string, not a dict,
+        because the endpoint serves text/plain rather than JSON. The route is
+        registered with include_in_schema=False, so it does not appear in
+        /docs or openapi.json.
+
+        Returns:
+            Prometheus exposition text
+
+        Example:
+            >>> print(client.get_prometheus_metrics()[:80])
+            # HELP kato_requests_total ...
+        """
+        url = urljoin(self.base_url, 'metrics-prom')
+        return self._send('GET', url, timeout=self.timeout).text
 
     # ========================================================================
     # Health and Status
@@ -1041,6 +1460,10 @@ if __name__ == "__main__":
         # Learn pattern
         learn_result = client.learn()
         print(f"Learned pattern: {learn_result['pattern_name']}")
+
+        # Finalize training (pre-computes entropy/TF metrics for faster predictions)
+        finalize_result = client.finalize_training()
+        print(f"Finalized: {finalize_result['patterns_processed']} patterns in {finalize_result['time_ms']}ms")
 
         # Clear and observe again
         client.clear_stm()
